@@ -1,0 +1,1264 @@
+% This standalone preprint is released under CC BY 4.0.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,xcolor,fancyhdr}
+\usepackage{microtype}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{ink}{RGB}{19,44,66}
+\definecolor{accent}{RGB}{0,95,104}
+\hypersetup{pdftitle={Sharp random volume-preserving comparisons for two Euclidean blocks},pdfauthor={janahesse580},
+  pdfsubject={Research preprint, version 1.0.0. Not peer reviewed.},
+  colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+\urlstyle{same}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\headrulewidth}{.25pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Random volume-preserving comparisons for two blocks}
+\fancyhead[R]{\small\color{ink}janahesse580}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint \quad v1.0.0 \quad 2026}
+\fancyfoot[R]{\footnotesize\color{ink}CC BY 4.0 \qquad \thepage}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\fmax}{F_{\mathrm{ax}}}
+\newcommand{\ud}{\,\dd}
+\newcommand{\tpose}{\mathsf T}
+\newcommand{\Det}{\operatorname{g}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sech}{sech}
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\small\color{accent} RESEARCH PREPRINT \quad / \quad CONVEX GEOMETRY
+\hfill \textbf{v1.0.0}}\par
+\vspace{4pt}
+\hrule height .55pt
+\vspace{14pt}
+{\raggedright\color{ink}\fontsize{21}{25}\selectfont\bfseries
+Sharp random volume-preserving\\comparisons for two Euclidean blocks\par}
+\vspace{10pt}
+\noindent{\large janahesse580}\hfill{\small December 2026}\par
+\vspace{13pt}
+\noindent{\sffamily\bfseries\small\color{accent} ABSTRACT}\par
+\smallskip
+\begingroup\small\noindent
+We ask how well a single law on real volume-preserving linear maps can compare the inverse powers of a two-block norm and Euclidean length, simultaneously in every direction. The power exceeds the ambient dimension. For an even integer outer exponent or the maximum of the two block lengths we find the exact minimax value in every dimension. A random hyperbolic rotation equalizes all directions. For any real outer exponent at least two and fixed ratio of the power to the dimension, a single scalar optimization gives the logarithmic cost up to $O(\log n/n)$ per unit power. Between two and four, testing with a power of the absolute difference of squared lengths can miss the answer even on this scale. We give a strict example. The lower bound uses a fixed mixture of axial and spherical tests, a determinant increment inequality and a moment estimate uniform over all spectra. The transformation law may have unbounded support and need not preserve the blocks.\par
+\endgroup
+\vspace{10pt}
+\noindent{\footnotesize\itshape This AI-assisted preprint has not been peer reviewed.
+The final section before the references describes the research process.}\par
+\vspace{7pt}
+\hrule height .25pt
+
+\section{One law for all directions}
+
+Consider two points whose displacement has two Euclidean blocks. If the
+larger of the two block lengths controls their interaction, a Euclidean
+energy estimate can be inefficient on imbalanced displacements. A
+volume-preserving linear change of variables can improve the estimate
+for some directions while worsening it for others. Randomization raises
+a concrete question. How small can the largest \emph{expected} ratio
+be if a single distribution of changes of variables must serve every
+displacement?
+
+Write $x=(X,Y)\in\R^n\oplus\R^n$, $n\ge1$. Our lengths are normalized
+to agree with Euclidean length on $|X|=|Y|$. For $1\le m<\infty$ put
+\[
+ d_m(x)^2=2\left(\frac{|X|^{2m}+|Y|^{2m}}2\right)^{1/m},
+ \qquad d_\infty(x)^2=2\max(|X|^2,|Y|^2).
+\]
+Thus the outer exponent is $q=2m$ and $d_1=|\cdot|$. Assume throughout
+\[
+ N=2n,\qquad p>1,\qquad a=np,\qquad s=2a,\qquad h=a-n>0.
+\]
+For any continuous positive length $d$ on $\R^N\setminus\{0\}$ homogeneous
+of degree one, define
+\begin{equation}\label{minimax}
+ \cM(d)=\inf_{\sigma}\sup_{x\ne0}d(x)^s\int_{\cT}|Tx|^{-s}\ud\sigma(T),
+ \qquad \cL_n(p,m)=\frac{\log\cM(d_m)}{2np}.
+\end{equation}
+Here $\cT=\{T\in\R^{N\times N}:|\det T|=1\}$, $\sigma$ ranges over
+all Borel probabilities on $\cT$, and logarithms are natural. No
+integrability restriction is imposed. We use $+\infty$ if necessary.
+The identity map gives a finite upper bound. The factor $d(x)^s$ puts
+the two kernels on the same scale. A law giving an upper bound can be
+applied to all terms in a positive sum before averaging. We return to
+the resulting energy comparison in Section~\ref{application}.
+
+Let $Q(x)=|X|^2-|Y|^2$ and let $\omega$ denote probability surface
+measure on $S^{2n-1}$. Put
+\begin{equation}\label{quot}
+ \cD(d)=\frac{\int |Q|^h\ud\omega}
+                  {\int |Q|^h d(x)^{-s}\ud\omega(x)} .
+\end{equation}
+The numerator and denominator are finite and strictly positive.
+
+\begin{theorem}[Finite-dimensional equalization]\label{exact}
+For every $d$ as above, $\cM(d)\ge\cD(d)$. For $m$ a positive integer
+or $m=\infty$,
+\[
+ \cM(d_m)=\cD(d_m).
+\]
+There is a probability on $\cT$ attaining this value simultaneously at
+every $x\ne0$. Its support consists of maps preserving $Q$. In particular
+\begin{equation}\label{maxformula}
+ \cM(d_\infty)
+ =2^a\frac{\Gamma(1+a-n/2)\Gamma(1+a/2)}
+                 {\Gamma(1+a)\Gamma(1+(a-n)/2)} .
+\end{equation}
+\end{theorem}
+
+We will prove a stronger finite-dimensional result for a class of
+lengths parametrized by probability measures. A different description
+works asymptotically for the full range of real exponents. For $l\ge0$ let
+\[
+ f_m(l)=\frac{\log\cosh(ml)}m,\qquad f_\infty(l)=l,\qquad
+ c_m=(1-1/m)\log2
+\]
+with $1/\infty=0$. For $0\le\rho<1$ set
+\begin{align}
+ G_\rho(l,u)&=f_m(l)+\tfrac12\log(1-\rho^2)
+      -\log(\cosh l-\rho u)+\tfrac1{2p}\log(1-u^2),\label{action}\\
+ F_\rho(l)&=\sup_{0\le u<1}G_\rho(l,u),\qquad
+ F_\rho(\infty)=c_m+\tfrac12\log(1-\rho^2),\notag\\
+ F_*&=\min_{0\le\rho<1}\ \max_{0\le l\le\infty}F_\rho(l).\label{star}
+\end{align}
+The inner optimization in $u$ is given by a quadratic equation.
+The variable $l$ is the absolute logarithm of the block length ratio.
+Its endpoint $\infty$ represents either pure block. The number $\rho$
+is the off-diagonal parameter of a hyperbolic rotation.
+
+\begin{theorem}[All real outer exponents]\label{real}
+For fixed $p>1$ and $1\le m\le\infty$, as $n\to\infty$,
+\begin{equation}\label{lim}
+ \cL_n(p,m)=\tfrac12 F_*+O_{p,m}(\log n/n).
+\end{equation}
+For $m=1$ the cost is zero in every dimension. For $2\le m\le\infty$
+let $v=1-1/p$ and define $l_0,l_m>0$ by
+\[
+ \tanh^2 l_0=v,\qquad \tanh l_m\,\tanh(ml_m)=v ,
+\]
+taking the second factor to be $1$ for $m=\infty$. Write
+$H_m(l)=(p-1)\log\sinh l-p f_m(l)$ on $l>0$. Then
+\begin{equation}\label{largeanswer}
+ \tfrac12 F_*=\frac{H_1(l_0)-H_m(l_m)}{2p},
+ \qquad \rho_*^2=1-\frac{\tanh l_m}{\tanh(ml_m)}
+\end{equation}
+gives the value and a minimizing parameter. In this range the same
+limit is obtained from $\log\cD(d_m)/(2np)$.
+\end{theorem}
+
+\begin{proposition}[A strict gap]\label{gap}
+For $p=2$ and $m=6/5$, put $L=\lim_n\cL_n(p,m)$ and
+$L_Q=\lim_n\log\cD(d_m)/(2np)$. Then
+\[
+  e^{24L_Q}<91/50<37/20< e^{24L}.
+\]
+At the optimal scalar parameter the maximum in~\eqref{star} is attained
+both at $l=0$ and on the axes. In particular the certificate in
+\eqref{quot} alone can lose an exponential factor.
+\end{proposition}
+
+\subsection{Approach and relation to earlier work}
+
+The common test for the finite-dimensional theorem comes from
+homogeneity and the inertia of a quadratic form. It remains valid for
+$0<h<1$, even for one-dimensional blocks. Equalization uses the
+Markov--Krein transform of a Dirichlet mean, as in
+\cite[Theorem~1 and (3.1)]{LR}, followed by an independent beta
+variable and a change of probability. The transform itself is classical.
+Negative powers of norms also occur in the embedding theory of
+Koldobsky \cite[Theorem~1]{K} and Kalton and Koldobsky
+\cite[Lemma~3.2 and Theorem~4.4]{KK}. Kalton and Zymonopoulou
+\cite[Sections 4--6, in particular Theorem~6.6]{KZ} use Mellin
+transforms for absolute sums. In \eqref{minimax} the inverse power is
+strictly above the ambient dimension. We compare kernels away from
+zero, the output is Euclidean of the same dimension, and the determinant
+constraint holds for each operator.
+
+The intermediate range $1<m<2$ requires a test that can charge the
+axes. We first find a finite maximizing direction in the scalar
+problem, then choose a signed quadratic form whose positive part
+concentrates a spherical test at that direction. Both its orderings
+and the two pure blocks enter one probability selected before the
+operator. This handles arbitrary mixtures, even ones depending on $n$
+with no common bound on the condition numbers.
+
+In the positive semidefinite case a determinant comparison and a
+uniform estimate for high moments are essential to our argument.
+Complementary principal submatrices have a substantial eigenvalue
+theory \cite{TT,TTpos,LP}. The paired majorization used in
+Section~\ref{det} follows from Horn inequalities. We give an elementary
+proof and identify the precise implication in the supplementary
+comparison. For saddlepoint estimates on ratios of quadratic forms see
+Butler and Paolella \cite[Theorem~9]{BP}. We need a polynomial-factor
+comparison for a single positive quadratic form with an arbitrary
+spectrum varying with the order. We give a direct proof in
+Section~\ref{moments}. The negative case uses a different argument
+based on inertia. Sections~\ref{common} and~\ref{strict} complete the
+minimax calculation and the strict example.
+
+\section{A test invariant under hyperbolic rotations}\label{dual}
+
+Let $J=\diag(I_n,-I_n)$, so $Q(x)=x^\tpose Jx$. If $\phi\ge0$
+is measurable and homogeneous of degree $2h$, for $T\in\cT$ we have
+\begin{equation}\label{polar}
+ \int\phi(x)|Tx|^{-s}\ud\omega(x)=\int\phi(T^{-1}z)\ud\omega(z).
+\end{equation}
+Indeed, integrate $\phi(y)\exp(-|Ty|^2)$ on $\R^N$ in polar coordinates,
+and compare with the result of first setting $z=Ty$. Both radial factors
+use $N+2h=s$.
+
+\begin{lemma}\label{absolute}
+For every $T\in\cT$,
+\[
+ \int |Q(T^{-1}z)|^h\ud\omega(z)\ \ge\ \int |Q(z)|^h\ud\omega(z).
+\]
+Equality holds precisely when $T^{-\tpose}JT^{-1}$ has only $1$ and
+$-1$ as eigenvalues.
+\end{lemma}
+
+\begin{proof}
+The positive eigenvalues $\lambda_i$ and negative eigenvalues $-\mu_i$
+each number $n$ by inertia, and $\prod_i\lambda_i\mu_i=1$. For
+independent uniform $u,v\in S^{n-1}$ let
+\[
+ A=\sum_i\lambda_i u_i^2,\qquad B=\sum_i\mu_i v_i^2 .
+\]
+Resolving a standard Gaussian into these two orthogonal subspaces and
+dividing by its length gives
+\[
+ \int |Q(T^{-1}z)|^h\ud\omega(z)
+ =\E\left[\left(\frac{A+B}2\right)^h
+       \left|D+\frac{A-B}{A+B}\right|^h\right],
+ \qquad D=2W-1 ,
+\]
+where $W\sim\mathrm{Beta}(n/2,n/2)$ is independent of $u,v$.
+
+For $|c|\le1$, $\E|D+c|^h\ge\E|D|^h$. Indeed, for $n\ge2$ the density
+of $D$ is symmetric and nonincreasing on $[0,1]$. An interval of given
+length therefore has largest mass at the origin. For $n=1$ write
+$D=\cos\theta$ with $\theta$ uniform over a full period and let
+$-c=\cos\varphi$. The difference-of-cosines formula expresses the
+moment as $2^h$ times the mean of the product of two translates of
+$|\sin t|^h$ a distance $\varphi$ apart on a circle of circumference
+$\pi$. Its positive superlevel sets are concentric arcs. Two arcs of
+lengths $a_1,a_2$ have intersection length at least
+$\max(0,a_1+a_2-\pi)$, attained for antipodal centers. Integrating this
+bound over the two levels shows the product mean is smallest at
+$\varphi=\pi/2$. This proves the claim also for $h<1$.
+
+Apply this inequality conditionally. The remaining factor satisfies
+\[
+ \E\left(\frac{A+B}2\right)^h
+ \ge \exp\left(\frac h2\E(\log A+\log B)\right)
+ \ge \exp\left(\frac h{2n}\sum_i\log(\lambda_i\mu_i)\right)=1.
+\]
+We used the arithmetic--geometric mean inequality, Jensen's inequality
+and $\E u_i^2=\E v_i^2=1/n$. Equality requires $A=B$ almost surely.
+Independence forces both to be constant, and full support on each
+sphere makes both lists constant. Their common value is $1$ by the
+product constraint. Conversely these eigenvalues give equality by
+orthogonal invariance.
+\end{proof}
+
+Taking $\phi=|Q|^h$ in \eqref{polar}, averaging in $T$ and using
+Tonelli gives $\cM(d)\ge\cD(d)$. In detail, take the expectation of
+the ratio in \eqref{minimax} under the fixed probability proportional
+to $|Q|^h d^{-s}\ud\omega$. Its value is at least $\cD(d)$, and it
+cannot exceed the supremum. If a law attains this lower bound, the
+lemma must be an equality for almost every $T$. If each $T$ preserves
+$Q$ and the expected ratio is constant in $x$, that constant must be
+$\cD(d)$.
+
+\subsection{Hyperbolic rotations with a common parameter}
+
+For $0\le\rho<1$ and $U\in O(n)$, use the positive definite square root
+$T_{\rho,U}$ specified by
+\begin{equation}\label{gram}
+ T_{\rho,U}^\tpose T_{\rho,U}
+ =\frac1{\sqrt{1-\rho^2}}
+     \begin{pmatrix} I & \rho U\\ \rho U^\tpose & I\end{pmatrix}.
+\end{equation}
+It has diagonal blocks $\cosh w\, I$ and off-diagonal blocks
+$\sinh w\, U$ and $\sinh w\,U^\tpose$ where $\tanh(2w)=\rho$.
+Consequently $T_{\rho,U}^\tpose JT_{\rho,U}=J$ and $\det T_{\rho,U}=1$.
+Take $U$ Haar distributed, independently of $\rho$. Put
+\[
+ R=|X|^2+|Y|^2,\qquad z=\frac{2|X||Y|}{R}.
+\]
+Then in distribution
+\begin{equation}\label{haar}
+ |T_{\rho,U}x|^{-s}
+   = R^{-a}(1-\rho^2)^{a/2}(1+z\rho Z)^{-a},
+\end{equation}
+where $Z$ is the first coordinate on a uniform $S^{n-1}$. When one
+block vanishes the coefficient of $Z$ is zero. For $n=1$, $Z$ is a
+uniform sign. With $(b)_j=b(b+1)\cdots(b+j-1)$ and $(b)_0=1$, the
+Gaussian representation of a uniform unit vector gives
+\[
+ \E Z^{2j}=\frac{(1/2)_j}{(n/2)_j},\qquad \E Z^{2j+1}=0 .
+\]
+All series in the next section are first symmetrized in $Z$.
+Their terms are then nonnegative, so monotone convergence also
+justifies the endpoint $z=1$.
+
+\section{Exact probability laws}\label{finite}
+
+\subsection{Maximum block length}
+
+Choose $\rho^2\sim\mathrm{Beta}(n/2,1+(a-n)/2)$. In \eqref{haar} the
+mean of $(1-\rho^2)^{a/2}$ equals the ratio
+\[
+ D_0=\frac{\mathrm B(n/2,1+a-n/2)}
+              {\mathrm B(n/2,1+(a-n)/2)} .
+\]
+Here $\mathrm B$ is the beta function. Weighting by this factor and
+normalizing changes the law of $\rho^2$ to
+$\mathrm{Beta}(n/2,1+a-n/2)$. Its $j$th moment is
+$(n/2)_j/(a+1)_j$. Under the changed law we therefore have
+\begin{equation}\label{catalan}
+ \E(1+z\rho Z)^{-a}
+ =\sum_{j\ge0}\frac{(a)_{2j}z^{2j}}{4^j j!(a+1)_j}
+ =\left(\frac{2}{1+\sqrt{1-z^2}}\right)^a .
+\end{equation}
+For the last identity set $u=z^2/4$ and
+$W=2/(1+\sqrt{1-4u})$. Then $W-1=uW^2$ and Lagrange inversion
+gives $[u^j] W^a=a\Gamma(a+2j)/(\Gamma(a+j+1)j!)$ for $j\ge1$.
+The constant term is one. Nonnegative coefficients extend the result
+to $u=1/4$. Since $R(1+\sqrt{1-z^2})=d_\infty(x)^2$, the original
+law gives $\E |T_{\rho,U}x|^{-s}=2^aD_0\,d_\infty(x)^{-s}$. The
+conclusion of Section~\ref{dual} gives optimality. This proves
+\eqref{maxformula}.
+
+\subsection{A logarithmic family of lengths}
+
+Let $\nu$ be a probability on $[0,1]$ with
+$\int-\log(1-y)\ud\nu(y)<\infty$. Define
+\begin{equation}\label{spectral}
+ d[\nu](x)^2=R\exp\left\{\frac12
+     \int\log\frac{1-yz^2}{1-y}\ud\nu(y)\right\}.
+\end{equation}
+Dominated convergence gives continuity, and the length is comparable
+to $|x|$. No triangle inequality will be used.
+
+\begin{theorem}\label{spec}
+For every such $\nu$, $\cM(d[\nu])=\cD(d[\nu])$. A mixture of
+\eqref{gram} equalizes all directions.
+\end{theorem}
+
+\begin{proof}
+There exists a random $V$ in $[0,1]$ such that
+\begin{equation}\label{MK}
+ \E(1-z^2 V)^{-a/2}
+  =\exp\left\{-\frac a2\int\log(1-z^2 y)\ud\nu(y)\right\}.
+\end{equation}
+For clarity we give the short proof of this version of the
+Markov--Krein identity. If $\nu=\sum_j c_j\delta_{y_j}$ has finite
+support and $c_j>0$, take independent unit-rate gamma variables with
+shapes $ac_j/2$. Their sum is gamma with shape $a/2$ and is independent
+of their normalized shares $A_j$, by the change to total and shares
+in the joint density. Set $V=\sum_j A_jy_j$. Evaluating the exponential
+moment of $z^2$ times the weighted sum of the original variables,
+first by independence and then by conditioning on the shares, gives
+\eqref{MK} for $z<1$. In general approximate $\nu$ weakly by finitely
+supported probabilities and extract a weak limit of the laws of $V$.
+Both sides for $z<1$ pass to the limit by continuity on a compact
+interval. The case $z=1$ follows by monotone convergence and the log
+integrability assumption. The law is determined by its moments.
+
+Independently take $B\sim\mathrm{Beta}(n/2,(a+1-n)/2)$ and set $W=VB$.
+With an independent $Z$ as in \eqref{haar},
+\begin{align*}
+ \E(1+z\sqrt W Z)^{-a}
+ &=\sum_{j\ge0}
+  \frac{(a)_{2j} z^{2j}}{4^j j!(n/2)_j}
+  \frac{(n/2)_j}{((a+1)/2)_j}\E V^j\\
+ &=\E(1-z^2V)^{-a/2}.
+\end{align*}
+Since $W\le V$, $D=\E(1-W)^{-a/2}$ is finite by \eqref{MK}.
+Reweight the law of $W$ by $(1-W)^{-a/2}/D$ and use $\rho=\sqrt W$ in
+\eqref{gram}, still with independent Haar $U$. Since $W<1$ almost
+surely these maps are finite. The reweighting cancels the prefactor
+in \eqref{haar} and yields
+\[
+ \E_{\rm new}|T_{\rho,U}x|^{-s}
+  = \frac{\exp\{-\tfrac a2\int\log(1-y)\ud\nu(y)\}}D\,d[\nu](x)^{-s}.
+\]
+Every map preserves $Q$. The constant is therefore $\cD(d[\nu])$
+by \eqref{polar} and Lemma~\ref{absolute}.
+\end{proof}
+
+\subsection{Identification of the integer cases}
+
+For $m\in\N$, $m\ge1$, take
+\[
+ \nu_m=\frac1m\sum_{j=1}^m\delta_{\cos^2\theta_j},
+ \qquad\theta_j=\frac{(2j-1)\pi}{2m}.
+\]
+In the variable $w=z^2$, set
+$P_m(w)=2^{-m}[(1+\sqrt{1-w})^m+(1-\sqrt{1-w})^m]$. Then
+\begin{equation}\label{product}
+ P_m(w)=\prod_{j=1}^m (1-w\cos^2\theta_j)^{1/2},
+ \qquad 0\le w\le1 .
+\end{equation}
+The nonzero squared cosines occur in pairs. After pairing, both sides
+are polynomials of degree $\lfloor m/2\rfloor$ with value one at zero.
+Solving $((1+t)/(1-t))^m=-1$ with $t=\sqrt{1-w}$ gives the distinct
+finite roots $w=\sec^2\theta_j$ with $\cos\theta_j\ne0$. Thus
+\[
+ \frac{d_m(x)^2}{R}=\left(\frac{P_m(w)}{P_m(1)}\right)^{1/m}
+ =\frac{d[\nu_m](x)^2}{R}.
+\]
+In particular $\nu_2=\delta_{1/2}$. Theorem~\ref{spec} completes the proof
+of Theorem~\ref{exact}. The maximum length also fits \eqref{spectral}.
+Indeed the measures $\nu_m$ converge weakly to the arcsine law
+$\ud y/(\pi\sqrt{y(1-y)})$. For $w<1$, \eqref{product} gives
+\[
+ \tfrac12\int\log(1-wy)\frac{\ud y}{\pi\sqrt{y(1-y)}}
+ =\log\left(\frac{1+\sqrt{1-w}}2\right).
+\]
+Let $w\uparrow1$ by monotone convergence of the negatives. The endpoint
+integral is finite and \eqref{spectral} gives $d_\infty$.
+
+\begin{remark}\label{noanalytic}
+For nonintegral $m>1$ the same scalar construction cannot exactly
+equalize $d_m$. With arbitrary random $\rho$ and independent Haar $U$,
+$R^a\E|T_{\rho,U}x|^{-s}$ is analytic in $w$ near zero, by the
+symmetrized series in \eqref{haar}, uniformly convergent on compact
+subdiscs of $|w|<1$. In contrast, in $P_m(w)$ the second summand begins
+with a nonzero multiple of $w^m$, while the first is analytic with
+nonzero constant term. This fractional power survives raising $P_m$
+to the power $-a/m$. This argument concerns exactly the scalar
+construction with independent Haar factor. It gives no exclusion for
+more general linear laws.
+\end{remark}
+
+\section{Spherical asymptotics and outer exponents at least four}\label{asymp}
+
+\subsection{Lower and upper scalar bounds}
+
+On the unit sphere use the signed coordinate $t=\log(|X|/|Y|)$.
+The null sets with a zero block can be omitted in surface integrals.
+Since $|X|^2$ has the beta law in Lemma~\ref{absolute},
+\[
+ Q=\tanh t,\qquad z=\sech t,\qquad
+ \log d_m(x)^2=f_m(|t|)-\log\cosh t ,
+\]
+and $t$ has density proportional to $(\cosh t)^{-n}$. It follows that
+\begin{equation}\label{ratio}
+ \cD(d_m)=\frac{\int_0^\infty e^{nH_1(l)}\ud l}
+                 {\int_0^\infty e^{nH_m(l)}\ud l}.
+\end{equation}
+For all $1\le m\le\infty$ the unique maximum of $H_m$ occurs at
+$l_m$ specified in Theorem~\ref{real}, with $l_1=l_0$. This follows
+by differentiating and using strict increase of
+$\tanh l\,\tanh(ml)$ from zero to one, with the stated convention.
+At zero $H_m(l)=(p-1)\log l+O_p(1)$ and at infinity
+$H_m(l)=-l+O_p(1)$. Hence
+\begin{equation}\label{Qexp}
+ \frac{\log\cD(d_m)}{2np}
+ =\frac{H_1(l_0)-H_m(l_m)}{2p}+O_{p,m}(\log n/n).
+\end{equation}
+For instance, bound the integral above by
+$\exp((n-1)\max H_m)\int e^{H_m}$ and below by integrating on a
+segment of length $1/n$ adjacent to the maximizer.
+
+For the upper bound choose a single $\rho<1$ and average
+\eqref{gram} in $U$. Conditional on $l=|t|$, the ratio at a given
+negative direction cosine $u=-Z$ is
+\[
+ \exp\{np[f_m(l)+\tfrac12\log(1-\rho^2)-\log(\cosh l-\rho u)]\}.
+\]
+For $n\ge4$ the density of $u$ is
+$c_n(1-u^2)^{(n-3)/2}$ on $(-1,1)$, with
+$c_n=\Gamma(n/2)/(\sqrt\pi\,\Gamma((n-1)/2))\asymp\sqrt n$.
+The expression in square brackets is bounded uniformly in $l$ and $u$
+for fixed $\rho$. Extract three copies of $p$ times that expression
+and take a supremum of the remaining exponent using $n-3$.
+Negative $u$ can only decrease the ratio. We obtain
+\begin{equation}\label{fixedup}
+ \sup_{x\ne0} d_m(x)^s\E_U|T_{\rho,U}x|^{-s}
+ \le \exp\{np\max_l F_\rho(l)+O_{p,m,\rho}(\log n)\}.
+\end{equation}
+Indeed $F_\rho(l)$ is bounded in $l$ and the axis case holds exactly
+with exponent $np F_\rho(\infty)$. This reasoning uses no uniformity
+in arbitrary operator spectra.
+
+\subsection{The scalar optimum for outer exponents at least four}
+
+For $\rho>0$ and finite $l$, the maximum in $u$ is unique, attained
+in $(0,1)$. With $b=\rho u$, the critical equation is
+\begin{equation}\label{b}
+ b\cosh l+(p-1)b^2=p\rho^2 .
+\end{equation}
+The left side is strictly increasing for $b\ge0$, and at $b=\rho$
+it exceeds the right side. The derivative in $u$ changes from
+positive to negative. For $\rho=0$, take $u=b=0$.
+On $l>0$ and $m>1$ the sign of $F_\rho'(l)$ is the sign of
+\begin{equation}\label{deriv}
+ V(l)-b,\quad\text{or equivalently}\quad
+ A(l)-p\rho^2,\qquad A=V\cosh l+(p-1)V^2,
+\end{equation}
+where
+\[
+ V(l)=\cosh l-\frac{\sinh l}{\tanh(ml)}
+     =\frac{\sinh((m-1)l)}{\sinh(ml)},\qquad V_\infty(l)=e^{-l}.
+\]
+In fact the derivative is $\tanh(ml)-\sinh l/(\cosh l-b)$.
+The function $V$ decreases strictly, by strict increase of
+$x\coth x$ for $x>0$, and
+\[
+ V(l)\cosh l
+    =\tfrac12\left(1+\frac{\sinh((m-2)l)}{\sinh(ml)}\right)
+\]
+is nonincreasing for $m\ge2$. The latter is immediate also at
+$m=\infty$. Thus $A$ decreases strictly.
+
+Take $\rho=\rho_*$ of \eqref{largeanswer}. Then $0<\rho<1$ and
+$\tanh^2 l_m=v(1-\rho^2)$. Direct substitution gives
+\[
+ \cosh^2 l_m=\frac p{1+(p-1)\rho^2},\qquad
+ V(l_m)=\rho^2\cosh l_m,\qquad
+ 1-\rho^2\cosh^2 l_m=\frac{1-\rho^2}{1+(p-1)\rho^2}.
+\]
+It follows that $u_m=\rho\cosh l_m$ belongs to $(0,1)$,
+$b=\rho u_m$ solves \eqref{b}, and $A(l_m)=p\rho^2$.
+By \eqref{deriv} the global maximum is at $l_m$, including the
+comparison with $0$ and $\infty$. At this point
+\[
+ F_\rho(l_m)= f_m(l_m)-\log\cosh l_m
+   -\tfrac12\log(1-\rho^2)+\tfrac1{2p}\log(1-u_m^2).
+\]
+Using $\cosh^2l_0=p$ and the preceding identities gives
+$p F_\rho(l_m)=H_1(l_0)-H_m(l_m)$. The bounds
+\eqref{Qexp} and \eqref{fixedup} now agree with the stated error.
+For every other fixed $\rho$, \eqref{fixedup} must still respect
+\eqref{Qexp}, so this is indeed the minimum in \eqref{star}.
+For $m=1$ the identity achieves the universal lower bound one,
+and \eqref{fixedup} at $\rho=0$ has exponent zero.
+This proves Theorem~\ref{real} outside $1<m<2$.
+
+\section{The finite maximizing direction between two and four}\label{joint}
+
+Assume $1<m<2$. The factor $V\cosh l$ now increases. A finite
+maximum may have to compete with the axis.
+
+\begin{lemma}\label{scalar}
+The minimum in \eqref{star} is attained at an interior parameter
+$0<\rho_*<1$. At this parameter there is exactly one finite maximizer
+$L\in[0,\infty)$. It satisfies
+\begin{equation}\label{sign}
+ \tanh L\,\tanh(mL)\le v .
+\end{equation}
+If $\infty$ is not a maximizer, then equality holds in \eqref{sign}.
+\end{lemma}
+
+\begin{proof}
+The explicit solution
+\[
+ u=\frac{2p\rho}{\cosh l+\sqrt{\cosh^2 l+4(p-1)p\rho^2}}
+\]
+extends continuously by zero at infinity. For $\rho$ in a compact
+subinterval of $[0,1)$, $F_\rho(l)$ and its $\rho$ derivative extend
+continuously there, as follows also by writing the logarithm in
+\eqref{action} as $\log\cosh l+\log(1-\rho u/\cosh l)$.
+At $l=0$, testing $u=\rho$ makes $G_\rho$ diverge to $+\infty$
+as $\rho\uparrow1$. At $\rho=0$ the function $F_0(l)$ increases
+strictly toward $c_m$. For $0<\rho\le1/2$, the inequalities
+$-\log(1-\rho u/\cosh l)\le2\rho u/\cosh l$ and
+$\log(1-u^2)\le-u^2$ give
+\[
+ F_\rho(l)-F_0(l)\le-\rho^2/2+2p\rho^2/\cosh^2 l .
+\]
+The right side is at most $-\rho^2/4$ for all sufficiently large $l$.
+The complementary compact interval has a strict gap at $\rho=0$,
+which persists for small $\rho$. This proves interior attainment.
+
+Fix $0<\rho<1$. There is at most one finite local maximum, counting a
+one-sided maximum at $0$. To see this, multiply $A(l)-p\rho^2$ in
+\eqref{deriv} by $4\sinh^2(ml)$. The result is
+\begin{align*}
+ &(1-2p\rho^2)(\cosh(2ml)-1)-(\cosh(2l)-1)\\
+ &\hspace{35mm}+(2p-1)(\cosh(2(m-1)l)-1).
+\end{align*}
+As a power series in $x=l^2$, the coefficient at $x^j$, $j\ge1$,
+has the sign of
+\[
+ (1-2p\rho^2)m^{2j}-1+(2p-1)(m-1)^{2j}.
+\]
+If $1-2p\rho^2\le0$, these numbers strictly decrease to a negative
+limit or to $-\infty$. Otherwise they are values of a strictly convex
+function of $j$ eventually positive. Ignoring zero terms, the
+possible changes of sign are subsequences of $+,-,+$.
+
+For completeness, a convergent series on all $x>0$ of this form
+has no more distinct positive zeros than coefficient sign changes.
+For our entire series divide by the highest power in the first
+constant-sign group and differentiate. The first group has its
+sign reversed or is killed, while the other signs stay unchanged.
+After clearing negative powers this reduces the number of changes
+by at least one. Induction with Rolle's theorem proves the assertion,
+starting with coefficients all of one sign. The sign for small $x$
+is that of the first nonzero term, and for large $x$ it is that of
+the eventual group, which dominates the finite preceding groups.
+In particular, a negative initial sign cannot be followed by a
+positive-to-negative crossing. A positive initial sign allows at most
+one such crossing. The derivative has no flat interval. This proves
+the local maximum assertion, including $l=0$.
+
+At an interior minimizer, $\partial_\rho F_\rho$ cannot be strictly
+negative on the entire maximizing set, or strictly positive there.
+Indeed continuity gives the same sign on a neighborhood, uniformly
+for small changes of parameter, and the complement has a strict
+gap by compactness. The axis derivative is strictly negative.
+Consequently there is a finite maximizing $L$ and it must satisfy
+$\partial_\rho F_{\rho_*}(L)\ge0$, with equality if the axis is
+inactive. For finite $l$,
+\begin{equation}\label{rhosign}
+ \partial_\rho F_\rho(l)=
+ \frac{u-\rho\cosh l}{(1-\rho^2)(\cosh l-\rho u)} .
+\end{equation}
+If $L=0$, \eqref{b} implies $b>\rho_*^2$ since $0<b<1$.
+The derivative is then strictly positive and \eqref{sign} is strict.
+
+If $L>0$, set $t=\tanh L$, $z=\tanh(mL)$ and $D=\cosh L$.
+At the stationary point $b=V=D(1-t/z)$, so that
+$VD=D^2(1-t/z)$. Substituting
+$p\rho_*^2=VD+(p-1)V^2$ gives
+\begin{equation}\label{correction}
+ p(1-t^2)\frac zt\,\frac{V-\rho_*^2D}{V}=(p-1)-ptz .
+\end{equation}
+The sign information from \eqref{rhosign} is therefore exactly
+\eqref{sign}, with equality when the axis is inactive.
+\end{proof}
+
+By \eqref{fixedup}, the minimizing scalar parameter already gives
+the upper bound of Theorem~\ref{real}. The remaining task is to make
+one test work for arbitrary maps. We prepare two matrix estimates
+before constructing the test.
+
+\section{A determinant increment and the axial constraint}\label{det}
+
+For a positive semidefinite matrix $K$ of size $n$ \emph{or} $2n$,
+write $\Det(K)=(\det K)^{1/n}$. Keeping the same root in both sizes
+is important.
+
+\begin{proposition}\label{inc}
+Suppose $K\succeq0$ is Hermitian of size $2n$ with complementary
+principal blocks $A,B$ of size $n$. For $t\ge0$,
+\begin{equation}\label{increment}
+ \Det(K+tI)-\Det(K)
+ \ \ge\ t\{\Det(A+tI/2)+\Det(B+tI/2)\}.
+\end{equation}
+Equality holds for $K=K_0\otimes I_n$ with $K_0$ of size two.
+In particular the common coefficient $1/2$ cannot be increased.
+\end{proposition}
+
+\begin{proof}
+Let $\lambda_i,\alpha_i,\beta_i$ be the decreasing eigenvalues of
+$K,A,B$, respectively. The vector $z_i=\lambda_i+\lambda_{2n+1-i}$
+for $1\le i\le n$ satisfies the majorization
+\begin{equation}\label{major}
+ (z_i)_{i=1}^n\prec(\alpha_i+\beta_i)_{i=1}^n.
+\end{equation}
+That is, every $k$-term sum on the left is bounded above by the
+first $k$ terms on the right, with equality at $k=n$. The $z_i$
+need not be in decreasing order. We include a proof of this consequence
+of the complementary-submatrix theory discussed in Section~1.
+
+Write $M=2n$. Take the flag $F_i$ of spans of the first $i$ orthonormal
+eigenvectors of $K$, in the given order. Assume first that
+$F_i\cap JF_{M-i}=\{0\}$ for every $i$. This condition is dense among
+ordered flags. For a general ordered basis, the determinant of the
+first $i$ basis columns followed by $J$ times the first $M-i$ columns
+is a polynomial. Their product is nonzero at the basis
+\[
+ e_1+f_1,\ldots,e_n+f_n,e_n-f_n,\ldots,e_1-f_1 ,
+\]
+where $e_i,f_i$ are the two block bases. An arbitrarily small
+perturbation and Gram--Schmidt thus give an orthonormal basis with
+the required flag. Retaining the eigenvalues approximates $K$, and
+the spectra of both compressions vary continuously.
+
+The intersections $E_i=F_i\cap JF_{M+1-i}$ have dimension at least one
+and meet $F_{i-1}$ trivially. They are independent lines with
+$JE_i=E_{M+1-i}$. For any $k$ indices $I_0\subset\{1,\ldots,n\}$,
+take the span of those lines and their images under $J$.
+It has dimension $2k$, with $k$ dimensions in each block since
+$J$ interchanges the lines in each pair. Its compression trace for
+$K$ is at most $\sum_{i=1}^k(\alpha_i+\beta_i)$ by the trace maximum
+principle on each block. On the other hand, orthogonalize the chosen
+lines in increasing index order. Each resulting unit vector with
+index $i$ lies in $F_i$, so its Rayleigh quotient is at least
+$\lambda_i$. The same trace is at least $\sum_{i\in I_0}z_i$.
+The full traces agree. This proves \eqref{major}.
+
+The geometric mean $M_n$ of $n$ nonnegative entries is concave,
+homogeneous and symmetric. It is superadditive and decreases under
+a change to a majorizing vector. For positive entries these facts
+also follow by log concavity after dividing vectors by their geometric
+means, and by concavity of the logarithm applied to majorization.
+Take limits for zero entries. Pairing eigenvalues gives
+\begin{align*}
+ \Det(K+tI)
+ &=M_n\big((\lambda_i\lambda_{2n+1-i}+tz_i+t^2)_i\big)\\
+ &\ge\Det(K)+t M_n((z_i+t)_i)\\
+ &\ge\Det(K)+t M_n((\alpha_i+\beta_i+t)_i)\\
+ &\ge\Det(K)+t\{\Det(A+tI/2)+\Det(B+tI/2)\}.
+\end{align*}
+The equality examples reduce to the $2$ by $2$ determinant identity.
+\end{proof}
+
+Returning to real matrices, let $P_X,P_Y$ be the two block projections.
+If $H$ has blocks $A,B$ on the diagonal and
+$H-D\succeq0$ with $D=uP_X+v'P_Y$ and $u,v'>0$, applying
+\eqref{increment} to $D^{-1/2}(H-D)D^{-1/2}$ with $t=1$ gives
+\begin{equation}\label{diff}
+ \Det(H-D)\le\Det(H)-u\Det(B-v'I/2)-v'\Det(A-uI/2).
+\end{equation}
+This holds also for zero parameters when $H$ is positive definite,
+by first replacing $D$ by $(1-\eps)D$, then perturbing the zero
+parameters and taking limits.
+
+For a real positive definite $n$ by $n$ matrix $A$, define its
+effective squared length on an axis by
+\[
+ \beta(A)=\left(\int_{S^{n-1}}(\theta^\tpose A\theta)^{-a}
+                  \ud\omega_n(\theta)\right)^{-1/a},
+\]
+where $\omega_n$ is probability surface measure.
+
+\begin{lemma}\label{axis}
+If $n(p-1)^2\ge4(p-1/2)$, then
+\begin{equation}\label{axisdet}
+ \Det(A-tI)\ge\beta(A)-t
+ \qquad(0\le t\le\tfrac12\lambda_{\min}(A)).
+\end{equation}
+Consequently, if $H\succ0$ has determinant one, $u,v'\ge0$ and
+$H-uP_X-v'P_Y\succeq0$, then
+\begin{equation}\label{effective}
+ \Det(H-uP_X-v'P_Y)\le 1-u\beta(B)-v'\beta(A)+uv'.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $C=A-tI$ and $Y_0=\theta^\tpose C^{-1}\theta$ for uniform
+$\theta$. Changing directions by $\theta\mapsto C^{-1/2}\theta/
+|C^{-1/2}\theta|$ gives
+\[
+ \beta(A)^{-a}=\Det(C)^{-n/2}\E f(Y_0),\qquad
+ f(y)=y^{a-n/2}(1+ty)^{-a}.
+\]
+Indeed the angular Jacobian is $(\det C)^{-1/2}Y_0^{-n/2}$
+by polar integration, and the transformed quadratic form is
+$(1+tY_0)/Y_0$. We have $tY_0\le1$. With $r=a-n/2$ and
+$w=ty/(1+ty)$,
+\[
+ yf'/f=r-aw\ge n(p-1)/2,\qquad
+ y^2 f''/f=(r-aw)^2-r+aw^2\ge0
+\]
+on $y>0,\ ty\le1$, by the hypothesis. Since
+$\E Y_0=\tr(C^{-1})/n\ge1/\Det(C)$, Jensen and monotonicity yield
+$\beta(A)^{-a}\ge(\Det(C)+t)^{-a}$. This proves \eqref{axisdet}.
+The principal block inequalities give $A\succeq uI$, $B\succeq v'I$,
+so applying \eqref{axisdet} twice in \eqref{diff} gives
+\eqref{effective}.
+\end{proof}
+
+\section{High moments without a spectral regularity assumption}\label{moments}
+
+\begin{lemma}\label{window}
+For independent standard real Gaussian variables $G_j$ and
+$b_j\ge0$ with $\sum_j b_j^2=1$ in any finite dimension,
+\[
+ \Prob\left(\left|\sum_j b_j(G_j^2-1)\right|\le\eps\right)
+     \ge c_0\eps,\qquad 0<\eps\le1 ,
+\]
+for some absolute $c_0>0$.
+\end{lemma}
+
+\begin{proof}
+Put $d=\max b_j$. Along any sequence with $d\to0$ the characteristic
+functions
+\[
+ \prod_j e^{-ib_j t}(1-2ib_j t)^{-1/2}
+\]
+converge at fixed $t$ to $e^{-t^2}$, since the error in the expansion
+of the logarithm is $O_t(\sum b_j^3)=O_t(d)$. By concavity of
+$\log(1+4t^2 x)$ on $[0,d^2]$ their absolute values are at most
+$(1+4t^2d^2)^{-1/(4d^2)}$. For $d\le1/3$ the latter is bounded by
+the integrable function obtained at $d=1/3$. Fourier inversion thus
+gives uniform convergence of the densities to the density of a
+centered Gaussian with variance two. In particular for some absolute
+$d_0>0$, all laws with $d<d_0$ have densities bounded below by an
+absolute positive constant on $[-1,1]$. Otherwise one could take a
+contradictory sequence with $d\to0$.
+
+For $d\ge d_0$ split off a largest term, writing the sum as
+$d(G_1^2-1)+Z$. Here $Z$ is independent of $G_1$, centered and has
+variance at most two. The one-sided variance inequality gives
+$\Prob(Z\le d/2)\ge d_0^2/(8+d_0^2)$. Removing $Z<-C$ for a
+sufficiently large absolute $C$ leaves probability bounded below.
+On this event $1-Z/d\in[1/2,1+C/d_0]$. Given $Z$, the probability
+that $G_1^2$ belongs to the interval of length $\eps$ starting at
+$1-Z/d$ is bounded below by a positive constant times $\eps$, by its
+density on $[1/2,2+C/d_0]$. The sum then lies in $[0,d\eps]$.
+\end{proof}
+
+\begin{proposition}\label{gaussian}
+Let $D\ne0$ be real positive semidefinite of any finite size and $G$
+standard Gaussian in that dimension. For real $h\ge1$, define
+\[
+ \cB_h(D)=(2h/e)^h
+ \inf_{0<t<1/\lambda_{\max}(D)}
+       t^{-h}\det(I-tD)^{-1/2}.
+\]
+There is an absolute $c>0$ such that
+\begin{equation}\label{Gmom}
+ \frac c{\sqrt h}\cB_h(D)\le \E(G^\tpose DG)^h\le\cB_h(D).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $S=G^\tpose DG$. The upper bound uses
+$x^h\le(2h/(et))^h e^{tx/2}$ for $x\ge0$ and
+$\E e^{tS/2}=\det(I-tD)^{-1/2}$. The minimizing $t$ is the unique
+solution of
+\[
+ \sum_j\frac{t\lambda_j}{1-t\lambda_j}=2h
+\]
+in the displayed interval, since the left side increases continuously
+from zero to infinity. Under the probability tilted by
+$e^{tS/2}/\E e^{tS/2}$, the variable $W=tS/(2h)$ has law
+$\sum_j w_j G_j^2$ for independent standard Gaussians and
+$w_j=t\lambda_j/(2h(1-t\lambda_j))$. These weights are nonnegative
+and sum to one. Applying Lemma~\ref{window} with
+$b_j=w_j/\norm{w}_2$ and $\eps=1/(2\sqrt h)$, using
+$\norm{w}_2\le1$, gives tilted probability at least
+$c_0/(2\sqrt h)$ of $|W-1|\le1/(2\sqrt h)$. Undoing the tilt yields
+\[
+ \frac{\E S^h}{\cB_h(D)}
+    =\E_{\rm tilt}\exp\{h(\log W-W+1)\}.
+\]
+On this event the integrand is bounded below by an absolute positive
+constant by Taylor's formula on $[1/2,3/2]$.
+\end{proof}
+
+The order of the loss in \eqref{Gmom} is needed for spectra of rank
+one. For a rank-one matrix with nonzero eigenvalue one, $t=2h/(2h+1)$, the moment is
+$2^h\Gamma(h+1/2)/\sqrt\pi$ and the expression $\cB_h$ equals
+$((2h+1)/e)^h\sqrt{2h+1}$. Stirling's formula gives a ratio of order
+$h^{-1/2}$.
+
+\subsection{Positive parts of signed quadratic forms}
+
+For $-1\le r\le1$, put
+\[
+ D_r(T)=T^{-\tpose}(P_X+rP_Y)T^{-1},\qquad
+ M_r(T)=\int (z^\tpose D_r(T)z)_+^h\ud\omega(z) .
+\]
+Here $w_+=\max(w,0)$, and a tilde denotes exchanging the projections
+$P_X,P_Y$ before applying $T^{-1}$. Let $C\ge1$ and define
+\[
+ H_C=\begin{pmatrix}CI & \sqrt{C^2-1}\,I\\
+                 \sqrt{C^2-1}\,I&CI\end{pmatrix},\qquad T_C=H_C^{1/2}.
+\]
+
+\begin{proposition}\label{signed}
+Assume $h=n(p-1)\ge1$ and $n(p-1)^2\ge4(p-1/2)$. Let $T\in\cT$,
+let $A,B$ be the diagonal blocks of $H=T^\tpose T$, and suppose
+\begin{equation}\label{condition}
+ \beta(A)\ge C,\qquad \beta(B)\ge C.
+\end{equation}
+Then for an absolute $c'>0$,
+\[
+ \max(M_r(T),\widetilde M_r(T))\ge\frac{c'}{\sqrt h} M_r(T_C).
+\]
+For $0\le r\le1$ each ordering works. For $-1\le r<0$ the factor can
+be replaced by $1/2$ in the maximum bound.
+\end{proposition}
+
+\begin{proof}
+For $r\ge0$ and $0<t<1/\lambda_{\max}(D_r(T))$, \eqref{effective}
+implies
+\begin{align*}
+ \det(I-tD_r(T))^{1/n}
+ &=\Det(H-tP_X-rtP_Y)\\
+ &\le1-t(1+r)C+rt^2\\
+ &=\det(I-tD_r(T_C))^{1/n}.
+\end{align*}
+To justify the last equality, the polynomial is positive throughout
+the test interval and equals one at zero. It is the determinant of
+the scalar $2$ by $2$ block after subtraction. Consequently the first
+singularity for $T_C$ cannot occur within that interval. This also
+justifies the comparison of infima $\cB_h(D_r(T))\ge\cB_h(D_r(T_C))$.
+Apply \eqref{Gmom} to both forms and cancel the common radial Gaussian
+moment. Exchanging the projections gives the other ordering.
+
+Let $r=-k$, $0<k\le1$. The principal blocks of $H^{-1}$ have
+determinants $\det B,\det A$ by Schur complementation and $\det H=1$.
+By \eqref{axisdet} with $t=0$ and \eqref{condition}, each of their
+traces divided by $n$ is at least $C$. Choose the ordering in which
+the larger trace corresponds to the positive projection.
+There are $n$ positive and $n$ negative eigenvalues of $D_{-k}(T)$.
+Write $L_+,L_-$ for their respective mean absolute values.
+Trace and determinant give
+\[
+ L_+-L_-\ge(1-k)C,\qquad L_+L_-\ge k.
+\]
+Indeed the trace is the difference of the two block traces with
+the second multiplied by $k$, and the absolute determinant is $k^n$.
+For $T_C$ the corresponding eigenvalues have constant magnitude within
+each sign class, say $L_+^*,L_-^*$, attaining both equalities. Thus
+$L_+\ge L_+^*$ by the quadratic inequality
+$L_+^2-(1-k)C L_+\ge k$.
+
+Condition a uniform unit vector on its squared projection $w$ to
+the positive eigenspace, where $w\sim\mathrm{Beta}(n/2,n/2)$.
+Convexity of $x_+^h$ and averaging in the two eigenspaces give
+\[
+ M_{-k}(T)\ge \E(wL_+-(1-w)L_-)_+^h
+\]
+in the chosen ordering. On $w\ge1/2$ the expression inside the
+positive part is $(2w-1)L_++(1-w)(L_+-L_-)$, at least its starred
+value. The starred integrand is nondecreasing in $w$, so the symmetric
+beta law places at least half its integral in this upper half.
+This proves the negative case.
+\end{proof}
+
+\section{A common test for all operators}\label{common}
+
+Return to $1<m<2$ with $\rho_*,L$ from Lemma~\ref{scalar}. We must
+handle a probability on operators, whereas \eqref{condition} need
+not hold for individual operators. Define once and for all
+\begin{equation}\label{rstar}
+ C=(1-\rho_*^2)^{-1/2},\qquad
+ r=e^{2L}\frac{v-\tanh(mL)}{v+\tanh(mL)}.
+\end{equation}
+Then $r\ge-1$ by \eqref{sign} and $r\le1$ since
+$\tanh(mL)\ge v\tanh L$. Equality in \eqref{sign} gives $r=-1$.
+We use the probability
+\begin{equation}\label{test}
+ \dd\pi_r(x)=Z_r^{-1}(|X|^2+r|Y|^2)_+^h\,d_m(x)^{-s}\ud\omega(x)
+\end{equation}
+and its block exchange $\widetilde\pi_r$. The normalizer $Z_r$ is
+finite and strictly positive. By \eqref{polar} the expected ratio at
+fixed $T$ under this probability is
+\begin{equation}\label{Mconnection}
+ \int d_m(x)^s |Tx|^{-s}\ud\pi_r(x)=M_r(T)/Z_r .
+\end{equation}
+
+\begin{lemma}\label{testex}
+For the $T_C$ in Proposition~\ref{signed} with \eqref{rstar},
+\[
+ M_r(T_C)/Z_r\ge \exp\{npF_*-O_{p,m}(\log n)\}.
+\]
+The exchanged probability gives the same value.
+\end{lemma}
+
+\begin{proof}
+For $t=\log(|X|/|Y|)\in\R$ the density under $\pi_r$ is proportional
+to $\exp(n\Xi(t))$, where
+\[
+ \Xi(t)=(p-1)\log\big((e^t+r e^{-t})/2\big)-p f_m(|t|)
+\]
+and the value is $-\infty$ if the logarithm is undefined. This follows
+from the sphere density in Section~\ref{asymp}. The powers of $\cosh t$
+cancel because $a-h=n$.
+
+The maximum is at $t=L$. It suffices to consider $t\ge0$ since replacing
+a negative $t$ by $|t|$ cannot decrease $\Xi$. On the positive domain
+the derivative divided by $p$ is
+\[
+ v\frac{e^{2t}-r}{e^{2t}+r}-\tanh(mt).
+\]
+It vanishes at $L$ by \eqref{rstar}, where $e^{2L}+r>0$. If $r\le0$
+this derivative expression is strictly decreasing. For $0<r\le1$
+write $r=e^{-2d}$, $d\ge0$. The derivative has the sign of
+$v\tanh(t+d)-\tanh(mt)$. For $d=0$ the maximum is at zero.
+For $d>0$ a positive root requires $mt<t+d$, where the ratio
+$\tanh(mt)/\tanh(t+d)$ increases strictly. Its logarithmic
+derivative is $2m/\sinh(2mt)-2/\sinh(2(t+d))>0$. The ratio goes
+from zero to one on that interval, so the root is unique and gives
+a maximum. The tails satisfy $\Xi(t)\le-|t|+O_{p,m}(1)$. In particular
+\[
+ \int_\R e^{n\Xi(t)}\ud t\le e^{(n-1)\Xi(L)}\int_\R e^{\Xi(t)}\ud t
+    \le C_{p,m}\,e^{n\Xi(L)} .
+\]
+
+Given $t$, the two block directions remain independent and uniform.
+Thus $T_C=T_{\rho_*,I}$ has the same angular integral as the Haar
+average at that ratio of lengths. Take $u_*\in(0,1)$ from \eqref{b}
+at $l=L$. Use the rectangle
+$[L,L+1/n]\times[u_*,u_*+1/n]$ for all sufficiently large $n$.
+On it $\Xi(t)\ge\Xi(L)-O_{p,m}(1/n)$ and
+$G_{\rho_*}(|t|,u)\ge F_*-O_{p,m}(1/n)$, by bounded local derivatives.
+In this rectangle the angular density multiplied by the ratio is
+$c_n(1-u^2)^{-3/2}\exp(npG_{\rho_*}(|t|,u))$. The normalization bound
+and the area of the rectangle give the assertion. Block exchange
+commutes with $T_C$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{real}]
+Take the two laws $\pi_r,\widetilde\pi_r$ and uniform probabilities on
+the two pure block unit spheres, each with weight $1/4$. Denote this
+single test probability by $\Pi$. For a fixed $T\in\cT$ use the
+diagonal blocks $A,B$ of $T^\tpose T$. Assume $n$ is sufficiently large
+depending on $p$ to meet the two numerical conditions of
+Proposition~\ref{signed}.
+
+If the axis is active and $\beta(A)< C$, the average ratio on its
+pure sphere is
+\[
+ \exp\{np(c_m-\log\beta(A))\}\ge
+ \exp\{np(c_m-\log C)\}=\exp(npF_*).
+\]
+The same conclusion holds with $B$ on the other axis. If the axis is
+active and neither inequality holds, Proposition~\ref{signed},
+\eqref{Mconnection} and Lemma~\ref{testex} give the required lower
+bound from one of the two mixed tests, with a loss at most a constant
+times $\sqrt h$ in the factor.
+
+If the axis is inactive then $r=-1$. The sum of the two positive-part
+numerators is the absolute moment from Lemma~\ref{absolute}.
+Therefore $M_{-1}(T)+\widetilde M_{-1}(T)$ is at least the
+corresponding sum for $T_C$, since $T_C$ preserves $Q$. Lemma~\ref{testex}
+applies again, with no condition on $\beta(A)$ or $\beta(B)$.
+
+In all cases the same $\Pi$ satisfies
+\[
+ \int d_m(x)^s|Tx|^{-s}\ud\Pi(x)\ge
+     \exp\{npF_*-O_{p,m}(\log n)\}
+\]
+with an error independent of $T$. Integrate against an arbitrary law
+on $T$ and apply Tonelli. The supremum in $x$ is at least this average.
+The upper estimate \eqref{fixedup} for $\rho_*$ completes the proof.
+\end{proof}
+
+\section{A purely algebraic separation}\label{strict}
+
+\begin{proof}[Proof of Proposition~\ref{gap}]
+Fix $p=2$ and $m=6/5$. At $l=0$ use $b$ in \eqref{b}, so that
+$2\rho^2=b+b^2$ and $1-u^2=(1-b)/(1+b)$. Thus
+\[
+ F_\rho(0)-F_\rho(\infty)
+  =-\tfrac14\big(3\log(1-b)+\log(1+b)\big)-\tfrac16\log 2.
+\]
+The balanced value increases strictly with $\rho>0$ by \eqref{rhosign},
+since $b>\rho^2$. The axial value decreases strictly. The intersection
+is given by the unique $b$ in $(0,1)$ satisfying
+\[
+ 4(1-b)^9(1+b)^3=1.
+\]
+The left side decreases strictly, and substitution gives
+$1/6<b<1/5$. At this parameter, $V(0)$ interpreted by continuity
+is $1/6<b$, so $F_\rho(l)$ decreases immediately to the right of zero
+by \eqref{deriv}. The proof of Lemma~\ref{scalar} excludes a second
+finite local maximum. Both endpoints therefore maximize $F_\rho$
+and their intersection minimizes the maximum. It follows that
+\[
+ e^{24L}=4(1-b(1+b)/2)^6>4(22/25)^6>37/20.
+\]
+By \eqref{Qexp}, $4L_Q=-\log2-\max_l H_{6/5}(l)$. Evaluating
+$H_{6/5}$ at $l=(5/2)\log y$ with $y=7/5$ gives
+\[
+ e^{24L_Q}\le\frac{(y^6+1)^{10}}{1024\,y^{15}(y^5-1)^6}<91/50 .
+\]
+The last two rational comparisons can be checked by clearing denominators.
+\end{proof}
+
+\section{Application to periodic energy comparisons}\label{application}
+
+For clarity we state what the directional calculation implies about
+actual point configurations. Let $V_N$ be the Euclidean unit ball
+volume. At intensity $1/V_N$ let $E_s(d)$ be the infimum of
+\begin{equation}\label{energy}
+ \frac1M \sum_{i,j=1}^M\sum_{\ell\in\Lambda}'
+   d(z_j+\ell-z_i)^{-s}
+\end{equation}
+over full-rank period lattices $\Lambda$ with $M$ representatives
+distinct modulo $\Lambda$, $\det\Lambda=M V_N$. The prime omits only
+$i=j,\ell=0$. A length comparable to Euclidean length has a finite
+sum at every fixed input, since $s>N$. The infimum is positive. Indeed,
+partition a large box into cubes of volume $2V_N$ and count ordered
+pairs of distinct centers in the same cube. As the box grows through
+unions of such cubes, the number of centers divided by the number of
+cubes tends to two by periodicity. Cauchy--Schwarz gives at least
+$1-o(1)$ such pairs per center. Their lengths have a uniform upper
+bound depending on $d,N$ only. The full sum per center in growing
+boxes tends to \eqref{energy} when all neighbors of each starting
+point are included, by the periodic frequencies of the labels.
+
+No change in the infimum results from requiring a cubic period.
+For a fixed input take its intersection with a cube of side $R_0$ and
+repeat with spacing $R_0+2R_0^\eta$, where $1/p<\eta<1$. The
+within-cube sum per center is bounded above by the original average
+plus $o(1)$. Image cubes at bounded nonzero index have gap at least
+$2R_0^\eta$, and more distant cubes give a summable tail bounded by
+$O(R_0^{N-s})$ per center. Thus the total image cost is
+$O(R_0^{N-\eta s})=o(1)$. The number of centers is asymptotic to
+$R_0^N/V_N$, so a dilation by $1+o(1)$ restores the intensity. These
+limits are taken at fixed dimension and fixed parameters.
+
+Define the logarithmic pressure
+\[
+ P_s(d)=-\frac1s\log E_s(d)
+     +\frac1N\left(\log\frac p{p+1}+\frac1p\log\frac2{p+1}\right).
+\]
+The common additive term cancels from all comparisons below.
+
+\begin{corollary}\label{pressure}
+For $1\le m\le\infty$,
+\[
+ 0\le P_s(d_m)-P_s(d_1)\le\cL_n(p,m).
+\]
+In the maximum case the left side can be strengthened to
+\[
+ P_s(d_\infty)-P_s(d_1)
+ \ge\frac{2\log\Gamma(1+s/4)-\log\Gamma(1+s/2)+(s/2)\log2}{s}.
+\]
+\end{corollary}
+
+\begin{proof}
+The first lower bound follows from $d_m\ge d_1$. Apply each $T$ to
+the points and periods together. Intensity is unchanged, so each
+Euclidean energy so obtained is at least $E_s(d_1)$. Average the
+transformed sums by Tonelli and use \eqref{minimax} on every
+displacement. Taking the two infima gives
+$E_s(d_1)\le\cM(d_m)E_s(d_m)$, as required.
+
+For the other direction let $E_1,E_2$ be independent mean-one
+exponentials, $R_i=\sqrt{2E_i}$ and $D=\sqrt{R_1R_2}$.
+Apply the determinant-one map $S(X,Y)=(DX/R_1,DY/R_2)$, under the
+law weighted by $D^s/\E D^s$. The random variable
+$\min(R_1/(\sqrt2 |X|),R_2/(\sqrt2 |Y|))$ has survival probability
+$\exp(-u^2|x|^2)$ at $u\ge0$, with division by zero interpreted as
+$+\infty$. Its $s$th moment is $\Gamma(1+s/2)|x|^{-s}$, while
+$\E D^s=2^{s/2}\Gamma(1+s/4)^2$. Thus the changed expectation
+of $d_\infty(Sx)^{-s}$ is the Euclidean kernel times the ratio
+$\Gamma(1+s/2)/\E D^s$. Applying this to every displacement proves
+the strengthened bound.
+\end{proof}
+
+By Stirling's formula or \eqref{largeanswer}, for fixed $p>1$ the
+limiting upper cost in the maximum case is
+\[
+ \frac{\log 2}2+
+ \frac{(p-\tfrac12)\log(p-\tfrac12)-p\log p
+       +\tfrac p2\log(p/2)-\tfrac{p-1}2\log((p-1)/2)}{2p}.
+\]
+As $p\downarrow1$ this is
+$\tfrac14(p-1)\log(1/(p-1))+O(p-1)$. As $p\to\infty$ it tends
+to $(\log2)/2$. These statements concern the cost after taking the
+dimension limit. A minimax test on individual directions need not
+occur as the distribution of energy-carrying edges of any periodic
+minimizer. No matching lower bound for the true pressure gap follows
+from the optimality in \eqref{minimax}.
+
+\section*{Scope, verification and authorship}
+The question whether $-\log_2(\Delta_n)/n$ converges for the optimal density
+$\Delta_n$ of arbitrary Euclidean sphere packings remains open.
+Supplementary programs check finite spherical integrals, spectral products, Littlewood--Richardson tableaux, a derivative sign, finite Gaussian moments and a strict example. The numerical quadratures are diagnostics. No limiting assertion depends on them.
+
+The author uses the publication name janahesse580, set the research
+objectives, directed the project and authorized public release.
+OpenAI Codex carried out substantial mathematical development, including
+proposing arguments and checking them, searched the literature, wrote
+and ran the verification code, and drafted and revised the manuscript.
+These checks are internal. The work has not been peer reviewed.
+The literature comparisons describe the sources examined and do not
+establish priority.
+
+\begin{thebibliography}{99}
+\bibitem{BP}
+R.\,W. Butler and M.\,S. Paolella.
+Uniform saddlepoint approximations for ratios of quadratic forms.
+\emph{Bernoulli} \textbf{14} (2008), 140--154.
+\doi{10.3150/07-BEJ6169}.
+
+\bibitem{KK}
+N.\,J. Kalton and A. Koldobsky.
+Intersection bodies and $L_p$-spaces.
+\emph{Advances in Mathematics} \textbf{196} (2005), 257--275.
+\doi{10.1016/j.aim.2004.09.002}.
+
+\bibitem{KZ}
+N.\,J. Kalton and M. Zymonopoulou.
+Positive definite distributions and normed spaces.
+\emph{Advances in Mathematics} \textbf{227} (2011), 986--1018.
+\doi{10.1016/j.aim.2011.02.019}.
+
+\bibitem{K}
+A. Koldobsky.
+Positive definite distributions and subspaces of $L_{-p}$ with
+applications to stable processes.
+\emph{Canadian Mathematical Bulletin} \textbf{42} (1999), 344--353.
+\doi{10.4153/CMB-1999-040-5}.
+
+\bibitem{LP}
+C.-K. Li and Y.-T. Poon.
+Principal submatrices of a Hermitian matrix.
+\emph{Linear and Multilinear Algebra} \textbf{51} (2003), 199--208.
+\doi{10.1080/0308108031000069164}.
+
+\bibitem{LR}
+A. Lijoi and E. Regazzini.
+Means of a Dirichlet process and multiple hypergeometric functions.
+\emph{Annals of Probability} \textbf{32} (2004), 1469--1495.
+\doi{10.1214/009117904000000270}.
+
+\bibitem{TT}
+R.\,C. Thompson and S. Therianos.
+Inequalities connecting the eigenvalues of a Hermitian matrix with
+the eigenvalues of complementary principal submatrices.
+\emph{Bulletin of the Australian Mathematical Society}
+\textbf{6} (1972), 117--132.
+\doi{10.1017/S0004972700044324}.
+
+\bibitem{TTpos}
+R.\,C. Thompson and S. Therianos.
+The eigenvalues of complementary principal submatrices of a positive
+definite matrix. \emph{Canadian Journal of Mathematics}
+\textbf{24} (1972), 658--667.
+\doi{10.4153/CJM-1972-061-6}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,1285 @@
+% This standalone preprint is released under CC BY 4.0.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,xcolor,fancyhdr}
+\usepackage{microtype}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{ink}{RGB}{19,44,66}
+\definecolor{accent}{RGB}{0,95,104}
+\hypersetup{pdftitle={Block directions in hypersingular energy and periodic local minima},pdfauthor={janahesse580},
+  pdfsubject={Research preprint, version 1.0.0. Not peer reviewed.},
+  colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+\urlstyle{same}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\headrulewidth}{.25pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Block directions in hypersingular energy}
+\fancyhead[R]{\small\color{ink}janahesse580}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint \quad v1.0.0 \quad 2026}
+\fancyfoot[R]{\footnotesize\color{ink}CC BY 4.0 \qquad \thepage}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\ud}{\,\dd}
+\newcommand{\tpose}{\mathsf T}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\sh}{\mathcal S}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\Dir}{Dirichlet}
+\DeclareMathOperator{\Beta}{Beta}
+\DeclareMathOperator{\sgn}{sgn}
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\small\color{accent} RESEARCH PREPRINT \quad / \quad DISCRETE GEOMETRY
+\hfill \textbf{v1.0.0}}\par
+\vspace{4pt}
+\hrule height .55pt
+\vspace{14pt}
+{\raggedright\color{ink}\fontsize{21}{25}\selectfont\bfseries
+Block directions in hypersingular energy\\and periodic local minima\par}
+\vspace{10pt}
+\noindent{\large janahesse580}\hfill{\small December 2026}\par
+\vspace{13pt}
+\noindent{\sffamily\bfseries\small\color{accent} ABSTRACT}\par
+\smallskip
+\begingroup\small\noindent
+We sample ordered displacements of a periodic set in proportion to their inverse-power energies and record the share of each Euclidean block in a power mean. For every minimizing sequence, each weak limit satisfies an entropy lower bound with an explicit Dirichlet benchmark. An averaged deformation with rectangular off-diagonal blocks gives an upper bound, including when the dimensions differ. Integration compares optimal energies along the power scale. We represent the exact remainder by a common configuration subjected to random volume-preserving dilations and compute the best directional constant for block diagonal maps with a fixed outer aggregation. Finally, for two sufficiently large blocks and outer exponent greater than two, we construct strict local minima under perturbations of every finite period. The power threshold is independent of the period. Their limiting directional relative entropy can approach its largest possible value, although their hard separation is far below the global optimum.\par
+\endgroup
+\vspace{10pt}
+\noindent{\footnotesize\itshape This AI-assisted preprint has not been peer reviewed.
+The final section before the references describes the research process.}\par
+\vspace{7pt}
+\hrule height .25pt
+
+\section{Which block carries a short displacement?}
+
+Short displacements dominate hypersingular energies. If space is
+split into blocks, it matters whether the short edges use all blocks
+in proportion to their dimensions, or concentrate in just one. We ask
+what optimizing the energy forces on this distribution. We prove
+bounds on both sides for two Euclidean blocks, give an exact integral
+description of the remaining pressure difference, and investigate the
+weaker requirement of local minimality under all changes of period.
+
+\subsection{Configurations and energy weights}
+
+Let $N=n_1+\cdots+n_k$ with $k\ge2$, $n_i\ge1$ and $w_i=n_i/N$.
+Fix $s=Np$ with $p>1$. Write $V_N$ for Euclidean unit ball volume.
+A periodic configuration $Z$ of intensity $1/V_N$ is a union of
+$M$ distinct cosets $z_i+\Lambda$ of a full-rank lattice of covolume
+$M V_N$. For a continuous length $d$, positive off the origin and
+positively homogeneous of degree one, put
+\begin{align}
+ \cE(d,Z)&=\frac1M\sum_{i,j=1}^M\sum_{\ell\in\Lambda}'
+              d(z_j+\ell-z_i)^{-s},\qquad E(d)=\inf_Z\cE(d,Z),\label{e}\\
+ P(d)&=-\frac{\log E(d)}s+
+       \frac1N\left(\log\frac p{p+1}+\frac1p\log\frac2{p+1}\right).
+ \label{P}
+\end{align}
+The prime removes only $i=j,\ell=0$. All ordered pairs and nonzero
+self-images count. All logarithms are natural. The same additive
+constant in the pressure occurs throughout, so it cancels in every
+difference. The infimum allows all $M$ and period lattices.
+
+The sum converges by comparison with Euclidean distance and $s>N$.
+Also $0<E(d)<\infty$. For positivity, partition large boxes into
+cubes of volume $2V_N$. The number of centers per cube tends on
+average to two for each fixed periodic input. By Cauchy--Schwarz
+there are at least $1-o(1)$ ordered same-cube pairs of distinct points
+per center, each within a common length bound depending only on $N,d$.
+Including all images from each starting point can only increase this
+sum. The full per-center average converges to \eqref{e} by periodicity.
+Finiteness follows from any lattice trial.
+
+One can equivalently take cubic periods. Cut a fixed trial by a cube
+of side $R$ and repeat with spacing $R+2R^\eta$ for $1/p<\eta<1$.
+The within-cube average is at most the full average plus $o(1)$.
+The neighboring copies cost $O(R^{N-\eta s})$ per center and the
+other copies $O(R^{N-s})$ by summability. A uniform dilation by
+$1+o(1)$ restores intensity. We will use the unrestricted description
+when applying determinant-one deformations to points and periods.
+
+For $X=(X_1,\ldots,X_k)$ let $L_i(X_i)=d_i(X_i)/\sqrt{w_i}$, where
+each $d_i$ is a continuous length as above. For $t>0$ put
+\begin{equation}\label{length}
+ d_t(X)=\left(\sum_i w_i L_i(X_i)^{2/t}\right)^{t/2},\qquad
+ d_0(X)=\max_i L_i(X_i).
+\end{equation}
+We write $P(t)=P(d_t)$, $E_t=E(d_t)$. When all block lengths
+$d_i$ are Euclidean, the aggregate at $t=1$ is Euclidean as well.
+No triangle inequality is needed for the general results.
+
+For fixed $Z,t>0$, choose a displacement from \eqref{e} with
+probability proportional to its contribution. Record the shares
+\begin{equation}\label{shares}
+ a_i=\frac{w_i L_i(X_i)^{2/t}}{d_t(X)^{2/t}},\qquad
+ D(a\Vert w)=\sum_i a_i\log(a_i/w_i).
+\end{equation}
+Here $0\log0=0$. We call $\nu$ a limiting share law if it is any
+weak limit of the resulting distributions along configurations with
+$\cE(d_t,Z)\to E_t$. The simplex is compact. All parameters, including
+the dimension and $t$, are fixed when taking this limit.
+
+\subsection{Principal conclusions}
+
+Write $\psi=(\log\Gamma)'$ and put
+\begin{equation}\label{J}
+ r=st/2,\qquad
+ J_s(t;w)=\frac{\sum_i\log\Gamma(1+rw_i)-\log\Gamma(1+r)
+                -r\sum_i w_i\log w_i}{s}.
+\end{equation}
+We abbreviate this to $J_s(t)$ when the weights are clear.
+In particular $J_s(0)=0$.
+
+\begin{theorem}[A Dirichlet lower bound]\label{benchmark}
+For $t>0$, every limiting share law satisfies $\E_\nu a_i=w_i$ and
+\begin{align}
+ \E_\nu D(a\Vert w)&\ge\E D(A\Vert w)\notag\\
+ &=\sum_i w_i\big(\psi(1+rw_i)-\log w_i\big)-\psi(1+r),
+ \quad A\sim\Dir(rw_1,\ldots,rw_k).\label{entropyineq}
+\end{align}
+Equality holds exactly when each one-coordinate marginal is the
+corresponding beta law. For $0\le t_0<t_1<\infty$,
+\begin{equation}\label{pressure}
+ P(t_0)-P(t_1)\ge J_s(t_1)-J_s(t_0).
+\end{equation}
+Moreover $P'(0+)=\frac12\sum_i w_i\log w_i$.
+\end{theorem}
+
+The benchmark involves the power $s$. It need not be the law obtained
+from a uniform Euclidean direction. The equality criterion is marginal,
+with no assertion that it determines the full joint law.
+
+\begin{theorem}[Upper bound for two blocks]\label{upper}
+Suppose the block lengths are Euclidean, $k=2$, $w_1=w$, $w_2=e=1-w$,
+and $0<t\le1$. Put
+\[
+ \HH(w)=-w\log w-e\log e,\quad
+ C_w=\max\left\{\frac{-\log w}{e},\frac{-\log e}{w}\right\},
+ \quad v_{p,N}=\frac{p-1+2/N}{p}.
+\]
+For each limiting share law,
+\begin{equation}\label{mainupper}
+ \E_\nu D(a\Vert w_{\rm vec})\le
+       \min\{\HH(w),C_w v_{p,N}/t\},\qquad w_{\rm vec}=(w,e).
+\end{equation}
+If $n_1=n_2=n$ we also have, with $b=n/(2np-n+2)$,
+\begin{equation}\label{eqentropy}
+ \E_\nu D(a\Vert w_{\rm vec})\le(\log 2)(1-b^{1/t}).
+\end{equation}
+Half the integral of either applicable bound from $0$ to $1$ bounds
+$P(0)-P(1)$ above.
+\end{theorem}
+
+In particular, when $p\downarrow1$ and $N\to\infty$, for block
+proportions bounded away from zero and $t$ bounded away from zero
+in this interval, the shares concentrate in mean square at the
+dimension proportions. We give the second variation responsible
+for this in Section~\ref{rect}. For large $p$, the improvement in
+\eqref{eqentropy} over the trivial bound tends to zero.
+
+Sections~\ref{mix}--\ref{groups} give a dilation representation, an
+exact remainder in \eqref{pressure} and the optimal worst-direction
+constant when the finest blocks must be preserved. Section~\ref{loc}
+and the subsequent sections give a different test of the scope of
+the variational results. For outer exponent $q>2$ we exhibit periodic
+local minima stable for every finite period above a common power
+threshold. In equal block dimensions their limiting relative entropy
+approaches $\log2$ on first sending $s$ to infinity, then increasing
+dimension. The configurations are quantitatively far from globally
+optimal in the hard limit. Thus the example addresses what local
+tests alone can force.
+
+\subsection{Background}
+
+The transform used to introduce $A$ is the finite-support
+Markov--Krein identity. See Lijoi and Regazzini
+\cite[Theorem~1]{LR} and James \cite[(1.2)--(1.3)]{James}.
+For log-gamma factorization and selfdecomposability see
+\cite[Theorem~2.1, Corollary~2.5 and Proposition~2.7]{JJR}.
+Stable-variable representations of hierarchical power expressions
+are familiar from nested Gumbel models
+\cite[Examples~2.4--2.5 in the preprint]{HHP}. Our use of these
+ideas couples the dilations by a determinant constraint, retains
+the true period images, and compares a single fixed input across
+the dilation distribution. The Mellin test for matrices in
+Section~\ref{groups} is on the side $s>N$. For the role of Mellin
+transforms in absolute sums and embeddings see \cite[Section~4]{KZ}.
+
+Sch\"urmann \cite[Theorem~3.4]{Sch} characterizes strict periodic
+extremality of Euclidean lattices. For periodic energy variations
+and spherical designs see Coulangeon and Sch\"urmann
+\cite{CS,CSE}, including the erratum. Their later work
+\cite[Theorem~4.3, Section~7 and Theorem~8.1]{CS2} treats criticality
+and local Gaussian optimality, in particular a large-parameter
+result for $D_n^+$ in odd dimensions $n\ge9$. For Fourier methods
+in lattice stability see Hudson and Ortner \cite{HO}. Our local
+construction uses a two-block non-Euclidean length. Its contact
+system has a residual affine shear space, and the proof must
+control this space at second order as well as all nontrivial
+periodic translation modes. We prove the hard separation assertion
+separately.
+
+\section{Dilation tests and entropy}
+
+\subsection{A transform inequality}
+
+Fix $z_i>0$. Multiply block $i$ by $z_i^{t/2}$ and all of space by
+$\prod_i z_i^{-tw_i/2}$. The total determinant is one. Compare the
+energy after the change with $E_t$, divide by the original energy
+and pass to a subsequence defining $\nu$. The integrand in the limit
+is bounded and continuous in the shares. Thus
+\begin{equation}\label{scale}
+ \E_\nu\left(\sum_i z_i a_i\right)^{-r}\ge
+ \prod_i z_i^{-rw_i}
+ =\E\left(\sum_i z_i A_i\right)^{-r}.
+\end{equation}
+For the last identity integrate $\prod_i u_i^{rw_i-1}\exp(-z_i u_i)$
+over the positive orthant, both by separation and by introducing
+$v=\sum_i u_i$ and the proportions $u_i/v$. Integration in $v$
+gives the negative power. The case $z_i=1$ fixes the normalization.
+
+The two sides agree at the all-ones vector. Along every line
+$z_i=1+\eps b_i$, the linear terms agree and the second derivative
+of the difference is nonnegative. This gives $\E_\nu a_i=w_i$ and
+\begin{equation}\label{var}
+ \Var_\nu(b\cdot a)\ge
+ \frac{\sum_i w_i b_i^2-(\sum_i w_i b_i)^2}{r+1}.
+\end{equation}
+In particular $\E_\nu(1-\sum_i a_i^2)\le r(1-\sum_i w_i^2)/(1+r)$.
+
+\subsection{A positive remainder}
+
+Let $F(u)=u\log u$ on $[0,\infty)$ by continuity. For every $r>0$,
+\begin{equation}\label{integral}
+ F(u)-u+1=\frac1r\int_0^\infty v^r
+ \left[(v+u)^{-r}-(v+1)^{-r}+r(u-1)(v+1)^{-r-1}\right]\ud v.
+\end{equation}
+The brackets are nonnegative by convexity. For $u>0$, two
+differentiations give $(r+1)\int_0^\infty v^r(v+u)^{-r-2}\ud v=1/u$.
+These operations are justified locally by integrable bounds, with
+decay $O(v^{-2})$ at infinity after removal of the tangent. The
+value and derivative at 1 agree. To include $u=0$, use
+$v^r(v+u)^{-r}\le1$ near zero and the uniform second-order bound at
+infinity for $0\le u\le1$.
+
+For $b_i\ge0$, subtract the expectations of \eqref{integral} at
+$b\cdot a$ and $b\cdot A$ using equality of the means. By
+\eqref{scale} the result is
+\begin{align}
+ &\E_\nu F(b\cdot a)-\E F(b\cdot A)\notag\\
+ &\hspace{9mm}=\frac1r\int_0^\infty v^r\left[
+ \E_\nu(v+b\cdot a)^{-r}-\prod_i(v+b_i)^{-rw_i}\right]\ud v\ge0.
+ \label{frem}
+\end{align}
+Equality forces equality of the transforms at every $v>0$ by
+continuity. Expanding at infinity gives all moments, which determine
+the distributions on a compact interval. The converse is immediate.
+Taking coordinate vectors $b$ and adding proves the comparison and
+the equality criterion in \eqref{entropyineq}. To evaluate the benchmark,
+differentiate the beta moment
+$\E A_i^\gamma=\Gamma(rw_i+\gamma)\Gamma(r)/
+(\Gamma(rw_i)\Gamma(r+\gamma))$ at $\gamma=1$.
+
+\subsection{The derivative of the optimal value}
+
+At each fixed displacement,
+\begin{equation}\label{diff}
+ \partial_t\log d_t=-D(a\Vert w)/2,\qquad
+ \partial_t^2\log d_t=\frac1{2t}\Var_{i\sim a}\big(\log(a_i/w_i)\big).
+\end{equation}
+Zero coordinates carry no mass. The second derivative is bounded
+uniformly over directions on compact subintervals of $t>0$ by
+boundedness of $x\log^2 x$ on $[0,1]$. The first derivative has
+absolute value at most $\frac12\max_i\log(1/w_i)$, including as a
+Lipschitz estimate down to zero by \eqref{length}. These bounds
+allow termwise differentiation in the fixed-input pressure
+$P_Z(t)$ defined by replacing $E$ by $\cE$ in \eqref{P}. Its first
+derivative is the energy-weighted mean of the first derivative in
+\eqref{diff}. Its second derivative is the corresponding mean of
+the second derivative minus $s$ times the variance of the first.
+In particular the Taylor bound is uniform in $Z$ at fixed $s,w,t>0$.
+
+Now $P=\sup_Z P_Z$ is Lipschitz. At any point $t>0$ of differentiability,
+compare $P(t+h)$ with $P_Z(t+h)$ along a sequence realizing $\nu$ at
+$t$. The Taylor bound gives
+$P(t+h)-P(t)\ge-h\E_\nu D(a\Vert w)/2-O(h^2)$. Taking both signs
+of $h$ proves
+\begin{equation}\label{envelope}
+ -2P'(t)=\E_\nu D(a\Vert w).
+\end{equation}
+Also $2J_s'(t)=\E D(A\Vert w)$ by \eqref{J}. Thus
+\begin{align}
+ &P(t_0)-P(t_1)+J_s(t_0)-J_s(t_1)\notag\\
+ &\qquad=\frac12\int_{t_0}^{t_1}
+       \sum_i\left[\E_\nu F(a_i)-\E F(A_i)\right]\ud t\ge0.
+ \label{intrem}
+\end{align}
+The sum is determined almost everywhere by the derivatives. No
+measurable choice of optimizing sequences is needed. The upper
+bound $\E_\nu D(a\Vert w)\le-\sum_i w_i\log w_i$ follows from the
+means. The lower bound in \eqref{entropyineq} tends to this same
+number at zero. Integration gives the asserted right derivative,
+completing Theorem~\ref{benchmark}.
+
+For fixed positive proportions, Stirling's formula gives
+\[
+ J_s(1)=\frac{(k-1)\log(\pi s)+\sum_i\log w_i}{2s}+O_w(s^{-2}).
+\]
+This accounts for one part of the pressure difference. The remaining
+integral involves the actual energy-weighted directions.
+
+\section{Second variations with two moving blocks}\label{rect}
+
+Throughout this section the blocks are Euclidean and $q=2/t\ge2$.
+We keep $t$ fixed during variation. For any smooth deformation of a
+displacement write $R_i=|X_i|$, using dots for derivatives at zero.
+Direct differentiation of $d_t^{-s}$ gives the second derivative
+divided by the kernel and by $s$ as
+\begin{align}
+ &(s+q)\left(\sum_i a_i\frac{X_i\cdot\dot X_i}{R_i^2}\right)^2
+ -\sum_i a_i\left((q-2)\frac{(X_i\cdot\dot X_i)^2}{R_i^4}
+           +\frac{|\dot X_i|^2+X_i\cdot\ddot X_i}{R_i^2}\right).
+ \label{hess}
+\end{align}
+The combined expression uses continuous extension. Indeed $|X|^q$
+is twice continuously differentiable, with zero Hessian at zero for
+$q>2$ and Hessian $2I$ there for $q=2$.
+
+For a compact family of trace-zero matrices $T$, use
+$\exp(hT)$ on the entire configuration. On the compact surface
+$d_t=1$ the second-order remainder in the kernel ratio is uniformly
+$o(h^2)$. Homogeneity extends this to all displacements. Add the
+energy ratios for $h,-h$. Their sum is at least twice the ratio
+of the infimum to the original energy. Whenever the average of
+\eqref{hess} in $T$ is a continuous function of the shares, taking
+the optimizing limit first and then $h\to0$ shows that its $\nu$-mean
+is nonnegative. This argument does not require convergence of the
+orientations within blocks.
+
+\subsection{Rectangular variations}
+
+Take $n_1=d$, $n_2=m$, $N=d+m$, $w=d/N$, $e=m/N$. Write
+$a_1=wx$, $a_2=ey$, so $wx+ey=1$ and $\E_\nu x=\E_\nu y=1$.
+Define
+\begin{align*}
+ f&=x^{1-t}y^t,\qquad g=y^{1-t}x^t,\qquad B=wf+eg,\\
+ H&=wx^{1-t/2}y^{t/2}+ey^{1-t/2}x^{t/2},\\
+ L&=we(x-y)(x^t-y^t)(wx^{1-t}+ey^{1-t}).
+\end{align*}
+At $t=1$ use $x^0=y^0=1$ even at zero.
+
+\begin{proposition}\label{finite}
+Every limiting share law satisfies
+\begin{equation}\label{finiteineq}
+ \E_\nu L+\frac qN\E_\nu(B-H^2)
+ \le(p-1)\E_\nu H^2+\frac2N\E_\nu B,\qquad
+ \E_\nu L\le v_{p,N}.
+\end{equation}
+At $t=1$ one has $\E_\nu we(x-y)^2\le(p-1+2/N)/(p+2/N)$.
+\end{proposition}
+
+\begin{proof}
+Let $U$ have $d\times m$ independent symmetric sign entries and let
+\[
+ T=\begin{pmatrix}0&cU\\ c' U^\tpose&0\end{pmatrix}.
+\]
+We have $\E UU^\tpose=mI_d$, $\E U^\tpose U=dI_m$ and
+$\E(X_1^\tpose U X_2)^2=R_1^2R_2^2$. Insert these identities in
+\eqref{hess} with $\dot X=TX$, $\ddot X=T^2X$. For example, the
+first block contributes $a_1 c^2d R_2^2/R_1^2=Nwe c^2f$ to the
+mean squared-velocity term and $a_1cc'm$ to the acceleration term.
+Using $a_1R_2/R_1=\sqrt{we}\,x^{1-t/2}y^{t/2}$ and dividing
+by $Nwe$ gives
+\begin{align}
+ &(p+q/N)\E_\nu
+    (cx^{1-t/2}y^{t/2}+c'y^{1-t/2}x^{t/2})^2\notag\\
+ &\quad\ge \E_\nu\left[c^2 f+(c')^2g+cc'(x+y)
+            +\frac{q-2}N\left(\frac{c^2f}w+\frac{(c')^2g}e\right)\right].
+ \label{rawrect}
+\end{align}
+The two dimension weights are essential in the following cancellation.
+Take $c=w,c'=e$ and write $Q=w^2 f+e^2 g+we(x+y)$. Since
+$x-1=e(x-y)$ and $y-1=-w(x-y)$,
+\begin{align*}
+ H^2-Q
+ &=w^2(x-1)f+e^2(y-1)g+we(2xy-x-y)\\
+ &=we(x-y)\big[w(f-x)-e(g-y)\big]=-L,\\
+ B-H^2&=we(xy)^{1-t}(x^t-y^t)^2\ge0.
+\end{align*}
+Thus \eqref{rawrect} gives the first inequality in \eqref{finiteineq}.
+The weighted arithmetic-geometric mean inequality gives
+$\E_\nu f,\E_\nu g\le1$, hence $\E_\nu Q,\E_\nu B\le1$.
+Replace $H^2$ on the right by $Q-L$ to get the second inequality.
+At $t=1$, $Q=1$, $\E_\nu B=1$, $L=we(x-y)^2$, so retaining the
+term with $q/N$ gives the stronger bound.
+\end{proof}
+
+\subsection{From the quadratic estimate to entropy}
+
+Suppose first $x\ge y$ and write $u=y/x$, $\rho=w+eu$.
+Then
+\begin{align*}
+ D(a\Vert w_{\rm vec})&=\frac{eu\log u-\rho\log\rho}{\rho},\\
+ L&=we\frac{(1-u)(1-u^t)(w+eu^{1-t})}{\rho^2}
+   \ge twe\frac{(1-u)^2}{\rho}=twe\rho(x-y)^2 .
+\end{align*}
+Here $1-u^t\ge t(1-u)$ and $u^{1-t}\ge u$. Put $h=1-u$.
+Inserting
+$(1-h)\log(1-h)=-h+\sum_{j\ge2}h^j/[j(j-1)]$ shows that
+$(eu\log u-\rho\log\rho)/h^2$ has nonnegative series coefficients
+and is at most its value $-w\log w$ at 1. Exchanging the blocks
+treats $x\le y$. Consequently
+\[
+ D(a\Vert w_{\rm vec})\le C_w L/t,\qquad
+ L\ge t\min(w,e)we(x-y)^2.
+\]
+Taking expectations proves \eqref{mainupper} and the mean-square
+concentration assertion. Put $a_*=C_wv_{p,N}$. By \eqref{envelope}
+the integrated bound on $P(0)-P(1)$ equals
+$a_*[1+\log(\HH(w)/a_*)]/2$ when $a_*<\HH(w)$ and $\HH(w)/2$
+otherwise.
+
+\subsection{A separate bound for equal blocks}
+
+Suppose all $k$ blocks have dimension $n$. For $i\ne j$, set
+\[
+ A=a_i+a_j,\quad B=a_i^{1-t}a_j^t+a_j^{1-t}a_i^t,\quad
+ H=a_i^{1-t/2}a_j^{t/2}+a_j^{1-t/2}a_i^{t/2}.
+\]
+For $t=1$ use $B=A$. The same test gives
+\begin{equation}\label{haar}
+ (s+q)\E_\nu H^2\ge(n+q-2)\E_\nu B+n\E_\nu A.
+\end{equation}
+Indeed take $c=c'=1$ on this pair, zero elsewhere, and $U$ Haar
+orthogonal. The exponential changes $X_i$ to
+$\cosh h\,X_i+\sinh h\,U X_j$ with the transpose rule on $X_j$.
+Both accelerations equal the original blocks. In \eqref{hess},
+$\E(X_i^\tpose U X_j)^2=R_i^2R_j^2/n$, and
+$R_i/R_j=(a_i/a_j)^{1/q}$ away from the axes. Multiplying by $n$
+gives \eqref{haar}, including zero blocks by continuity.
+
+Now $k=2$. Order the shares so $a_1\ge a_2$ and put
+$z=\frac12\log(a_1/a_2)$, taking the limit at $+\infty$. Then
+\[
+ H=\frac{\cosh((1-t)z)}{\cosh z},\quad
+ B=\frac{\cosh((1-2t)z)}{\cosh z},\quad B-H^2=\frac{\sinh^2(tz)}{\cosh^2 z}.
+\]
+Since $A=1$, \eqref{haar} gives $\E_\nu H^2\ge b$ as defined in
+Theorem~\ref{upper}. Convexity of $\log\cosh$ gives
+$H\le(\sech z)^t$. For $m_0=\tanh z$ we have
+\[
+ D(a\Vert w_{\rm vec})=\sum_{\ell\ge1}\frac{m_0^{2\ell}}{2\ell(2\ell-1)}
+ \le(\log2)m_0^2 ,
+\]
+by evaluation at $m_0=1$. Thus the deficit from $\log2$ is at least
+$(\log2)H^{2/t}$. Jensen gives \eqref{eqentropy}; its integral
+bound follows from \eqref{envelope}, completing Theorem~\ref{upper}.
+
+\section{Random dilations and the exact pressure remainder}\label{mix}
+
+Return to the general continuous lengths in \eqref{length}.
+Put $V=\{u\in\R^k:\sum_i w_i u_i=0\}$ and
+$S_u X=(\exp(-u_i)X_i)_i$. Thus $\det S_u=1$ on $V$.
+
+\begin{theorem}\label{dilation}
+For every $s>0$ there are probability measures $M_{a,b}$ on $V$ for
+$0\le a\le b<\infty$, depending only on $a,b,s,w$, with
+$M_{a,b}*M_{b,c}=M_{a,c}$ for $c\ge b$, and
+\begin{equation}\label{kernel}
+ \exp(-sJ_s(b))d_b(X)^{-s}
+ =\int_V \exp(-sJ_s(a))d_a(S_u X)^{-s}\ud M_{a,b}(u)
+ \qquad(X\ne0).
+\end{equation}
+If $s>N$, the optimal energies satisfy
+\begin{equation}\label{mixedpressure}
+ s[P(a)-P(b)+J_s(a)-J_s(b)]
+ =\log\inf_Z\int_V\frac{\cE(d_a,S_u Z)}{E_a}\ud M_{a,b}(u)\ge0 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Start at $a=0$ with $b>0$. For independent rate-one exponentials
+$E_i^*$ take $R_i=(E_i^*/w_i)^{b/2}$, $G=\prod_i R_i^{w_i}$.
+Then
+\[
+ \Prob\left\{\min_{i:L_i>0}\frac{R_i}{L_i}>y\right\}
+       =\exp\left(-(yd_b(X))^{2/b}\right)\quad(y\ge0).
+\]
+The $s$-th moment of the minimum is
+$\Gamma(1+sb/2)d_b(X)^{-s}$. Change probability by the factor
+$G^s/\E G^s$, where
+$\E G^s=\prod_i w_i^{-sbw_i/2}\Gamma(1+sbw_i/2)$.
+Under this probability let $M_{0,b}$ be the law of
+$U_i=\log R_i-\log G$. Since
+$d_0(S_U X)^{-1}=G^{-1}\min_{i:L_i>0}R_i/L_i$,
+we obtain \eqref{kernel} from zero. Put $M_{0,0}=\delta_0$.
+
+Under the new law the $E_i^*$ are independent gamma variables of
+shape $1+sw_i b/2$ and rate one. Before subtracting the weighted
+mean, $\log R_i$ has characteristic function
+\[
+ w_i^{-\mathrm i b\xi/2}
+ \frac{\Gamma(1+(sw_i+\mathrm i\xi)b/2)}{\Gamma(1+sw_i b/2)}.
+\]
+Define
+\[
+ h_i(b)=\frac b2\big[\psi(1+sw_i b/2)-\log w_i\big],\qquad
+ \rho_i(b,x)=\frac{\exp(-sw_i x)}{x(\exp(2x/b)-1)}
+ \quad (x>0)
+\]
+and set both to zero at $b=0$. The continuous logarithm of this
+characteristic function starting at zero is
+\begin{equation}\label{levy}
+ \mathrm i\xi h_i(b)
+ +\int_0^\infty[\exp(-\mathrm i\xi x)-1+\mathrm i\xi x]\rho_i(b,x)\ud x .
+\end{equation}
+Indeed, two derivatives in $\xi$ give
+$-\sum_{\ell\ge1}(sw_i+2\ell/b+\mathrm i\xi)^{-2}$
+on both sides by the Euler product and geometric summation.
+The value and derivative at zero agree and $\int_0^\infty
+x^2\rho_i(b,x)\ud x<\infty$.
+
+The density $\rho_i$ increases in $b$, even though the gamma shape
+also changes. For $0\le a\le b$, take the difference of
+\eqref{levy} at $b,a$. To see that its exponential is a characteristic
+function, split $(0,\infty)$ into $(1,\infty)$ and
+$(2^{-j-1},2^{-j}]$, $j\ge0$. On each piece take an independent
+compound Poisson sum with jumps $-x$ and intensity
+$(\rho_i(b,x)-\rho_i(a,x))\ud x$. Subtract each mean. The variances
+are summable, hence the sum converges in $L^2$. Add $h_i(b)-h_i(a)$.
+The characteristic function is as claimed by the elementary
+Poisson series and passage to the limit.
+
+Use independent coordinates and project by subtracting the weighted
+mean. The projected laws $M_{a,b}$ have the stated convolution
+identity by uniqueness of characteristic functions. In particular
+$M_{0,b}=M_{0,a}*M_{a,b}$. Using the already proved formula from
+zero at $b$ and then at $a$, with $S_{u+v}=S_u S_v$, proves
+\eqref{kernel} by Tonelli. All zero-block cases are included.
+
+For $s>N$, sum \eqref{kernel} over all ordered periodic displacements
+of one trial $Z$, again by Tonelli, then take the infimum. The image
+lattice is $S_u\Lambda$, so every energy ratio on the right of
+\eqref{mixedpressure} is at least one. Taking logarithms proves
+the assertion.
+\end{proof}
+
+The same $Z$ must work for the whole distribution of dilations in
+\eqref{mixedpressure}. Interchanging the infimum and the integral
+would remove the very quantity being estimated.
+
+\subsection{Merging blocks in order}
+
+Give the leaves of a rooted tree the lengths $L_i$ and weights $w_i$.
+Write $w_B$ for the sum of the weights below a node $B$. At each
+internal node $B$ use the mean \eqref{length} of its children's
+lengths with weights $w_C/w_B$ and parameter $t_B$. Assign zero
+to leaves and assume that parameters are nondecreasing towards the
+root. Denote the resulting length by $d_{\rm tree}$.
+
+\begin{corollary}\label{treeres}
+In \eqref{kernel} with $a=0$, one can replace $d_b$ by $d_{\rm tree}$
+and $J_s(b)$ by
+\[
+ \mathcal J=\sum_{B\ {\rm internal}}w_B
+     J_{s w_B}\big(t_B;(w_C/w_B)_{C\ {\rm child\ of}\ B}\big)
+\]
+for a suitable probability of volume-preserving leaf dilations.
+\end{corollary}
+
+\begin{proof}
+Raise a common parameter from zero to the root value. At each
+node's prescribed value merge its children into a single block
+with the resulting length. Consecutive means with the same parameter
+flatten to a single mean, including at zero. Thus the length is
+unchanged at each merger. Between mergers use \eqref{kernel} on
+the current blocks. Their scalar dilations commute on the leaves.
+An active block $C$ uses the increment in \eqref{levy} from $t_C$
+to its parent's parameter with weight $w_C$. All these increments
+can be taken independent and added along each path, then centered
+once on the leaves, since each earlier centering subtracts a common
+scalar. For the constants, the value of $J_s$ immediately before
+merging the children of $B$ minus the value after merging them is
+$w_B J_{s w_B}(t_B;(w_C/w_B)_C)$ by \eqref{J}. The initial transform
+and the final single-block transform have zero constant. Telescoping
+proves the formula. Ties may be merged from the bottom up.
+\end{proof}
+
+This construction changes the outer aggregation as it proceeds.
+The comparison with a fixed exterior requires a separate argument.
+
+\section{A sharp constant with the outer aggregation fixed}\label{groups}
+
+Partition space into groups $h$ of dimensions $n_h$, with
+$W_h=n_h/N$. Subdivide each into blocks of dimensions $n_{hi}$ with
+$w_{hi}=n_{hi}/n_h$. Use arbitrary continuous lengths $L_{hi}$ on
+these blocks. Denote their mean as in \eqref{length} by $d_{h,t}$
+with weights $w_h=(w_{hi})_i$. Take $0\le a_h\le b_h<\infty$.
+Combine the group lengths by the same weighted tree of positive
+power means and maxima, with each group as one leaf and with positive
+weights at each split summing to one. Call this outer operation
+$\cD$ and the two composite lengths $D_a,D_b$. There is no condition
+on the order of parameters in this tree. Set
+\[
+ \delta_h=J_s(b_h;w_h)-J_s(a_h;w_h),\qquad
+ \bar\delta=\sum_h W_h\delta_h .
+\]
+Here every group uses the total power $s$, even if it is small
+in dimension. A single-block group has $\delta_h=0$.
+
+\begin{theorem}\label{blockopt}
+Let $s>N$. For the class $\mathcal T$ of linear maps
+$T=\bigoplus_{h,i}T_{hi}$ with $|\det T|=1$,
+\begin{equation}\label{sharp}
+ \inf_{\sigma}\sup_{X\ne0}D_b(X)^s
+   \int_{\mathcal T}D_a(TX)^{-s}\ud\sigma(T)=\exp(-s\bar\delta),
+\end{equation}
+where $\sigma$ ranges over probability laws on $\mathcal T$.
+The infimum is attained by random scalar dilations on the blocks.
+In particular $P(D_a)-P(D_b)\ge\bar\delta$.
+With at least two groups, if some group with two or more blocks has
+$a_h<b_h$, no law makes the expression inside the supremum a finite
+constant on all nonzero inputs.
+\end{theorem}
+
+\begin{proof}
+Apply Theorem~\ref{dilation} in each group using $s$ and the local
+weights. Couple the resulting determinant-one maps $R_h$ arbitrarily.
+For $T_h=\exp(\bar\delta-\delta_h)R_h$ the full determinant is one
+and
+\[
+ \E d_{h,a_h}(T_h X_h)^{-s}
+     =\exp(-s\bar\delta)d_{h,b_h}(X_h)^{-s}\quad(X_h\ne0).
+\]
+The function $F(z)=\cD((z_h^{-1/s})_h)^{-s}$ is nondecreasing,
+homogeneous of degree one and concave on the positive orthant.
+Indeed a node of power $q'>0$ gives a mean of power $\beta=-q'/s$.
+For this mean with weights $\gamma_j$, the second derivative along
+$u$ divided by the mean is
+$(\beta-1)\Var_\pi(u_j/z_j)$ with
+$\pi_j=\gamma_j z_j^\beta/\sum_i\gamma_i z_i^\beta$.
+A maximum gives a minimum. Concavity and monotonicity compose.
+Jensen now proves the upper bound in \eqref{sharp}, with zero group
+vectors included by approximation and Fatou. Summing the pointwise
+bound over an arbitrary periodic input gives
+$E(D_a)\le\exp(-s\bar\delta)\cE(D_b,Z)$, proving the pressure
+inequality on taking the infimum.
+
+For the converse, restrict to a single nonzero group $h$. The
+outer constant cancels. Within this group abbreviate $n=n_h$,
+$w_i=w_{hi}$, $s_i=sw_i$, $L_i=L_{hi}$ and let $l$ be its number
+of blocks. Let $\omega_i$ be cone probability on $L_i=1$, obtained
+by radially normalizing a uniform point in its unit ball. For any
+invertible block $A_i$,
+\[
+ \int L_i(A_i\theta_i)^{-n_{hi}}\ud\omega_i=|\det A_i|^{-1},
+ \qquad
+ \int L_i(A_i\theta_i)^{-s_i}\ud\omega_i\ge|\det A_i|^{-s/n}.
+\]
+The first identity is the volume ratio of the inverse image of the
+ball to the ball, by radial integration. The second is Jensen since
+$s/n>1$.
+
+For nonnegative kernels $K$ homogeneous of degree $-s$ use the test
+\[
+ \mathcal L(K)=\int
+  K(r_1\theta_1,\ldots,r_{l-1}\theta_{l-1},\theta_l)
+   \prod_{i<l}s_i r_i^{s_i-1}\ud r_i\prod_i\ud\omega_i(\theta_i)
+\]
+over positive radii. With $d_t$ denoting the group mean,
+\[
+ \mathcal L(d_t^{-s})
+ =\frac{s}{s_l}\int_{d_t(r)<1}\prod_{i=1}^l s_i r_i^{s_i-1}\ud r_i
+ =\frac{s}{s_l}\exp(sJ_s(t;w)).
+\]
+For the first equality divide the first $l-1$ radii by the last
+and integrate the last radius. For the second, substitute
+$u_i=w_i r_i^{2/t}$ and integrate over the simplex, or use the
+unit cube if $t=0$. Replacing $d_t(X)$ by $d_t(AX)$ for
+$A=\bigoplus_i A_i$ multiplies the test by
+$\prod_i\int L_i(A_i\theta_i)^{-s_i}\ud\omega_i$.
+Indeed one absorbs the first $l-1$ length factors into the radii
+relative to the last factor and uses homogeneity for the latter.
+The identity also holds for $l=1$.
+
+If the supremum for any candidate law is $C<\infty$, apply the
+test and Tonelli on each group to obtain
+\[
+ C\ge\exp(-s\delta_h)\E|\det T_h|^{-s/n_h}.
+\]
+Taking a geometric mean with weights $W_h$ and using H\"older gives
+\[
+ \prod_h(\E|\det T_h|^{-s/n_h})^{W_h}
+ \ge \E\prod_h|\det T_h|^{-s/N}=1.
+\]
+This proves the lower bound with no independence or condition-number
+assumption.
+
+Finally suppose the ratio is constant. On individual groups the
+random ratios already have the same mean. For two nonzero groups,
+the outer tree reduces to a power mean or maximum with fixed
+multipliers, since every branch outside their lowest common ancestor
+contributes only a constant scale. Rescale the two inputs so the two
+effective new lengths agree. Equality in the concavity step forces
+the two random ratios to agree almost surely. For a positive power
+use the strict second derivative off proportional rays, and for a
+maximum use $\E\min(U,V)=\E U=\E V$. The ratios are unchanged by
+individual input rescaling. Take countable dense sets and use
+continuity to obtain simultaneous equality. Holding one group
+fixed shows that in each group almost every map must turn the old
+length into a constant multiple of the new one. Restriction to the
+single blocks fixes their individual multipliers. On two blocks
+normalize the lengths to have unit axis contributions in the new
+mean. The old mean after transformation, divided by the common
+multiplier, must then have value $2^{a_h/2}$ on the pair, whereas
+the new value is $2^{b_h/2}$, a contradiction.
+\end{proof}
+
+The sharpness concerns block-preserving maps and a supremum over
+all directions. It gives no equality claim for the optimized
+energies. The ordered construction of Corollary~\ref{treeres}
+has a different scope because it can change the exterior.
+
+\section{Local optima with a shared axis}\label{loc}
+
+We turn to the information retained when global minimization is
+replaced by local stability. Write $N=d+m$ and
+\[
+ D(X,Y)=(|X|^q+|Y|^q)^{1/q},\qquad q>2,\qquad
+ X\in\R^d,\quad Y\in\R^m .
+\]
+For a lattice, let any finite-index sublattice serve as a period
+lattice. Allow each coset representative its own translation as well
+as an arbitrary common volume-preserving linear map on centers and
+periods. Local strictness is modulo common translation and independent
+rotations in the two blocks. We use this definition for both
+minimal energy and maximal separation.
+
+\begin{theorem}\label{local}
+For $q>2$ and all sufficiently large $d,m$ there are lattices
+$\Lambda_s$ for all sufficiently large $s>N$ which strictly locally
+minimize the periodic $D^{-s}$ energy for every such period. The
+threshold for $s$ is independent of the sublattice. The local
+neighborhood may depend on it. The limiting lattice $\Lambda_\infty$
+strictly locally maximizes minimum $D$-distance for every such
+period. The lattices have a common covolume and may be rescaled to
+any given intensity.
+
+The dimension thresholds, and then the power thresholds for fixed
+dimensions, can be chosen uniformly on compact subintervals of
+$2<q<\infty$. If $d=m$, the energy-weighted relative entropy of
+the shares $(|X|^q,|Y|^q)/D^q$ with respect to $(1/2,1/2)$ tends
+to $\log2$ as first $s\to\infty$ and then $d=m\to\infty$, uniformly
+on those intervals.
+\end{theorem}
+
+\subsection{The contact vectors}
+
+Write $u_0=\mathbf1/\sqrt m$, $P_\perp=I_m-u_0u_0^\tpose$ and let
+$\Gamma$ be the group of pairs $(a,z)\in\Z^d\times\Z^m$ with
+$\sum_i a_i\equiv\sum_j z_j\pmod2$. Take its image
+\begin{equation}\label{lattice}
+ X=A a/\sqrt2,\qquad
+ Y=B P_\perp z/\sqrt2+T\Big(\sum_j z_j\Big)u_0
+\end{equation}
+with $A,B,T>0$. Put
+\[
+ u=2^{-q/2},\quad v=1-u,\quad b=v^{1/q},\quad
+ \tau^2=b^2-\frac{m-1}{2m},\quad
+ \lambda=2u,\quad\mu=b^{q-2},\quad c=\lambda/\mu.
+\]
+Here $b^2>1/2$, $\tau>0$ and $\tau^2>1/(2m)$. At $A=B=1,T=\tau$
+we obtain $\Lambda_\infty$. Its minimum distance is one. The
+following table lists precisely the labels of its shortest vectors.
+Distinct indices and independent signs are understood.
+\begin{center}
+\begin{tabular}{@{}cccr@{}}
+\toprule
+Class &$a$ &$z$ & Count\\
+\midrule
+$\mathsf X$ &$\pm e_i\pm e_k$ &$0$ &$2d(d-1)$\\
+$\mathsf P$ &$0$ &$e_j-e_l$ &$m(m-1)$\\
+$\mathsf M$ &$\pm e_i$ &$\pm e_j$ &$4dm$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed $|Y|^2=|z|^2/2+(b^2-1/2)(\sum_j z_j)^2$.
+A nonzero $z$ with $|Y|\le1$ is a signed unit vector or a
+difference of unit vectors. The parity constraint and $u+v=1$
+then give the list, including the case $z=0$. Denote the three
+classes together by $\sh$. At fixed dimensions all other nonzero
+labels have a strict gap. This gap is uniform for $q$ in a compact
+subinterval of $(2,\infty)$ by uniform norm equivalence and finiteness
+of the candidate labels up to any bounded length.
+
+\subsection{Balancing the stress}
+
+Take $A=\exp(x/s)$, $B=\exp(y/s)$, $T=\tau\exp(\zeta/s)$ on
+the plane $dx+(m-1)y+\zeta=0$. This keeps the covolume fixed.
+As $s\to\infty$ the energy and its first two derivatives in these
+parameters converge on bounded sets to those of
+\begin{align}
+ 2d(d-1)\exp(-x)+m(m-1)\exp(-y)
+ +4dm\exp\left(-ux-\frac{\mu(m-1)}{2m}y-\mu\tau^2\zeta\right).
+ \label{three}
+\end{align}
+The linear forms follow by differentiating $\log D$ on the contact
+classes. For each such vector, $s\log D$ converges in $C^2$ to its
+linear form by the scaling of the parameters. For the remaining
+vectors factor off a summable power $s_0>N$ and use the uniform
+gap for $s$ large. The first two derivatives of the log length in
+unscaled log parameters are uniformly bounded by homogeneity and
+compactness on the sphere. Hence the differentiated tails are also
+exponentially small. These arguments hold uniformly on the stated
+$q$ intervals.
+
+The three rows defining the linear forms have row sums one and are
+independent because $\mu\tau^2>0$. The fractions of the three terms
+at a stationary point on the plane must be
+\begin{equation}\label{weights}
+ F_{\mathsf M}=\frac1{N\mu\tau^2},\qquad
+ F_{\mathsf X}=\frac dN-uF_{\mathsf M},\qquad
+ F_{\mathsf P}=\frac{m-1}N-\frac{\mu(m-1)}{2m}F_{\mathsf M}.
+\end{equation}
+Indeed their weighted row sum must be $(d,m-1,1)/N$.
+The fractions sum to one and are positive for all sufficiently
+large $d,m$, since $\tau^2\ge b^2-1/2>0$. The differences of the
+linear forms have common kernel spanned by $(1,1,1)$, transverse
+to the plane. Thus taking the logarithms of two ratios determines
+a unique point. The restricted Hessian is positive definite.
+
+On a small closed disk around this point the limiting minimum is
+strictly below the boundary values. For all sufficiently large $s$
+there is a unique interior minimum there, by $C^2$ convergence
+and strict convexity on the disk, tending to the given point.
+Use these scales in \eqref{lattice} to define $\Lambda_s$.
+For fixed $d,m$ the limiting solutions vary continuously in $q$
+by their explicit ratios. The argument applies uniformly on compact
+intervals by using disks of a fixed small radius centered on these
+solutions.
+
+Write $Z=(X,Y)$, $a_Z=\nabla\log D(Z)$ and take expectations with
+respect to the normalized energy weights on the nonzero vectors.
+The three classes have limiting masses \eqref{weights}, uniformly
+distributed within each class. The exact stationary equation is
+\begin{equation}\label{stress}
+ \E[Z a_Z^\tpose]=I_N/N .
+\end{equation}
+Indeed horizontal sign changes and permutations, vertical permutations
+and separate block reversals preserve the lattice and the length.
+They force the mean matrix to be scalar on the horizontal space,
+the vertical hyperplane and its orthogonal axis, with zero cross
+terms. The two scale equations make the three scalars equal, and
+$a_Z\cdot Z=1$ gives the trace. This proves stationarity for all
+trace-zero linear variations. Translational stationarity in every
+finite period also follows, by summing the displacement difference
+for each fixed offset over the finite quotient. Equation
+\eqref{stress} holds in the limit with the contact weights as well.
+
+\section{The affine variation}
+
+For $Z=(X,Y)\ne0$ define
+\[
+ M_Z=D^{-q}\diag\big(|X|^{q-2}I_d,|Y|^{q-2}I_m\big).
+\]
+Thus $a_Z=M_Z Z$. Define $H_Z$ by multiplying the two diagonal
+blocks by $I+(q-2)\widehat X\widehat X^\tpose$ and
+$I+(q-2)\widehat Y\widehat Y^\tpose$, respectively. Hats denote unit
+directions. At a zero block set the whole corresponding block to
+zero since $q>2$. Differentiation gives
+$\nabla^2\log D=H_Z-q a_Za_Z^\tpose$.
+
+Use trace-zero matrices
+$S=\left(\begin{smallmatrix}A_1&C\\ E&B_1\end{smallmatrix}\right)$
+with $A_1,B_1$ symmetric. This is a local slice for the action by
+block rotations. Indeed the sum with the block skew-symmetric
+matrices is direct and gives all trace-zero matrices, so the product
+of the corresponding exponentials gives local coordinates by the
+inverse function theorem. Along $\exp(hS)$ the second energy
+derivative divided by $s$ and the original energy equals
+\begin{equation}\label{affsecond}
+ (s+q)\E(a_Z\cdot SZ)^2-\E H_Z[SZ,SZ]-\tr(S^2)/N .
+\end{equation}
+The last term comes from the acceleration $S^2Z$ and \eqref{stress}.
+All terms follow by termwise derivatives, justified by summability
+and uniform bounds on a unit sphere for deformations near the identity.
+
+\begin{lemma}\label{shearkernel}
+At the limiting lattice the equations $a_Z\cdot SZ=0$ on all
+contacts are equivalent on the slice to
+\[
+ A_1=B_1=0,\qquad E=-cC^\tpose .
+\]
+On this kernel, for sufficiently large dimensions and $S\ne0$,
+\begin{equation}\label{negative}
+ \E_{\sh} H_Z[SZ,SZ]+\tr(S^2)/N<0
+\end{equation}
+with the contact weights \eqref{weights} distributed equally within
+each class.
+\end{lemma}
+
+\begin{proof}
+On $\mathsf X$, both choices of relative sign force the off-diagonal
+entries of $A_1$ and the sums of any two diagonal entries to vanish.
+Thus $A_1=0$ for $d\ge3$. On $\mathsf P$, the restriction of the
+form $B_1$ to $u_0^\perp$ vanishes by polarization in the basis
+$e_j-e_m$, $j<m$, and its pair differences.
+
+Set $Y_j=P_\perp e_j/\sqrt2+\tau u_0$. These form a basis, by the
+invertibility of the vertical map in \eqref{lattice}. On $\mathsf M$
+we have $a_Z=(\lambda X,\mu Y)$. Using the independent signs gives
+$Y_j^\tpose B_1Y_j=0$ for every $j$, and
+$\lambda C+\mu E^\tpose=0$. Averaging the quadratic equations gives
+$u_0^\tpose B_1u_0=0$, since the centered parts sum to zero. The
+individual equations then give all cross terms with the axis,
+so $B_1=0$. These conditions clearly suffice.
+
+For such a shear, the pure classes contribute zero to
+$H_Z[SZ,SZ]$. On the mixed class $X,Y$ are independent, with
+\[
+ \E_{\mathsf M}XX^\tpose=I_d/(2d),\qquad
+ \E_{\mathsf M}YY^\tpose=P_\perp/(2m)+\tau^2 u_0u_0^\tpose
+       \preceq\tau^2 I_m.
+\]
+The quadratic form is
+\[
+ \lambda |CY|^2+\mu c^2|C^\tpose X|^2
+ +(q-2)(2\lambda+c^2\mu/b^2)(X^\tpose CY)^2 .
+\]
+The mean of the last square is at most $\tau^2\norm C_F^2/(2d)$.
+Using $1+c/(2b^2)=1/v$ yields
+\[
+ \E_{\sh} H_Z[SZ,SZ]
+ \le \frac cN\left(1+\frac c{2d\tau^2}+\frac{q-2}{dv}\right)\norm C_F^2.
+\]
+The parenthesis is strictly less than two for large $d$, uniformly
+on the indicated compact $q$ intervals because $\tau^2\ge b^2-1/2$.
+Since $\tr(S^2)=-2c\norm C_F^2$, this proves \eqref{negative}.
+\end{proof}
+
+It follows that \eqref{affsecond} is positive definite for sufficiently
+large $s$. Otherwise, for fixed dimensions take a subsequence of
+unit Frobenius norm counterexamples with convergent $S$ and $q$.
+The last two terms remain bounded and every contact has a positive
+limiting weight. The first term thus forces the limit into the kernel
+of Lemma~\ref{shearkernel}. But the last two terms alone then have
+strictly positive limit by \eqref{negative} and the vanishing tail.
+This argument includes uniformity on compact $q$ intervals.
+
+\section{Uniform control over periods}\label{chars}
+
+For $a\in\Gamma$ write $Z_s(a)$ for the vector with this label
+in $\Lambda_s$ and $D_a^*=a_{Z_\infty(a)}$ for the contact normal
+when $a\in\sh$. The set $\sh$ generates $\Gamma$. Indeed mixed
+labels can cancel any given vertical component and the remaining
+horizontal vector has even sum. The horizontal roots generate this
+last subgroup by the differences and by $2e_i$.
+
+\begin{lemma}\label{charbound}
+There exists $\kappa>0$, depending on $d,m,q$, such that for every
+circle character $\chi$ of $\Gamma$ and every $L\in\C^N$,
+\begin{equation}\label{mode}
+ \sum_{a\in\sh}|1-\chi(a)|^2|D_a^*\cdot L|^2
+ \ge\kappa |L|^2\sum_{a\in\sh}|1-\chi(a)|^2 .
+\end{equation}
+The constant can be chosen uniformly for $q$ in a fixed compact
+subinterval of $(2,\infty)$.
+\end{lemma}
+
+\begin{proof}
+For a nontrivial character we first show that the normals for which
+$\chi(a)\ne1$ span. A character extends to the whole integer group.
+For a representative of the missing coset choose either square root
+of the prescribed value on its double. Write the coordinate phases
+of the extension as $h_i,r_j$ for the two blocks.
+
+Suppose the character on the horizontal even-sum subgroup is
+nontrivial. If there are at least two distinct $h_i$, the active
+difference roots have connected graph, since they join all pairs
+with unequal phases. Orthogonality to their normals forces all
+horizontal entries of $L$ equal. Some pair satisfies $h_i h_k\ne1$,
+since otherwise $d\ge3$ implies a constant phase equal to $1$ or
+$-1$. The corresponding sum root forces the common entry to vanish.
+If all $h_i$ coincide but are different from $1,-1$, all sum roots
+are active and also force the entries to vanish. For each $j$ at
+least one mixed label using $j$ is active, since otherwise
+$h_i^{\pm1}r_j=1$ for every $i$, contradicting nontrivial horizontal
+restriction. Thus $Y_j\cdot L_Y=0$ for every $j$, so $L_Y=0$.
+
+If the horizontal restriction is trivial, all $h_i$ can be taken
+equal to 1 by changing all phases in both blocks by a common sign
+if necessary. Some $r_j\ne1$. All mixed labels using $j$ are active,
+forcing $L_X=0$ and $Y_j\cdot L_Y=0$. This applies to each
+$r_j\ne1$. For $r_k=1$ the active vertical difference with $j$
+has normal proportional to $Y_k-Y_j$ and gives the missing equation.
+This proves spanning.
+
+Away from the trivial character, compactness of the character torus,
+the unit sphere of velocities and the given $q$ interval suffices.
+Near the identity choose small real phases on a fixed basis of
+$\Gamma$ and write $\chi(a)=\exp(\mathrm i\omega(a))$. Along any
+sequence approaching the identity through nontrivial characters
+take a subsequence with $\omega/\norm\omega\to\ell$ of norm one.
+Dividing both sides of \eqref{mode} by $\norm\omega^2$ replaces
+the weights in the limit by $\ell(a)^2$. They are not all zero
+because $\sh$ generates. Their support is exactly the active set
+of $\exp(\mathrm i\eps\ell)$ for sufficiently small $\eps>0$,
+since $\sh$ is finite. Spanning again rules out a vanishing ratio
+for unit velocities. Taking a convergent subsequence of $q$ at the
+same time proves uniformity.
+\end{proof}
+
+\subsection{The periodic Hessian}
+
+Fix any subgroup $\Gamma'\subset\Gamma$ of finite index.
+Assign a velocity to every point of $\Gamma/\Gamma'$ and expand
+in characters of that finite abelian group. At offset $a$ the
+difference of a character mode has multiplier $\chi(a)-1$.
+Orthogonality diagonalizes the quadratic form. For a mode with
+amplitude $L$ its second variation, in the normalization of
+\eqref{affsecond}, is
+\begin{equation}\label{secondmode}
+ \sum_{a\in\Gamma\setminus\{0\}}
+ \Pi_a |1-\chi(a)|^2
+ \big[(s+q)|a_Z\cdot L|^2-H_Z[L,\overline L]\big],
+ \qquad Z=Z_s(a),
+\end{equation}
+where $\Pi_a$ is its normalized energy weight. We use linear paths
+for the translations. Derivatives converge absolutely, since the
+periodic velocities are bounded and the Hessian of log length is
+$O(|Z|^{-2})$ at large distance.
+
+Put $W(\chi)=\sum_{a\in\sh}|1-\chi(a)|^2$. Each contact label has
+weight bounded below for large $s$, and the normals converge uniformly
+on that finite set. In \eqref{mode} a uniform $o(1)$ perturbation
+of the normals changes the left side by $o(1)|L|^2 W(\chi)$.
+Thus the positive term of \eqref{secondmode} is at least
+$c_1s|L|^2W(\chi)$ with $c_1>0$. To handle the negative term,
+express every element of a fixed lattice basis as a word in $\sh$.
+Then $a$ has word length at most $C|Z_s(a)|$ by equivalence of
+coordinates, uniformly for large $s$ on the compact $q$ interval.
+Telescoping gives
+\[
+ |1-\chi(a)|\le C|Z_s(a)|W(\chi)^{1/2},\qquad
+ \norm{H_Z}\le C'|Z|^{-2}.
+\]
+Since $\sum_a\Pi_a=1$, the negative part in absolute value is at
+most $c_2 |L|^2 W(\chi)$. Both constants are independent of $\chi$
+and $\Gamma'$. Thus every nontrivial mode has positive variation
+above a common threshold. The trivial mode is a common translation.
+
+In local coordinates apply the affine map to all positions and periods,
+then add the independent periodic translations. For each offset
+the mixed affine-translation term averages to zero since the velocity
+difference sums to zero. Removing the common translation, and using
+the slice of Section~7, gives a positive definite Hessian in each
+fixed finite-dimensional parameter space. This proves strict local
+minimality in Theorem~\ref{local}. The argument does not supply a
+period-independent neighborhood.
+
+\section{Separation and entropy in the hard limit}
+
+\subsection{A direct test for the minimum distance}
+
+The hard constraint needs its own argument. Fix any finite period
+for $\Lambda_\infty$. Take all contact edges out of every starting
+coset, with the strictly positive weights \eqref{weights} equally
+divided in each class and averaged over the starting cosets. Write
+$\Phi$ for the weighted mean of their log lengths in the local
+coordinates used above. Its differential vanishes by \eqref{stress}
+and cancellation of translation differences.
+
+If strictness fails, take nonzero parameters tending to zero in the
+slice, with every contact log length nondecreasing from its initial
+value. Pass to a limit of their unit directions. Every contact
+differential in that direction is nonnegative. Their weighted sum
+is zero, so they all vanish. Average first over starting cosets
+for each fixed offset. The affine contribution must itself vanish
+on every contact. Subtraction gives the same conclusion for the
+translations. Lemma~\ref{charbound} in each Fourier mode rules
+out all translations except the removed constant. The affine part
+is a nonzero element of the kernel in Lemma~\ref{shearkernel}.
+The second derivative of $\Phi$ in this direction is
+\[
+ \E_{\sh}H_Z[SZ,SZ]+\tr(S^2)/N<0,
+\]
+since every first-order contact term vanished. As the full gradient
+is zero, Taylor's formula gives a strict decrease also along the
+chosen sequence, a contradiction. This proves strict local maximality
+of the minimum distance, without interchanging a local extremum
+and the large-power limit.
+
+\subsection{Two computations of the entropy}
+
+Take $d=m$ and write $a=|X|^q/D^q$. In this subsection set
+$h(u)=-u\log u-v\log v$ with $v=1-u$. At the three limiting
+classes $a=1,0,u$, respectively. The bounded continuous relative
+entropy therefore satisfies
+\begin{equation}\label{locent}
+ \lim_{s\to\infty}\E_{\Lambda_s}
+    [a\log(2a)+(1-a)\log(2(1-a))]
+ =\log2-\frac{h(u)}{N\mu\tau^2}.
+\end{equation}
+The expectation uses all normalized inverse-power weights.
+The right side tends to $\log2$ as dimension grows. The lower
+bounds on $\mu,\tau^2$ on compact $q$ intervals and the uniform
+estimates proved above justify the stated iterated limits. This
+finishes Theorem~\ref{local}.
+
+There is an independent calculation. For $t=2/q$ the normalization
+of \eqref{length} gives $d_t=2^{(1-t)/2}D$. The covolume at
+the hard endpoint is
+\[
+ C_0=2\cdot2^{-(N-1)/2}\tau\sqrt m
+\]
+from the index two and the axial factor $\tau\sqrt m$.
+The log separation after scaling to intensity $1/V_N$ is
+\[
+ P_{\rm loc}(t)=\tfrac12(1-t)\log2+(\log V_N-\log C_0)/N.
+\]
+At fixed dimension it is also the limit of $-s^{-1}$ times the log
+energy of the scaled $\Lambda_s$ for $d_t$, by \eqref{three} and
+the tail estimate. Since $b^2=v^t$ and $u=2^{-1/t}$, differentiation
+gives
+\[
+ (\log b^2)'=-h(u)/v,\quad
+ (\log\tau)'=-h(u)/(2\mu\tau^2),\quad
+ -2P_{\rm loc}'(t)=\log2-h(u)/(N\mu\tau^2).
+\]
+Thus the derivative recovers \eqref{locent}. For fixed
+$0<t_1<t_2<1$,
+\[
+ P_{\rm loc}(t_1)-P_{\rm loc}(t_2)
+ =\tfrac12(t_2-t_1)\log2+O_{t_1,t_2}(1/N).
+\]
+
+\subsection{Distance from the global problem}
+
+By Stirling's formula $P_{\rm loc}=-\tfrac12\log N+O(1)$ on compact
+$t$ intervals in $(0,1)$. By contrast the supremum of log separation
+over all periodic configurations at that intensity lies between
+$0$ and $\log(2\sqrt2)$. Indeed $|Z|\le d_t(Z)\le\sqrt2|Z|$.
+A maximal Euclidean unit-separated set on a flat cubic torus of
+side greater than two covers by unit balls, so its periodic lift
+has intensity at least $1/V_N$ and may be dilated to the required
+intensity. Conversely disjoint Euclidean balls give the upper bound.
+The local examples thus demonstrate a limitation of periodic
+stability tests. They do not describe the limiting share laws of
+global minimizing sequences in Theorem~\ref{benchmark}.
+
+\section*{Scope, verification and authorship}
+The question whether $-\log_2(\Delta_n)/n$ converges for the optimal density
+$\Delta_n$ of arbitrary Euclidean sphere packings remains open.
+The supplementary programs test variational and integral identities, a finite set of phase lifts, contact labels, and the independent covolume differentiation. The estimates over all dimensions, periods or powers in the stated ranges use proofs.
+
+The author uses the publication name janahesse580, set the research
+objectives, directed the project and authorized public release.
+OpenAI Codex carried out substantial mathematical development, including
+proposing arguments and checking them, searched the literature, wrote
+and ran the verification code, and drafted and revised the manuscript.
+These checks are internal. The work has not been peer reviewed.
+The literature comparisons describe the sources examined and do not
+establish priority.
+
+\begin{thebibliography}{99}
+\bibitem{CS}
+R. Coulangeon and A. Sch\"urmann.
+Energy minimization, periodic sets and spherical designs.
+\emph{International Mathematics Research Notices} \textbf{2012}
+(2012), 829--848. \doi{10.1093/imrn/rnr048}.
+
+\bibitem{CSE}
+R. Coulangeon and A. Sch\"urmann.
+Erratum: Energy minimization, periodic sets, and spherical designs.
+\emph{International Mathematics Research Notices} \textbf{2022}
+(2022), 3198--3200. \doi{10.1093/imrn/rnaa188}.
+
+\bibitem{CS2}
+R. Coulangeon and A. Sch\"urmann.
+Local energy optimality of periodic sets.
+\emph{Communications in Number Theory and Physics}
+\textbf{15} (2021), 489--516.
+\doi{10.4310/CNTP.2021.v15.n3.a2}. \arxiv{1802.02072}.
+
+\bibitem{HHP}
+M. Hofert, R. Huser and A. Prasad.
+Hierarchical Archimax copulas.
+\emph{Journal of Multivariate Analysis} \textbf{167}
+(2018), 195--211. \doi{10.1016/j.jmva.2018.05.001}.
+\arxiv{1707.00517v2}.
+
+\bibitem{HO}
+T. Hudson and C. Ortner.
+On the stability of Bravais lattices and their Cauchy--Born approximations.
+\emph{ESAIM: Mathematical Modelling and Numerical Analysis}
+\textbf{46} (2012), 81--110. \doi{10.1051/m2an/2011014}.
+
+\bibitem{James}
+L.\,F. James.
+Dirichlet mean identities and laws of a class of subordinators.
+\emph{Bernoulli} \textbf{16} (2010), 361--388.
+\doi{10.3150/09-BEJ224}.
+
+\bibitem{JJR}
+W. Jedidi, Z.\,J. Jurek and J. Al Romian.
+Some characterizations of multiple selfdecomposability, with extensions
+and an application to the Gamma function.
+Preprint, 2021. \arxiv{2103.10160v3}.
+
+\bibitem{KZ}
+N.\,J. Kalton and M. Zymonopoulou.
+Positive definite distributions and normed spaces.
+\emph{Advances in Mathematics} \textbf{227} (2011), 986--1018.
+\doi{10.1016/j.aim.2011.02.019}.
+
+\bibitem{LR}
+A. Lijoi and E. Regazzini.
+Means of a Dirichlet process and multiple hypergeometric functions.
+\emph{Annals of Probability} \textbf{32} (2004), 1469--1495.
+\doi{10.1214/009117904000000270}.
+
+\bibitem{Sch}
+A. Sch\"urmann.
+Strict periodic extreme lattices.
+Preprint, 2012. \arxiv{1211.5534}.
+\end{thebibliography}
+
+\end{document}

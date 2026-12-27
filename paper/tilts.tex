@@ -1,0 +1,2368 @@
+% This standalone preprint is released under CC BY 4.0.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,xcolor,fancyhdr}
+\usepackage{microtype}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{ink}{RGB}{19,44,66}
+\definecolor{accent}{RGB}{0,95,104}
+\hypersetup{pdftitle={Oblique products, random shears and collision counts in sphere packing},pdfauthor={janahesse580},
+  pdfsubject={Research preprint, version 1.0.0. Not peer reviewed.},
+  colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+\urlstyle{same}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\headrulewidth}{.25pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Oblique products and collision counts}
+\fancyhead[R]{\small\color{ink}janahesse580}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint \quad v1.0.0 \quad 2026}
+\fancyfoot[R]{\footnotesize\color{ink}CC BY 4.0 \qquad \thepage}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\ud}{\,\dd}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\tpose}{\mathsf T}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cz}{c_{\rm Z}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sinc}{sinc}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\rank}{rank}
+\setcounter{tocdepth}{1}
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\small\color{accent} RESEARCH PREPRINT \quad / \quad DISCRETE GEOMETRY
+\hfill \textbf{v1.0.0}}\par
+\vspace{4pt}
+\hrule height .55pt
+\vspace{14pt}
+{\raggedright\color{ink}\fontsize{21}{25}\selectfont\bfseries
+Oblique products, random shears and\\collision counts in sphere packing\par}
+\vspace{10pt}
+\noindent{\large janahesse580}\hfill{\small December 2026}\par
+\vspace{13pt}
+\noindent{\sffamily\bfseries\small\color{accent} ABSTRACT}\par
+\smallskip
+\begingroup\small\noindent
+A linear map can compress a product of separated point sets if one is allowed to remove a sparse set of labels. For inputs in dimensions $n\ge m$, we obtain a gain in center intensity of $(8/5)^{m/2}$ up to an exponentially small relative loss for large $n$. We optimize the tilt under a radial count bound and derive comparisons for hypersingular Riesz energies. A determinant problem for truncated ellipsoid volumes quantifies the limitations of such count bounds. For strong random tilts we also prove lower bounds on collisions in actual point sets, including a weighted bound for joint inputs. Finally we compare two choices of a shear. We compute the limiting row variance for random large shears of marked periodic configurations. Special shears of repeated factors can have much larger retention guarantees, using information from an already good target packing.\par
+\endgroup
+\vspace{10pt}
+\noindent{\footnotesize\itshape This AI-assisted preprint has not been peer reviewed.
+The final section before the references describes the research process.}\par
+\vspace{7pt}
+\hrule height .25pt
+
+\section{Compressing a product}\label{intro}
+
+Let $\Delta_d$ be the supremal packing density of equal balls in
+$\R^d$, let $V_d$ be the unit ball volume, and put
+\[
+ \rho_d=\frac{2^d\Delta_d}{V_d},\qquad g_d=V_d\rho_d,\qquad
+ \gamma_d=d^{-1}\log g_d .
+\]
+Here $\rho_d$ is the optimal center intensity at minimum distance
+one. We use natural logarithms throughout. A Cartesian product of
+two unit-separated sets is unit-separated. The question is how
+far one can compress it while controlling the number of distances
+that fall below one. The answer depends on whether the map must
+work without deletion, whether a count estimate is required for
+all inputs, and when the transformation is chosen.
+
+\begin{theorem}[Sparse deletion]\label{sparse}
+For all sufficiently large $n$ and all $1\le m\le n$,
+\begin{equation}\label{hard}
+ \Delta_{n+m}\ge
+ (1-\exp(-0.0004n))\Delta_n\Delta_m\,
+ \frac{V_{n+m}}{V_n V_m}\left(\frac85\right)^{m/2}.
+\end{equation}
+In fact for each pair of periodic unit-separated sets in the two
+dimensions one can apply a linear map of determinant $(5/8)^{m/2}$
+and delete at most the fraction $\exp(-0.0004n)$ of the product
+labels, leaving a periodic unit-separated set. The deletion result
+also holds for finite sets. With the classical spherical code bound
+alone one can replace $8/5$ by $250/157$ with the reciprocal change
+in the determinant.
+\end{theorem}
+
+The stronger value uses the pair-count input of Zubrilina
+\cite[Lemma~7, (6)]{Zub}. We give a weighted version starting from
+the spherical kernels in the proof of Lemma~6(i) there. We need
+none of the subsequent phase estimates. The alternative uses the
+Kabatiansky--Levenshtein bound as stated by Cohn and Zhao
+\cite[(2.6)]{CZ}. The exponent $0.0004$ is a convenient strict
+margin. The dimension threshold is not made effective.
+
+The same construction gives a profile for every aspect ratio and
+for soft interactions. For example, with the log pressure $G_n(p)$
+of Section~\ref{normal} at inverse power $np$, it gives
+\begin{align*}
+ G_{2n}(4)&\ge\max\{G_n(4)-0.184209136,\ G_n(8)-0.207479547\}-o(1),\\
+ \gamma_{2n}&\ge\gamma_n-0.228939083-o(1).
+\end{align*}
+These are comparisons between dimensions. They neither improve
+the known absolute packing bounds by themselves nor give a summable
+loss under iterated doubling.
+
+\subsection{Four questions}
+
+The proof of Theorem~\ref{sparse} and its extensions occupies
+Sections~\ref{normal}--\ref{curve}. We next ask which transformation
+can do best under volume tests forced by just a radial envelope.
+Section~\ref{ellipsoid} starts with the volume of an ellipsoid outside
+two ball cylinders. The resulting determinant problem has an exact
+asymptotic answer even for many blocks. For two equal blocks at
+the relevant count rate the answer agrees with the optimized
+sparse-deletion construction.
+
+A volume test can include pair measures that do not occur in any
+packing. Section~\ref{spectral} begins a different analysis of
+large tilts on actual configurations. Two spherical steps give a
+bound close to the continuous reference for independent input sets.
+For joint configurations a two-variable estimate gives a bound
+with absolute constants for all weights chosen before observing
+the orientation. The order of averaging and selection is essential.
+
+Finally Section~\ref{randomshear} changes the family of linear maps.
+For large shears, rational dependencies between marked offsets govern
+a limiting second moment. On repeated products, a specially selected
+change of basis can realize a target cell. The construction uses
+a high-dimensional trial as input. It separates typical behavior
+from extremal selection without providing a procedure for finding
+that trial.
+
+We give the literature comparisons with the individual arguments,
+as the four questions have different hypotheses and benchmarks.
+The accompanying comparison notes list additional theorem locators.
+
+\begingroup
+\small
+\makeatletter
+\renewcommand*{\l@section}{\@dottedtocline{1}{0em}{2.2em}}
+\makeatother
+\tableofcontents
+\endgroup
+
+\section{Normalizations and an undeleted benchmark}\label{normal}
+
+\subsection{Spatial limits}
+
+Take upper density by first taking the supremum over centers of
+a ball window, then the upper limit as the radius tends to infinity.
+For unit separation, the balls have radius $1/2$. Counting centers
+instead of volume in a ball changes only a boundary term, by the
+volume bound on disjoint balls. For $M_d(L)$ the largest number
+of unit-separated points in a half-open cube of side $L$ we have
+\[
+ M_d(L)/(L+1)^d\le\rho_d\le M_d(L)/L^d.
+\]
+Repeat the cube with a unit guard interval for the first inequality.
+For the second, cover a ball window by all intersecting grid cubes,
+which lie in the window enlarged by $\sqrt d L$. This proves that
+periodic trials suffice on taking $L\to\infty$. A maximal
+unit-separated set in a flat cubic torus of side greater than two
+covers by unit balls, so $1\le g_d\le2^d$.
+
+A periodic set $X$ has $M$ distinct representatives $x_i$ modulo
+a full-rank lattice $\Lambda$ of covolume $V$. Define
+\[
+ t_X=V_dM/V,\qquad
+ \cE(X;p)=\frac1M\sum_{i,j=1}^M\sum_{\ell\in\Lambda}'
+                |x_j+\ell-x_i|^{-dp},\qquad p>1.
+\]
+Only $i=j,\ell=0$ is removed. Ordered pairs and all nonzero self-images
+are counted. Summability follows by dyadic shells. Write $E_d(p)$
+for the infimum at $t_X=1$ and
+\begin{equation}\label{grand}
+ \cP_d(p)=\exp(dG_d(p))=\sup_X t_X\left(1-\frac{\cE(X;p)}2\right).
+\end{equation}
+Use $G_d(\infty)=\gamma_d$. A kernel at infinite power, when capped
+at one, always means the indicator of the \emph{open} unit ball.
+
+The supremum does not change on capping the kernel at one or on
+restricting to unit-separated inputs. In fact first pass to a larger
+cell with shortest period greater than one. If a pair has distance
+less than one, its labels are distinct. Deleting one label offsets
+the loss of one point by removing at least two directed terms of
+weight one in the capped sum. Continue to separation. This proves
+the claim by comparison in both directions. It gives $0<\cP_d(p)\le
+g_d$ by using a sparse trial for positivity. Scaling a trial of
+normalized intensity one to $t$ multiplies its energy by $t^p$,
+whence
+\[
+ \cP_d(p)=\sup_{t>0}\{t-E_d(p)t^{p+1}/2\}
+ =\frac p{p+1}\left(\frac2{(p+1)E_d(p)}\right)^{1/p}.
+\]
+In particular $E_d(p)>0$. For unit separation the number of other
+points within $r\ge1$ of a given center is at most $(1+2r)^d$.
+If the mean count is bounded by $\exp(dC)r^d$ for all $r\ge1$,
+integration gives $\cE(X;p)\le\exp(dC)p/(p-1)$. Dilate nearly
+optimal packings to normalized intensity one and use the last formula
+to obtain
+\[
+ 0\le\gamma_d-G_d(p)\le
+ \frac Cp+\frac{\log(p/(p-1))}{dp}
+ +\frac1d\left[\log(1+1/p)+\frac1p\log((p+1)/2)\right].
+\]
+In particular $C=\log3$ suffices uniformly. The hard endpoint also
+follows directly by deletion and requires no limit interchange.
+
+One can use cubic periods throughout the optimization. Cut a fixed
+trial by a cube of side $L$ and repeat at spacing $L+2L^\theta$,
+$1/p<\theta<1$. The within-cube sum per center is at most the
+periodic average plus $o(1)$, by positive terms and periodicity.
+The extra images cost $O(L^{d-\theta dp})$ per center by summing
+over copies. A scale change $1+o(1)$ restores the prescribed
+intensity. These are fixed-dimensional spatial limits. For context
+on hypersingular energies see Hardin and Saff
+\cite[Theorems~2.1 and 2.4]{HS} and Hardin, Michaels and Saff
+\cite[Theorem~1.4]{HMS}. In using \eqref{grand} we optimize at
+each dimension before taking any dimensional limit.
+
+\subsection{Preserving all labels}
+
+For $1\le m\le n$ let $U:\R^m\to\R^n$ be an isometric embedding.
+Our family of transformations is
+\begin{equation}\label{tilt}
+ T_a(x,y)=(x+\sqrt a\,U y,\sqrt{1-a}\,y),\qquad 0\le a<1 .
+\end{equation}
+The determinant is $(1-a)^{m/2}$, and each axis length is preserved.
+At $a=1/4$, the lower bound $r^2+s^2-rs\ge1$ for $r,s\ge1$
+proves unit separation on every product.
+
+\begin{proposition}\label{full}
+If one invertible linear map sends every product of unit-separated
+sets to a unit-separated set without deletion, its absolute
+determinant is at least $(3/4)^{m/2}$.
+\end{proposition}
+\begin{proof}
+Write its restrictions as $A,B$ onto their image subspaces. Each
+has minimum singular value at least one by testing pairs on an axis.
+Choose orthonormal bases in the two images whose matrix of mutual
+inner products is rectangular diagonal with entries
+$\kappa_j\in[0,1)$ by singular value decomposition. For each direction
+let the reciprocal norm of its preimage be its axis length. All
+these lengths are at least one. Hadamard applied to the inverse
+restrictions and the determinant of the combined Gram matrix give
+a lower bound on the absolute determinant by the product of all
+axis lengths times $\prod_j\sqrt{1-\kappa_j^2}$.
+
+For a matched pair, writing the longer and shorter lengths as
+$A_0\ge B_0\ge1$, every $x\ge A_0,y\ge B_0$ must satisfy
+$x^2+y^2-2\kappa xy\ge1$ by testing the opposite directions.
+If $\kappa A_0\ge B_0$, take $x=A_0,y=\kappa A_0$ to get
+$A_0^2(1-\kappa^2)\ge1$. Otherwise, if $A_0^2-B_0^2>1$, then
+$A_0^2B_0^2(1-\kappa^2)>B_0^2(A_0^2-B_0^2)>1$. In the remaining
+case the corner test gives
+\[
+ A_0^2B_0^2(1-\kappa^2)\ge
+ B_0^2-\tfrac14(A_0^2-B_0^2-1)^2\ge3/4 .
+\]
+Multiplication proves the bound.
+\end{proof}
+
+This benchmark has a universal map quantifier. Layers chosen for a
+specific lattice can do much better. In particular Banihashemi and
+Khandani \cite[Theorem~2 and (13)]{BK} use translated lattice layers
+to compare successive Hermite constants. We return to that comparison
+after optimizing \eqref{tilt}.
+
+\section{A bounded critical power with an open cutoff}\label{critical}
+
+Put $\cz=\frac12\log(2\ee/\pi)$. For finite compactly supported
+nonnegative measures $\mu,\nu$ in $\R^n$ let $M_{\mu\nu}$ be their
+displacement measure, integrating functions of $y-x$ against
+$\mu(\dd x)\nu(\dd y)$. We also allow locally finite measures with
+the same full-rank period lattice, restricting the starting point
+to a half-open cell and including all images of the endpoint.
+The same normalization is used in both autocorrelations, including
+the diagonal. Define
+\[
+ N_{\mu\nu;h}(r)=\int\one_{\{|v-h|\le r\}}\ud M_{\mu\nu}(v).
+\]
+
+\begin{theorem}\label{criticalcount}
+There exist $a_n\to\cz$ and $P_n\ge1$ with $\log P_n=o(n)$ such
+that for all sufficiently large $n$, all $r\ge b>0$, every $h$,
+and all such measures,
+\begin{align}
+ T_\mu(b)&=\int_{|v|<b}
+      \min\{\exp(na_n)b^{-n},|v|^{-n}\}\ud M_{\mu\mu}(v),\notag\\
+ N_{\mu\nu;h}(r)&\le P_n r^n\sqrt{T_\mu(b)T_\nu(b)}.\label{maincount}
+\end{align}
+The value $|0|^{-n}$ in the minimum is interpreted as infinity.
+No separation is required.
+\end{theorem}
+
+\begin{proof}
+We state the spherical input precisely. For fixed sufficiently large
+$R$ put $\theta=1-1/(2R^2)$. The proof of
+\cite[Lemma~6(i), pp.~7--8]{Zub} gives a nonnegative continuous
+function $B(u)$ of the inner product on the unit sphere, of spherical
+mean one, such that $B$ and $(u-\theta-\delta)B$ are positive
+definite for some $\delta>0$ with $\log(1/\delta)=o_R(n)$ and
+\[
+ n^{-1}\log B(1)\le\log R+\cz+O(R^2\exp(-8R^2))+o_R(1).
+\]
+For odd $n$ restrict from dimension $n+1$ and renormalize. If
+$c_j$ normalizes $(1-u^2)^{(j-3)/2}$ on $[-1,1]$, the ratio of
+densities is $(c_n/c_{n+1})(1-u^2)^{-1/2}$. Hence the new mean
+before normalization is at least $c_n/c_{n+1}=1+o(1)$ and the
+diagonal cost is admissible.
+
+Let $w$ be uniform probability density on
+$R(1-1/n)\le|y|\le R$ and set
+\[
+ F(x)=\int w(y)w(y-x)B(\ip{\widehat y}{\widehat{y-x}})\ud y ,
+\]
+where hats denote unit directions. This is a nonnegative continuous
+radial probability density of compact support. Continuity follows
+by dominated convergence and total mass by the independent directions
+of two shell points. It is positive definite by applying the
+spherical inequality at each common shell center with weights
+multiplied by $w$, then integrating. The same holds with the second
+spherical kernel. Also
+\[
+ F(0)=\frac{B(1)}{V_n R^n[1-(1-1/n)^n]} .
+\]
+Write $F_+$ for the restriction of the integrand to inner products
+$u>\theta$ and put $\kappa=\delta/(1-\theta)\le1$.
+Integrating the second positive definite kernel on the sphere,
+or its Euclidean version against an autocorrelation, gives respectively
+\begin{equation}\label{trunc}
+ \int F_+\ud x\ge\kappa,\qquad
+ \int F_+\ud M_{\mu\mu}\ge\kappa\int F\ud M_{\mu\mu},
+\end{equation}
+since $(u-\theta)B\le(1-\theta)\one_{\{u>\theta\}}B$.
+For periodic inputs apply the positive definite inequality to large
+arrays of copies and divide by the number of cells. Boundary effects
+vanish by fixed compact support. The truncation itself need not
+be positive definite. On its support of nonzero values,
+$|x|^2<D^2=1+R^2/n^2$ by the radial width and the angular threshold.
+
+Average $l^{-n}F(x/l)$ over $b\exp(-1/n)/D\le l\le b/D$ with
+probability $n\ud l/l$, obtaining $f_b$. Define $f_{b,+}$ similarly.
+Equations \eqref{trunc} persist after scaling and averaging,
+and $f_{b,+}$ vanishes for $|x|\ge b$. Positive definiteness gives
+$V_n f_b(x)\le V_n f_b(0)\le\ee D^n V_n F(0)b^{-n}$.
+For $r'>0$ a second bound is
+\[
+ V_n f_b(r')\le nV_n\int_0^\infty l^{-n}F(r'/l)\frac{\dd l}l
+ =(r')^{-n}nV_n\int_0^\infty F(z)z^{n-1}\ud z=(r')^{-n}.
+\]
+Take $R$ to infinity by sufficiently slow steps as $n$ increases,
+so $R^2/n^2\to0$, $\log(1/\kappa)=o(n)$ and the error in the
+spherical diagonal bound tends to zero. Thus we can take
+$a_n\ge\cz$, $a_n\to\cz$ with $\ee D^n V_n F(0)\le\exp(na_n)$.
+In particular
+\begin{equation}\label{fbound}
+ V_n\int f_b\ud M_{\mu\mu}\le \kappa^{-1}T_\mu(b),\qquad
+ \int_{|x|<b} f_b(x)\ud x\ge\kappa .
+\end{equation}
+
+To pass to counts, use the probability density
+\[
+ W(z)=\frac{\max(|z|,r/n)^{-n}\one_{\{|z|\le2r\}}}{V_n[1+n\log(2n)]}.
+\]
+For $|x|\le r$, restrict $(W*f_b)(x)$ to $|y|\le r$, and set
+$A=|x|/r$, $B'=|y|/r$. Restrict the direction cosine $u$ to
+$AB'-1/n\le u\le AB'-1/(2n)$, choosing an arbitrary axis at $x=0$.
+There $1-u^2\ge1/(2n)$ and
+\[
+ |x-y|^2/r^2=1-u^2+(u-AB')^2-(1-A^2)(1-(B')^2)\le1-u^2+n^{-2}.
+\]
+It follows that
+$\max(|x-y|/r,1/n)^{-n}(1-u^2)^{(n-3)/2}\ge\ee^{-1}$
+by $(1+2/n)^{n/2}\le\ee$. With \eqref{fbound} this gives
+\[
+ (W*f_b)(x)\ge\frac{\kappa}{K_n V_n r^n},
+ \qquad K_n=\frac{2\ee n[1+n\log(2n)]}{c_n}.
+\]
+The positive definite Cauchy--Schwarz inequality bounds
+$\int f_b(v-h-z)\ud M_{\mu\nu}(v)$ by the geometric mean of the
+two self integrals for every $z$. For the periodic case again
+use large arrays with the fixed translation. Integrate against $W$
+and apply \eqref{fbound}. This proves \eqref{maincount} with
+$P_n=K_n/\kappa^2$.
+\end{proof}
+
+\subsection{Two bounds for the same neighbor count}
+
+For $1<P\le\infty$ write $Q_P$ for the self integral of
+$\min(1,|v|^{-nP})$, with our open-ball convention at infinity.
+Put $b=\exp(a_n/P)$, $v_P=1-1/P$. Then
+\[
+ T_\mu(b)\le\exp(nv_P a_n)
+  \int_{|v|<b}\min(1,|v|^{-nP})\ud M_{\mu\mu}(v).
+\]
+Use the constant cap for $|v|\le1$ and
+$|v|^{n(P-1)}\le b^{n(P-1)}$ for $1<|v|<b$. The latter interval is
+empty at infinity. For a self count at zero shift and $1\le r<b$
+one can instead bound it by $r^{nP}Q_P$. Thus
+\[
+ N_{\mu\mu;0}(r)\le P_n\exp(nv_Pa_n)r^n Q_P\qquad(r\ge1)
+\]
+with a common choice of $a_n,P_n$ even for varying $P$. The
+truncated inequality for $T_\mu$ also holds at $P=1$ without using
+an infinite untruncated integral.
+
+For a periodic unit-separated input $X$ let $A_X(r)$ be the mean
+number of other centers within $r$ per starting point, including
+the nonzero images. If $\cE(X;P)<2$ or $P=\infty$, then $Q_P$
+per center is at most three, and at infinity it is exactly one.
+Consequently
+\begin{equation}\label{near}
+ n^{-1}\log A_X(r)
+ \le\min\{P\log r,\ \log r+v_P\cz\}+o(1)\quad(r\ge1)
+\end{equation}
+uniformly, omitting the first branch at infinity. At infinity this
+includes the exponential rate of \cite[Lemma~7, (6)]{Zub}.
+We use $\log0=-\infty$ throughout count estimates.
+
+\section{Sparse deletion at every aspect ratio}\label{aspects}
+
+Use $N=n+m$, $\lambda=m/n$, $w=n/N$, $q=m/N$. Let $U$ in
+\eqref{tilt} be a uniform orthonormal $m$-frame in dimension $n$.
+For a mixed displacement of lengths $r,s\ge1$ the probability
+of squared length less than $t$ is the upper tail of a uniform
+spherical coordinate above
+\[
+ d=\frac{r^2+s^2-t}{2\sqrt a\,rs}.
+\]
+It is zero for $d\ge1$ and at most
+$C\sqrt n(1-d_+^2)^{(n-3)/2}$ otherwise by the coordinate density.
+Here $d_+=\max(d,0)$. In addition
+$|T_a(x,y)|^2\ge(1-\sqrt a)(r^2+s^2)$. The mixed length counts
+per starting point on the product are exactly the product of
+the two count measures $\dd A_X(r)\dd A_Y(s)$, including all
+period images with both components nonzero.
+
+\subsection{The fixed choices}
+
+For $t=1$ and $1/4<a\le1/2$ the elementary estimate
+\begin{equation}\label{corner}
+ xy-\frac{(x+y-1)^2}{4a}\le1-\frac1{4a}\quad(x=r^2,\ y=s^2\ge1)
+\end{equation}
+follows since both partial derivatives are nonpositive.
+Consider any sequence with $m/n\to\lambda_0\in[0,1]$. Suppose the
+two mean count bounds have rate $\log r+C_0+o(1)$ per dimension
+on fixed compact intervals $r\ge1$. When $m=o(n)$ use instead the
+crude bound $(1+2s)^m$ for the smaller input. The limsup of the
+log expected number of directed conflicts per starting point,
+divided by $n$, is at most
+\begin{align*}
+ &(1+\lambda_0)C_0+\sup_{r,s\ge1,\,d<1}
+ \left(\log r+\lambda_0\log s+\tfrac12\log(1-d^2)\right)\\
+ &\hspace{10mm}\le 2C_0+\tfrac12\log(1-1/(4a)).
+\end{align*}
+Indeed only bounded radii are relevant. Partition them by a fixed
+fine logarithmic grid. Use counts at the upper ends, and in each
+rectangle the largest cap factor, discarding zero rectangles. Relative
+to the maximizing point the cost in the two logarithms is at most
+twice the mesh. First pass to the dimensional limsup and then let
+the mesh decrease. The last bound follows from $s\ge1$ and
+\eqref{corner}.
+
+By \eqref{near}, $C_0=\cz$ suffices. At $a=3/8$ the last bound
+is $2\cz-\frac12\log3<-0.00088$. Alternatively one may take
+$C_0=0.278238668$ without the spherical kernel input. For completeness
+lift the points in a ball of radius $r$ to the sphere of radius
+$r$ in one more dimension, preserving or increasing distances.
+For fixed $r>1$, a random cap of half-angle $\arcsin(1/r)$
+retains in expectation the fraction $r^{-n}\exp(o(n))$ by the
+coordinate density. The cap lies in a unit ball centered on its
+axis at distance $\sqrt{r^2-1}$ from the origin. Lift again to
+the unit sphere and apply \cite[(2.6)]{CZ} at angle $\pi/3$.
+For $r=1$ only one lift is needed. The rate is bounded by
+$(1+k)\log(1+k)-k\log k<C_0$ with $k=(2/\sqrt3-1)/2$.
+Monotonicity and an upper grid give the required compact uniformity.
+At $a=93/250$ the exponent is then at most
+$2C_0+\tfrac12\log(61/186)<-0.0009$.
+
+The margins are uniform because any sequence of aspect ratios has
+a convergent subsequence. Choose an orientation no worse than the
+mean and delete every product label with any short outgoing image.
+This includes a conflict with a nonzero image of the label itself.
+Pure displacements retain their lengths. The fraction deleted is at
+most $\exp(-0.0004n)$ for large $n$. The new period lattice is
+the image of the old one. The determinant in \eqref{tilt} and the
+periodic approximation prove \eqref{hard} and its classical variant.
+Finite sets can first be embedded in sufficiently large periods.
+This proves Theorem~\ref{sparse}.
+
+\subsection{A moving tilt}
+
+Put
+\begin{equation}\label{astar}
+ u=\exp(-2(1+\lambda)\cz),\qquad
+ a_*(\lambda)=
+ \begin{cases}
+ u,&u\ge1/2,\\
+ 1/[4(1-u)],&u\le1/2 .
+ \end{cases}
+\end{equation}
+Let $\cB$ denote the mixed part of the per-center ordered energy
+after \eqref{tilt}, with capped kernel $\min(1,|z|^{-Np})$.
+
+\begin{theorem}\label{soft}
+For each fixed sufficiently small $\eps>0$ take
+$a=a_*(\lambda)-\eps$. For all sufficiently large $n$,
+all $m\le n$, all periodic unit-separated inputs and all
+$2\le p\le\infty$, $\E_U\cB\le\exp(-b_\eps n)$ for some
+$b_\eps>0$. Consequently
+\begin{align}
+ NG_N(p)\ge{}&nG_n(p/w)+mG_m(p/q)+\log\frac{V_N}{V_nV_m}
+       -\frac m2\log(1-a)-O(1). \label{profile}
+\end{align}
+At infinity the last error can be replaced by
+$+\log(1-\exp(-b_\eps n))$. Using $a_*$ instead of $a$ costs an
+additional $o(m)$, with total error $o(m)$ at infinity.
+\end{theorem}
+
+\begin{proof}
+For $t\ge1$, the angular and radial terms combine in
+\[
+ F(t)=\sup_{x,y\ge1} y^{\lambda-1}
+             \left[xy-\frac{(x+y-t)_+^2}{4a}\right]_+ .
+\]
+For $1/4<a<1$ its value is
+\begin{equation}\label{profileF}
+ F(t)=
+ \begin{cases}
+ 1-(2-t)^2/(4a),&1\le t\le2(1-a),\\
+ t-(1-a),&\max(1,2(1-a))\le t\le(1-a)/q,\\
+ w(q/(1-a))^\lambda t^{1+\lambda},&t\ge\max(1,(1-a)/q).
+ \end{cases}
+\end{equation}
+At $\lambda=0$ the second piece extends to infinity.
+For fixed $y$ take $x=\max(1,t+(2a-1)y)$ by the quadratic
+maximum. If $a<1/2$ and $t\le2(1-a)$, $x=1$ and both factors
+are nonincreasing in $y$. If $a<1/2$ and $t>2(1-a)$, the branch
+$x=1$ begins at $h=(t-1)/(1-2a)>1$. The bracket has derivative
+$1-h$ there and decreases thereafter. On the interior branch
+the objective is the positive part of $y^\lambda(t-(1-a)y)$.
+Take $y=\max(1,qt/(1-a))$, which lies before $h$ in this case
+since $qt/(1-a)\le t/(2(1-a))\le h$. For $a\ge1/2$ only the
+interior optimization is needed. This proves \eqref{profileF}.
+
+At $a=a_*(\lambda)$, $F(1)=u$. Indeed $u<w$ since
+$\exp(-2\cz)<0.58$ and $w^w\ge2^{-1/2}$ on $[1/2,1]$.
+The logarithmic slope of $F$ in $t$ is respectively
+\[
+ \frac{2t(2-t)}{4a-(2-t)^2},\quad \frac{t}{t-1+a},\quad 1+\lambda.
+\]
+These pieces join continuously and are nonincreasing for $t\ge1$.
+At $t=1$ the slope divided by $1+\lambda$ is
+\[
+ \frac{\exp(2\cz(1+\lambda))}{1+\lambda}\quad(u\ge1/2),\qquad
+ \frac{2(\exp(2\cz(1+\lambda))-1)}{1+\lambda}\quad(u\le1/2).
+\]
+The first decreases in its range and is at most $2\ee/\pi<1.731$.
+The second increases and is at most $(2\ee/\pi)^2-1<1.995$.
+Continuity and compactness show that reducing $a$ by fixed small
+$\eps>0$ preserves a slope below $2(1+\lambda)$, with
+\[
+ \sup_{t\ge1}F(t)t^{-2(1+\lambda)}=F(1)<u
+\]
+by a uniform strict margin. The strict inequality uses the positive
+derivative in $a$ of each applicable piece at $t=1$.
+
+It suffices to bound $\cB$ at $p=2$, by monotonicity.
+Use the preceding grid argument also in
+$t=\max(1,|T_a(x,y)|^2)$ up to a fixed $T_0$. Use the upper
+endpoint for the cap event and the lower endpoint in $t^{-N}$.
+Along a convergent aspect ratio subsequence the exponential rate
+per $n$ is at most the limiting value of
+\[
+ (1+\lambda)\cz+
+ \tfrac12\log\sup_{t\ge1}F(t)t^{-2(1+\lambda)}<0.
+\]
+This follows by first fixing the mesh and using the continuity of
+the positive-part cap factor before taking logarithms, then letting
+the mesh tend to zero. For $T_0 2^j<t\le T_0 2^{j+1}$, $j\ge0$,
+the crude product count is at most $(C\sqrt{T_0 2^j})^N$ since $a$
+stays away from one. Multiplication by $(T_0 2^j)^{-N}$ and summation
+give an exponentially small tail for sufficiently large fixed $T_0$.
+
+For finite $p$ choose unit-separated inputs approaching the two
+suprema in \eqref{grand} at $p/w,p/q$. Both use total power $Np$,
+both energies are less than two and their normalized intensities
+are at least their objective values. Choose a frame as before and
+delete all labels with mixed short images. Write $\delta=\exp(-b_\eps n)$.
+The retained fraction is at least $1-\delta$ and the remaining
+uncapped energy, normalized per \emph{original} starting point,
+is at most $4+\delta$, including both axes. Dilate the entire
+output by $4^{1/(Np)}$. Relative to the transformed intensity
+before deletion and dilation the objective is at least
+\[
+ 4^{-1/p}\left[1-\delta-\frac{4+\delta}{8}\right]\ge1/5
+\]
+for large $n$. The determinant and unit volumes give \eqref{profile}.
+For $p=\infty$ only deletion is needed. Finally let $\eps$ decrease
+to zero in sufficiently slow steps, with the exponential error
+tending to zero at each step. The logarithmic determinant cost
+changes by $o(m)$ even when $m$ stays fixed.
+\end{proof}
+
+As $m/n\to0$, the squared gain per extra dimension at the profile
+limit is $1/(1-\pi/(2\ee))$. In codimension one, a lattice
+specialization of this factor is already suggested by combining
+the covering-radius argument of \cite[(13)]{BK} with the newer
+density bound. Indeed the covering radius $r_{\rm cov}$ at unit
+separation is at least $(V_n\rho)^{-1/n}$ for intensity $\rho$.
+For a lattice, successive layers may be shifted by a deep hole
+and spaced by $\max(1/2,\sqrt{(1-r_{\rm cov}^2)_+})$. More distant
+layers are then automatically separated. By \eqref{near} at
+infinity, taking $r\to\infty$ first gives
+$V_n\rho\le\exp(n(\cz+o(1)))$, establishing the stated comparison.
+The product construction treats arbitrary input pairs and does
+not preserve lattice structure in general.
+
+\section{An equal-block pressure curve}\label{curve}
+
+Let
+\begin{align*}
+ J&=\exp(4\cz), &P_*&=\frac{2\cz}{\log(J/2)}, &H&=\exp(2\cz/P),\\
+ A&=\frac{(2-H^{-1})^2}{4(1-1/J)}, &
+ \beta&=\frac{J-1}{2H-1}, &L(P)&=\frac14\log(4(1-A)).
+\end{align*}
+Use $1/\infty=0$.
+
+\begin{theorem}\label{equalpressure}
+For any fixed $p_0>1$, uniformly over
+$P_*\le P\le2p$ and $\max(p_0,\beta)\le p\le\infty$,
+\begin{equation}\label{curveineq}
+ G_{2n}(p)\ge G_n(P)-L(P)-o(1).
+\end{equation}
+In particular $P=p$ is admissible for $p\ge P_*$, and $P=2p$
+for $p\ge1.389$, taking $p_0$ below the respective thresholds.
+\end{theorem}
+
+\begin{proof}
+Use unit-separated periodic inputs at $P$ as in \eqref{near}.
+Take $a\in(0,1)$ in \eqref{tilt}, now with $m=n$. Write
+$u=\log(rs)$ for the product of the two radii on the log scale,
+and $\tau=\log t$ for the log of the squared output length capped
+from below at one. By $r^2+s^2\ge2rs$ and \eqref{near}, the
+exponential rate per $n$ of the mixed capped energy is controlled
+by the supremum over $u,\tau\ge0$ of
+\begin{align}
+ \Phi_a(u,\tau)&=\min(Pu,u+2v_P\cz)+h_a(\tau-u)-p\tau,\notag\\
+ h_a(z)&=\tfrac12\log\left[1-\frac{(2-\exp z)_+^2}{4a}\right].
+ \label{tangent}
+\end{align}
+Use $-\infty$ for a nonpositive log argument, and omit the first
+count branch at $P=\infty$. Equal radii attain the upper envelope
+of the two count expressions and the angular expression for a
+given $u$. This is a statement about the envelope, without any
+assumption on attainability by actual counts.
+
+For $0<d'=2-\exp z<2\sqrt a$,
+\[
+ h'_a(z)=\frac{d'(2-d')}{4a-(d')^2},\qquad
+ \frac{\dd}{\dd d'}\frac{d'(2-d')}{4a-(d')^2}
+ =\frac{2[(d'-2a)^2+4a(1-a)]}{(4a-(d')^2)^2}>0.
+\]
+Thus $h_a$ is strictly concave there, joining the constant zero
+with matching derivative. At $a=A$, $u_0=\log H$ the count
+envelope has value $2\cz$, and
+$h_A(-u_0)=-2\cz$, $h_A'(-u_0)=\beta$.
+Since $H\le J/2$ and $J<3$, $1\le\beta<2$. For finite $P$,
+$P(2H-1)\ge P+4\cz>2>J-1$, so $\beta<P$. It follows that
+\[
+ \min(Pu,u+2v_P\cz)\le2\cz+\beta(u-u_0),\qquad
+ h_A(\tau-u)\le-2\cz+\beta(\tau-u+u_0).
+\]
+The first bound still holds for $P=\infty$ since $u_0=0$.
+Thus $\Phi_A\le(\beta-p)\tau\le0$ for finite $p$ in range.
+Any equality requires $\tau-u=-u_0$ by the tangent to $h_A$.
+Reducing $a$ to $A-\eps$ for small fixed $\eps>0$ makes the
+inequality strict there, even if $\beta=1$ or $p=\beta$.
+
+To justify uniformity first replace $p$ in the mixed energy by
+$\underline p=\max(p_0,\beta)$, bounded and continuous in $1/P$.
+Since $A\le1-1/J<1$, the effective domain has $\tau-u$ uniformly
+bounded below. There $\Phi_a\le u+2\cz-p_0\tau$ tends to $-\infty$
+uniformly at infinity. On compact sets take subsequences in $1/P$,
+discarding the first count branch when $P\to\infty$. The expression
+is upper semicontinuous with this convention, so the negative
+margin is uniform. To apply \eqref{tangent} to actual integrals
+use the three-variable upper grid of Theorem~\ref{soft} with
+the bounded $\underline p$. The dyadic tail now uses
+$C^{2n}t^{-n(p_0-1)}$ at the lower endpoint of each interval.
+Thus the mixed term is exponentially small, also for the hard
+output by domination.
+
+Since $2p\ge P$, the axis energies at finite output power are
+bounded by the two input energies. Repeat the deletion and dilation
+argument with factor $4^{1/(2np)}$ for finite $p$, which leaves
+a positive objective fraction uniformly, for example $1/10$ for
+large $n$. The hard output uses deletion alone. This gives
+\[
+ G_{2n}(p)\ge G_n(P)+\frac1{2n}\log\frac{V_{2n}}{V_n^2}
+                        -\frac14\log(1-A+\eps)-O(1/n).
+\]
+Stirling's formula and then $\eps\downarrow0$ prove
+\eqref{curveineq}. For $P=2p$ the extra condition is
+$p(2\exp(\cz/p)-1)\ge J-1$. The left side is increasing for
+$p\ge1$ since $2\exp(\cz/p)(1-\cz/p)-1>0$. The inequality
+holds at $1.389$. The other choice follows from $\beta<P$ at
+finite $P$.
+\end{proof}
+
+The improvement over the elementary threshold $v_P\cz$ is strict
+for $P>P_*$ by
+\[
+ \exp(4v_P\cz)-4(1-A)=\frac{(J/H-2)^2}{J-1}.
+\]
+Our decimal bounds use rational enclosures. For example
+$1.730511958864<2\ee/\pi<1.730511958865$ and
+$0.5484172947<2\cz<0.5484172948$. These follow from Machin's
+formula with alternating series and the exponential series with a
+geometric bound on its tail. Substitution gives the three losses
+in Section~\ref{intro}. The supplementary calculations include
+the inequalities before rounding.
+
+\section{Ellipsoid volume outside two cylinders}\label{ellipsoid}
+
+How much does the radial information alone allow? A necessary
+volume test will appear in Section~\ref{alldet}. We first solve a
+volume comparison independent of the spherical estimates. For one
+or two blocks of dimension $n$, let $\ell$ be their number,
+$H\succ0$ a real symmetric matrix of size $\ell n$, and $P_i$ the
+orthogonal projections onto the blocks. Define
+\[
+ Z(H)=V_n^{-\ell}\vol\{x:x^\tpose Hx<1,\ |P_i x|\ge1\ \text{for every }i\}.
+\]
+For $0<r\le1$ set
+\begin{equation}\label{primal}
+ D_r(H)=\sup_\Sigma(\det\Sigma)^{1/n},\qquad
+ \Sigma\succ0,\quad \tr(H\Sigma)\le nr,\quad
+ \tr(P_i\Sigma)\ge n .
+\end{equation}
+We set $D_r=0$ if there is no \emph{strictly} feasible positive
+definite matrix, including the case of feasibility only on the
+constraint boundary.
+
+\begin{theorem}\label{sandwich}
+For $\eta=(\log n/n)^{1/3}$, all sufficiently large $n$, and all
+$H$ as above, with an absolute $C$,
+\begin{equation}\label{zvolume}
+ \exp(-Cn\eta)D_{1-2\eta}(H)^{n/2}\le Z(H)\le
+ C_{n,\ell}D_1(H)^{n/2},\qquad
+ C_{n,\ell}=\frac{V_{\ell n}\ell^{\ell n/2}}{V_n^\ell}.
+\end{equation}
+There is no spectral restriction on $H$. The lower bound includes
+slack in the energy radius.
+\end{theorem}
+
+For the broader context of maximum-entropy volume estimates see
+Barvinok and Hartigan \cite[Theorem~2.2]{BH}. The geometry here
+has quadratic constraints of opposite signs. The lower estimate
+uses simultaneous control of two positive semidefinite forms at
+their traces. Compare Barvinok and Rudelson
+\cite[Theorem~1.1]{BR} for solvability results for systems of
+quadratic equations under norm assumptions.
+
+\subsection{The dual problem}
+
+Write $T=\sum_i t_iP_i$, $t_i\ge0$, $s=\sum_i t_i$ and
+$f(t)=\det(H-T)^{1/n}$ on $H-T\succeq0$. Strict feasibility
+fails precisely when some such $T$ has $s\ge r$ and
+$H-T\succeq0$. Indeed, separate the cone of vectors
+$(\tr(H\Sigma),\tr(P_1\Sigma),\ldots,\tr(P_\ell\Sigma))/n$ for
+$\Sigma\succ0$ from the open rectangle
+$(-\infty,r)\times(1,\infty)^\ell$. The separating functional
+nonnegative on the cone and nonpositive on the rectangle must
+have coefficients $y,-z_i$ with $y,z_i\ge0$,
+$yH-\sum_i z_iP_i\succeq0$ and $yr\le\sum_i z_i$. Then $y>0$
+as the functional is nonzero. Divide by $y$. The converse is
+immediate. For $r=1$ such a certificate gives $Z=0$.
+
+With strict feasibility one has
+\begin{equation}\label{dual}
+ D_r(H)=\min_{\substack{t_i\ge0,\ H-T\succ0\\s<r}}
+          \frac{(r-s)^\ell}{\ell^\ell f(t)} .
+\end{equation}
+For clarity we give the optimality argument. The feasible closure
+is compact by the trace bound and $H\succ0$. Maximizing
+$\log\det\Sigma$ gives an interior point of the positive definite
+cone since the objective tends to $-\infty$ at singular matrices.
+The gradient $\Sigma^{-1}$ lies in the cone of active outward
+normals, or a separating direction would preserve the constraints
+and increase the objective. Thus
+$\Sigma^{-1}=yH-\sum_i z_i P_i$ with $y>0,z_i\ge0$ and inactive
+multipliers zero. Put $t_i=z_i/y$. Taking the trace against
+$\Sigma$ gives $y(r-s)=\ell$. This proves attainment of the
+displayed value. The upper bound for any feasible $\Sigma$ and any
+admissible $t$ follows by the trace-determinant inequality on
+$(H-T)^{1/2}\Sigma(H-T)^{1/2}$. See also
+\cite[Chapter~5]{BV} for the general duality method.
+For $x$ counted by $Z$ one has $x^\tpose(H-T)x<1-s$.
+The ellipsoid volume at the optimizer for $r=1$ proves the upper
+bound in \eqref{zvolume}.
+
+\subsection{Two simultaneous quadratic tests}
+
+\begin{lemma}\label{twotraces}
+Let $A_i$ be at most two real positive semidefinite matrices of
+trace one in dimension $d$, and let $g$ be standard Gaussian in
+$\R^d$. For $0<\epsilon<1/4$ and $d\epsilon^3$ larger than an
+absolute constant,
+\begin{align}
+ \Prob\left\{\max_i|g^\tpose A_i g-1|\le\epsilon,\
+             \left||g|^2/d-1\right|\le\epsilon\right\}
+ \ge\exp[-C\epsilon^{-2}\log(2/\epsilon)] .
+ \label{traceprob}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Put $\delta=\epsilon^2/10^5$. Let $F$ be the subspace for
+eigenvalues of $\sum_i A_i$ greater than $\delta$, of dimension
+$m\le2/\delta$, and put $E=F^\perp$. For the compressions
+$B_i=(A_i)_{FF}$ there is a $z\in F$ of norm at most $\sqrt m$
+with $z^\tpose B_i z=\tr B_i$ simultaneously. To see this,
+discard zero matrices, normalize the others by their traces and
+diagonalize the difference if two remain. Each sign vector in
+this basis has identical values on the two forms because their
+difference has zero trace. Averaging independent signs gives
+common mean one. Choose a sign vector with value at least one
+and scale by the inverse square root of the value. The same
+averaging works with one form. With none use zero.
+
+Require $g_F$ to be within $\epsilon/[20(1+\sqrt m)]$ of $z$.
+An inscribed cube and the minimum Gaussian density on this ball
+give probability at least $\exp[-C\epsilon^{-2}\log(2/\epsilon)]$,
+with probability one if $m=0$. On this event each compressed
+value differs from its trace by less than $\epsilon/4$ since
+$\norm{B_i}\le1$. Conditionally on $g_F$, $g_E$ is still standard
+Gaussian. The compressions $C_i=(A_i)_{EE}$ have norm at most
+$\delta$, so the variance of $g_E^\tpose C_i g_E$ is
+$2\tr C_i^2\le2\delta$. The cross term
+$2g_F^\tpose(A_i)_{FE}g_E$ has variance at most
+$4\delta g_F^\tpose B_i g_F\le8\delta$ by Cauchy--Schwarz
+for the positive semidefinite form. Chebyshev and a union bound
+give probability at least $3/4$ that all these errors from their
+means are at most $\epsilon/4$ each. Also
+$\big||g_F|^2-m\big|\le3(m+1)<\epsilon d/2$ by the dimension
+condition. The remaining squared norm has variance $2(d-m)$,
+so the norm requirement costs at most another $1/4$ in conditional
+probability. Absorbing a factor two proves \eqref{traceprob}.
+\end{proof}
+
+The number two matters. Three unit vectors at mutual angles
+$120^\circ$ in a plane give three rank-one projections, extended by
+zero in the other coordinates. The three inner products sum to
+zero, yet if their squares were all within $1/4$ of one, the sum
+of any two absolute values would exceed the third. This contradicts
+simultaneous approximation even in arbitrarily high dimensions.
+
+\subsection{Lower volume and a consequence}
+
+If $D_{1-2\eta}>0$, let $\Sigma$ be its optimizer, and set
+$x=\sqrt{(1+\eta)/n}\,\Sigma^{1/2}g$. Apply Lemma~\ref{twotraces}
+to the trace-normalized $\Sigma^{1/2}P_i\Sigma^{1/2}$ with
+$d=\ell n$ and $\epsilon=\eta/4$. Here $d\epsilon^3\to\infty$.
+On the resulting event $|P_i x|^2\ge(1+\eta)(1-\eta/4)>1$.
+By optimality,
+\[
+ \Sigma^{1/2}H\Sigma^{1/2}
+ =y^{-1}I+\sum_i t_i\Sigma^{1/2}P_i\Sigma^{1/2}.
+\]
+This is a nonnegative combination of the controlled forms and the
+identity. Hence $x^\tpose Hx\le(1+\eta)(1+\eta/4)(1-2\eta)<1$.
+The event has probability at least $\exp(-Cn\eta)$ since
+$\eta^{-2}\log(2/\eta)=O(n\eta)$. On this event the density of
+$x$ is bounded above by
+\[
+ (n/(2\pi(1+\eta)))^{\ell n/2}(\det\Sigma)^{-1/2}
+       \exp[-\ell n(1-\eta/4)/2].
+\]
+Divide the probability by this upper bound and by $V_n^\ell$.
+Stirling's formula gives the lower bound in \eqref{zvolume}.
+The zero case is automatic. This completes Theorem~\ref{sandwich}.
+
+In particular, for fixed $j\ge1$ and $\ell=1,2$, if
+$Z(H)\le j^{-n\ell/2}\exp(o(n))$, there are $t_i\ge0$ with
+$s\le1-2\eta$ and $H-T\succeq0$ such that
+\begin{equation}\label{dualnecessary}
+ f(t)\ge\exp(-o(1))\left(\frac{j(1-2\eta-s)}{\ell}\right)^\ell .
+\end{equation}
+Use \eqref{zvolume} and \eqref{dual} at $1-2\eta$, scaling a
+separation certificate down to $s=1-2\eta$ if strict feasibility
+fails. We will only replace the slack by an additive error.
+
+\section{Optimal determinants under all support tests}\label{alldet}
+
+Take $k=k_n$ blocks of dimension $n$ and an arbitrary invertible
+linear map on $\R^{kn}$ with Gram matrix $H$. For each nonempty
+subset $S$ of the blocks let $H_S$ be its principal submatrix.
+Write $\ell=|S|$, $D_S=(\det H_S)^{1/n}$ and
+\[
+ Z_S=V_n^{-\ell}\vol\{x:x^\tpose H_Sx<1,\ |x_i|\ge1\ (i\in S)\}.
+\]
+Let $I(a)=(a-1-\log a)/2$ for $a>0$.
+
+\begin{theorem}\label{detth}
+Fix $1\le j\le7/4$. Assume
+\begin{equation}\label{hypvol}
+ Z_S\le j^{-n\ell/2}\exp(o(n\ell))\quad\text{uniformly in }S,\qquad
+ \limsup_{n\to\infty}\frac{\log k}{n}<I(j/\ee).
+\end{equation}
+Then
+\begin{equation}\label{bestdet}
+ \frac1k\log D_{[k]}\ge\frac1k\log d_k(j)-o(1)
+\end{equation}
+where
+\[
+ d_1(j)=1,\qquad
+ d_2(j)=
+ \begin{cases}
+ j^2/4,&1\le j\le\sqrt2,\\
+ 1-1/[4(1-1/j^2)],&\sqrt2<j\le7/4,
+ \end{cases}
+ \qquad d_k(j)=(j/k)^k\quad(k\ge3).
+\]
+These values are attainable under \eqref{hypvol}.
+\end{theorem}
+
+To motivate the tests, suppose only that a radial count measure
+on $[1,\infty)$ has cumulative counts bounded by $j^{n/2}r^n$.
+The measure $j^{n/2}n r^{n-1}\ud r$ on that interval is allowed.
+With independent uniform directions in the active blocks its
+product gives the conflict integral $j^{n\ell/2}Z_S$ on support
+$S$. Thus subexponential control for \emph{all} such measures,
+normalized by the active dimension on each support, forces the
+first condition of \eqref{hypvol}. For fixed $k$ a total conflict
+bound $\exp(o(n))$ suffices. When $k$ grows we need the separate
+support condition. We make no assertion that these test measures
+are realizable by packings.
+
+\subsection{A marginal estimate}
+
+For $x$ uniform in $x^\tpose H_Sx<1$, $x_i$ is distributed as
+$K_i^{1/2}y$ with $K_i=(H_S^{-1})_{ii}$ and $y$ the first $n$
+coordinates of a uniform point of the $\ell n$-ball. This follows
+by a singular value decomposition. The density of $y$ is radially
+nonincreasing, so among sets of given volume a centered ball
+maximizes its probability, by integrating levels of the density.
+Consequently for $\ell\ge2$,
+\begin{equation}\label{marginal}
+ \Prob\{|x_i|<1\}\le
+ \Prob\{|y|^2\le(\det K_i)^{-1/n}\},\qquad
+ (\det K_i)^{1/n}=D_{S\setminus\{i\}}/D_S
+\end{equation}
+by the Schur complement. By ball sections $|y|^2$ is distributed
+as $X/(X+Y)$ for independent chi-squares with $n$ and
+$(\ell-1)n+2$ degrees of freedom. For fixed $\ell$,
+$\ell |y|^2\to1$ in probability. If $\ell\to\infty$ and $0<a<1$
+is fixed, then
+\begin{equation}\label{chibound}
+ \Prob\{\ell |y|^2\le a\}\le \exp[-nI(a)+o(n)] .
+\end{equation}
+Indeed apply the exponential inequality to $X\le aY/(\ell-a)$
+with $\xi=(1/a-1)/2$, giving
+$(1+2\xi)^{-n/2}(1-2\xi a/(\ell-a))^{-((\ell-1)n+2)/2}$.
+Take its logarithm divided by $n$.
+
+\subsection{The one- and two-block lower bounds}
+
+All conclusions for fixed support sizes will hold uniformly in
+the choice of support, since we may argue along any sequence of
+those choices. For one block $B$,
+$Z(B)\ge(\det B)^{-1/2}-1$, so $(\det B)^{1/n}\ge1-o(1)$.
+For two blocks write the full matrix on that support as $H$,
+its diagonal blocks as $B,C$, and put
+\[
+ b=(\det B)^{1/n},\qquad d=(\det C)^{1/n},\qquad
+ \Delta=(\det H)^{1/n}.
+\]
+If $j\le\sqrt2$ and $\Delta$ lies below $j^2/4$ with a fixed
+gap, the inverse diagonal block determinant roots $d/\Delta,b/\Delta$
+both exceed two by a fixed margin. By \eqref{marginal} almost all
+of the ellipsoid lies outside both cylinders. Thus
+$Z(H)\ge(1-o(1))(V_{2n}/V_n^2)\Delta^{-n/2}$, contradicting
+\eqref{hypvol} by Stirling's formula.
+
+Suppose now $\sqrt2<j\le7/4$, $D=d_2(j)$ and
+$\Delta\le D-\epsilon$ for fixed $\epsilon>0$. Write
+\[
+ f(t,u)=\det(H-tP_1-uP_2)^{1/n},\qquad
+ g_B(t)=\det(B-tI)^{1/n}
+\]
+on the positive semidefinite domains, and similarly for $C$.
+By \eqref{dualnecessary} we can find $t,u\ge0$, $s=t+u\le1$
+with $H-tP_1-uP_2\succeq0$ and
+\begin{equation}\label{fnecess}
+ f(t,u)\ge j^2(1-s)^2/4-o(1).
+\end{equation}
+In the positive definite interior put $M=H-tP_1-uP_2$. Then
+\[
+ \partial_t f=-f\tr((M^{-1})_{11})/n\le-g_C(u)
+\]
+by the arithmetic-geometric mean and Schur complement. Likewise
+$\partial_u f\le-g_B(t)$. Integrating gives
+\begin{align}
+ t&\le\Delta/d,\qquad u\le\Delta/b,\qquad
+ f(t,u)\le\Delta-dt-u g_B(t), \label{monodet}\\
+ f(t,u)&\le f(t,0)f(0,u)/\Delta
+          \le(\Delta-dt)(\Delta-bu)/\Delta . \label{submod}
+\end{align}
+The first inequality in \eqref{submod} follows by integrating
+$\partial_{tu}\log f=-\norm{(M^{-1})_{12}}_F^2/n\le0$ on the
+rectangle. Approach boundary points by scaling both parameters
+towards zero.
+
+If $b,d\ge2D$, \eqref{monodet} gives
+$s\le\Delta/D\le1-\epsilon/D$ and \eqref{submod} gives by
+the arithmetic-geometric mean
+\[
+ f(t,u)\le\Delta(1-Ds/\Delta)^2\le D(1-s)^2 .
+\]
+This contradicts \eqref{fnecess} since $D<j^2/4$.
+
+Otherwise exchange blocks to have $b\le2D$. The single-block
+\emph{volume} test in \eqref{dualnecessary} supplies $z\in[0,1]$
+with $B-zI\succeq0$ and $g_B(z)\ge j(1-z)-o(1)$.
+Also $g_B(z)\le b-z$ since $g_B'\le-1$, and $g_B$ is concave.
+For the latter, $g_B''/g_B$ equals minus the variance of the
+reciprocal shifted eigenvalues with uniform weights. Therefore
+\[
+ z\ge\frac{j-b}{j-1}-o(1)\ge\frac{j-2D}{j-1}-o(1)>D
+\]
+eventually, since $j/(j+1)-D=(j-2)^2/[4(j^2-1)]>0$.
+As $t\le\Delta/d\le D-\epsilon+o(1)$, concavity between zero and
+$z$ now gives $g_B(t)\ge1-t-o(1)$. This step would be missing
+with a determinant bound on $B$ alone. By \eqref{monodet},
+$f(t,u)\le\Delta-s+tu+o(1)\le\Delta-s+s^2/4+o(1)$.
+But
+\[
+ \Delta-s+\frac{s^2}4-\frac{j^2(1-s)^2}4
+ =\Delta-D-\frac{j^2-1}{4}\left(s-\frac{j^2-2}{j^2-1}\right)^2
+ \le-\epsilon ,
+\]
+contradicting \eqref{fnecess}. This proves the two-block bound.
+
+\section{Many blocks without accumulation of errors}
+
+\subsection{The smallest violating support}
+
+Absorb the uniform error in \eqref{hypvol} in $j_n\le j$ with
+$j_n\to j$ so that $Z_S\le j_n^{-n\ell/2}$ on every nonempty
+support. We do not require $j_n\ge1$. We claim that eventually
+every support of size $\ell\ge3$ satisfies
+\begin{equation}\label{noaccum}
+ D_S\ge(j_n/\ell)^\ell .
+\end{equation}
+Otherwise, along a subsequence take a violating $S$ of smallest size.
+At $\ell=3$, every $D_{S\setminus\{i\}}\ge d_2(j)-o(1)>j^3/9$
+with a fixed margin. Indeed this is immediate for $j\le\sqrt2$,
+and $d_2(j)/j^3$ decreases from $\sqrt2$ to $7/4$ since its
+derivative has sign $-9j^4+23j^2-12<0$ there. The inequality holds
+at $7/4$. Thus $(\det K_i)^{1/n}/\ell$ exceeds one by a fixed
+margin in \eqref{marginal}. For $\ell\ge4$ minimality gives
+\[
+ \frac{(\det K_i)^{1/n}}\ell>
+       \frac{(\ell/(\ell-1))^{\ell-1}}{j_n}\ge\frac2{j_n}.
+\]
+If $\ell$ stays bounded use a constant-size subsequence and the
+fixed-size marginal estimate. If $\ell\to\infty$, the middle
+expression tends to $\ee/j$. Choose $j/\ee<a<1$ with
+$\limsup(\log k)/n<I(a)$ and apply \eqref{chibound}.
+In either case the union bound shows that a fraction $1-o(1)$
+of the ellipsoid is outside all cylinders. Therefore
+\[
+ Z_S\ge(1-o(1))\frac{V_{\ell n}}{V_n^\ell}D_S^{-n/2}
+       >(1-o(1))C_{n,\ell}j_n^{-n\ell/2}.
+\]
+The Stirling bounds for the gamma function give
+\[
+ C_{n,\ell}\ge(\pi n)^{(\ell-1)/2}\ell^{-1/2}
+                         \exp(-1/(6\ell n)),
+ \qquad \log C_{n,\ell}=O(\ell\log n).
+\]
+The prefactor tends to infinity uniformly for $\ell\ge2$, a
+contradiction. This proves \eqref{noaccum} and the lower bound in
+Theorem~\ref{detth}. The same $j_n$ serves at every step.
+
+\subsection{Attainment for the volume constraints}
+
+Take the identity for one block. For $k=2,j\le\sqrt2$ or $k\ge3$
+use a $k$ by $k$ matrix with diagonal one and off-diagonal $-z$,
+tensored with $I_n$, as the Gram matrix. Choose $0<z<1/(k-1)$
+by
+\[
+ (1+z)^{k-1}(1-(k-1)z)=(j/k)^k.
+\]
+The left side decreases from one to zero. On any proper support
+of size $\ell$, the quadratic form with all active lengths at least
+one is at least
+$\ell(1-(\ell-1)z)\ge\ell(k-\ell)/(k-1)\ge1$ by the minimum
+eigenvalue. Thus the proper support volumes vanish. The whole
+ellipsoid on the full support gives
+$Z_{[k]}\le C_{n,k}j^{-nk/2}$.
+For $k=2,j>\sqrt2$ take identity diagonal blocks and common
+off-diagonal block $-I_n/(2\sqrt{1-1/j^2})$. The determinant
+root is $d_2(j)$. At $t=u=(j^2-2)/(2(j^2-1))$ the shifted
+matrix is positive definite and $f(t,u)=j^2(1-2t)^2/4$.
+The upper ellipsoid test of Section~\ref{ellipsoid} gives
+$Z\le C_{n,2}j^{-n}$. The axes have no conflicts.
+This completes Theorem~\ref{detth}.
+
+\subsection{Interpretation}
+
+If a linear map $A$ is applied after independent rotations of $k$
+inputs and a fraction $\exp(-o(nk))$ is retained at unit separation,
+the loss in log normalized intensity per output dimension relative
+to the mean of the inputs is
+\begin{align*}
+ \frac1{nk}\log\frac{V_n^k}{V_{kn}}+\frac1{nk}\log|\det A|+o(1)
+ &=\frac12\log k+\frac1{2k}\log D_{[k]}+O(\log n/n)+o(1).
+\end{align*}
+Under the volume tests this is at least $\frac12\log j-o(1)$ for
+$k\ge3$, and at least $\frac14\log(4d_2(j))-o(1)$ for $k=2$.
+At $j=2\ee/\pi$ the latter limiting constant is
+$0.2289390824\ldots$, precisely $L(\infty)$ in
+Theorem~\ref{equalpressure}. The growth condition is then
+$\limsup(\log k)/n<I(2/\pi)=0.0441012388\ldots$.
+Achieving the volume constraints alone does not certify a discrete
+construction. Equally, a procedure exploiting actual directional
+data need not satisfy those tests. We now work with real displacement
+measures in a particular family of more strongly tilted products.
+
+\section{Gaussian tests for actual separated sets}\label{spectral}
+
+We next develop lower bounds on expected collisions under strong
+tilts. The input to the estimates is a set of centers, with all its
+period images. No assumption of decorrelation or realizability of
+a prescribed pair correlation will be used. For context see the
+numerical pair distributions in \cite[Figures~7 and 8]{SDST} and
+the distinction between admissible and realized correlations in
+\cite[Sections~IV--VI]{VGT}.
+
+\subsection{Allocation and Gaussian sampling}
+
+Take one or two blocks of dimension $n$ and let $\rho_*$ be the
+optimal intensity at separation one in the maximum of the Euclidean
+block norms. Thus $\rho_*=\rho_n$ for one block. Write $B$ for
+the product of the open unit balls and
+\[
+ \phi_r(x)=\left(\frac n{2\pi r^2}\right)^{n/2}
+                \exp(-n|x|^2/(2r^2)),\qquad
+ \Phi_{\boldsymbol r}(z)=\prod_h\phi_{r_h}(z_h).
+\]
+The dimension of the full space in this section is denoted by $d$.
+
+\begin{lemma}\label{sampling}
+For a finite separated set $(z_i)$ the matrix with entries
+$\Phi_{\boldsymbol r}(z_i-z_j)$ has operator norm at most
+\begin{equation}\label{gaussbound}
+ \rho_*\exp\left(\sum_h 2n/r_h^2\right).
+\end{equation}
+For a subset of a product of two unit-separated sets the two-block
+$\rho_*$ may be replaced by $\rho_n^2$.
+\end{lemma}
+
+\begin{proof}
+For every subset $U$ of the points,
+\begin{equation}\label{allocation}
+ |U|\le \rho_*\,\vol\left(\bigcup_{z\in U}(z+B)\right).
+\end{equation}
+Otherwise take cubic periodic inputs with intensities tending to
+$\rho_*$ and periods tending to infinity, possible by the guard
+argument of Section~\ref{normal} in the maximum norm. Place repeated
+copies of $U$ in a large cell with a fixed mesh larger than its
+diameter plus a sufficiently large constant, keeping the same
+clearance at the boundary. The copies of the displayed union are
+disjoint and their number per unit volume is bounded below by a
+fixed positive number. Uniformly translate the old configuration
+on the torus and erase the points in those unions. The expected
+number removed per copy is its union volume times the old intensity.
+Inserting the new copies gives a fixed improvement for all large
+cells, a contradiction.
+
+Partition the union of the neighborhoods into the finitely many
+regions specified by their incident labels. Send mass $1/\rho_*$
+from each label to its incident regions with capacity given by
+their volumes. Condition \eqref{allocation} is the max-flow
+cut condition. Nonatomicity of volume then gives disjoint measurable
+$C_i\subset z_i+B$ of volume $1/\rho_*$.
+
+Let $k$ have Gaussian covariance
+$\Sigma=\diag(r_h^2 I_n/(2n))_h$, so $k*k=\Phi_{\boldsymbol r}$.
+For $Tf=((k*f)(z_i))_i$ and $x\in C_i$, Cauchy--Schwarz gives
+\begin{align*}
+ |(k*f)(z_i)|^2
+ &\le(k*|f|^2)(x)\int\frac{k(z_i-y)^2}{k(x-y)}\ud y\\
+ &=(k*|f|^2)(x)\exp((z_i-x)^\tpose\Sigma^{-1}(z_i-x)).
+\end{align*}
+The identity is completion of the square. Integration on $C_i$
+and summation give \eqref{gaussbound} for $\norm T^2$ and hence
+for $TT^*$. For a subset of a product, enlarge the finite support
+to the product of its coordinate projections and use the one-block
+bounds on the tensor factors.
+\end{proof}
+
+For $M$ labels of a separated periodic input of covolume $V$,
+give each label a nonnegative weight $w_i$. Define the displacement
+measure $M_w=\sum_{i,j,\ell} w_i w_j\delta_{z_j+\ell-z_i}$, including
+the origin. Lemma~\ref{sampling} gives
+\[
+ \int\Phi_{\boldsymbol r}\ud M_w
+ \le \rho_*\sum_i w_i^2\,\exp\left(\sum_h2n/r_h^2\right).
+\]
+Indeed apply the finite estimate on enlarging arrays of cells
+and divide by the number of cells. Each fixed offset is counted
+with asymptotically full multiplicity. Positivity and exhaustion
+suffice. The same argument works with the product replacement
+when the full periodic lift is contained in such a product.
+
+\subsection{A common frequency calculation}
+
+For $\cM=M_w/D$ with $D>0$, write
+\[
+ A(\boldsymbol r)=\int\Phi_{\boldsymbol r}\ud\cM
+ =\sum_{\xi\in2\pi\Lambda^*}c_\xi
+   \exp\left(-\sum_h r_h^2|\xi_h|^2/(2n)\right),\qquad
+ c_\xi=\frac{|\sum_i w_i\exp(\ii\xi\cdot z_i)|^2}{VD}.
+\]
+Here $\Lambda^*$ pairs integrally with $\Lambda$. These are radian
+frequencies. Fix $R>0$, take $t_h=|z_h|^2/R^2$,
+$u_h=n(t_h-1)$ and $b_h=R|\xi_h|/n$. For $0<B_0\le1/32$ let
+\begin{equation}\label{low}
+ L(\boldsymbol t)=\sum_{\sum_h b_h^2\le B_0}c_\xi
+          \prod_h\Omega_n(n b_h\sqrt{t_h}),\qquad
+ \Omega_n(s)=\E_{\theta\in S^{n-1}}\cos(s\theta_1).
+\end{equation}
+In particular
+\begin{equation}\label{lb}
+ L(\boldsymbol t)\ge c_0\quad(0\le t_h\le2),\qquad
+ |L(\boldsymbol t)|\le\exp(nB_0/2)A(R,\ldots,R)\quad(t_h\ge0),
+\end{equation}
+where $c_0$ is the zero-frequency coefficient. For the first
+inequality, $F(t)=\Omega_n(n b\sqrt t)$ satisfies
+$tF''+(n/2)F'+n^2 b^2 F/4=0$ by radial averaging of a plane wave.
+While positive, $z=-F'/(nF)$ satisfies
+$tz'=n(tz^2-z/2+b^2/4)$ and $z(0)=b^2/2$. For $b>0$ the right
+side points inwards at $0,b^2$ up to $t=2$ since $b^2\le1/32$.
+The resulting bound on the log derivative precludes a zero. For
+$b=0$ the factor is one. The second inequality follows directly
+by keeping the Gaussian weights on the low frequencies.
+
+Suppose $P(\boldsymbol u)=\int\exp(\ii\omega\cdot\boldsymbol u)
+\ud\sigma(\omega)$ for a finite complex measure of bounded support.
+Write $\Phi_R$ for equal radii. The absolute difference
+\begin{equation}\label{remove}
+ \left|\int\Phi_R P\ud\cM-\int_{\R^d}\Phi_R P L\ud z\right|
+\end{equation}
+is at most $\norm\sigma_{\rm TV}$ times the supremum over its
+frequency support of
+\begin{equation}\label{errorhigh}
+ \left(\prod_h q_h\right)^{-n/4}
+ \min\left\{
+  \exp(-nB_0/(4q))A\big((R/\sqrt{2q_h})_h\big),\
+                       A\big((R/\sqrt{q_h})_h\big)\right\},
+\end{equation}
+where $q_h=1+4\omega_h^2$ and $q=\max_h q_h$.
+Indeed multiplying the Gaussian by the phase gives a Fourier
+coefficient of modulus
+$\prod_h q_h^{-n/4}\exp(-n b_h^2/(2q_h))$, by the complex
+Gaussian integral in each block. Retaining all the exponential
+or extracting half of it on the omitted frequencies yields the
+two bounds. For retained frequencies the independent spherical
+averages of the plane waves give exactly \eqref{low}.
+At fixed dimension and bounded frequency support Gaussian decay
+gives absolute summability and justifies the integrations.
+
+\section{Two spherical steps of possibly unequal radii}\label{steps}
+
+In one block take a unit-separated periodic input with intensity
+$\rho=M/V$ and put
+\[
+ W=\rho V_n,\qquad \eta=\gamma_n-\frac{\log W}n,\qquad
+ \ud\cM=\frac1{M\rho}\sum_{i,j,\ell}\delta_{x_j+\ell-x_i}.
+\]
+This includes the self term and gives $c_0=1$. Use lengths $a,b>0$
+and set
+\[
+ R^2=a^2+b^2,\qquad \alpha=\frac{2ab}{R^2},\qquad
+ t=|v|^2/R^2=1+\alpha z,\qquad u=n\alpha z .
+\]
+Let $K_{a,b}$ be the density of the sum of two independent uniform
+spherical steps of lengths $a,b$. On the open annulus $|z|<1$
+take its continuous radial formula, characterized by pushforward
+$c_n(1-z^2)^{(n-3)/2}\ud z$, from the cosine of the two steps.
+Set it to zero elsewhere, in particular at the origin even when
+$a=b$.
+
+\begin{theorem}\label{spherical}
+Suppose along a sequence that
+\begin{equation}\label{stepcond}
+ H\ge512,\qquad R\ge128H,\qquad ab\ge128/H,\qquad
+ \eta\le\frac1{2000H^2},\qquad \log R=o(n/H^2).
+\end{equation}
+Then
+\[
+ \int_{|z|<1/H}K_{a,b}(v)\ud\cM(v)\ge1-o(1).
+\]
+In particular with $H=512$ and $\eta=o(1)$ the radius conditions
+permit $R$ to be fixed and large or to grow subexponentially, with
+the smaller radius as small as a constant times the reciprocal of
+the larger one.
+\end{theorem}
+
+\begin{proof}
+Write $A(r)=\int\phi_r\ud\cM$ as in Section~\ref{spectral}. We have
+\begin{equation}\label{singleA}
+ A(r)\le\min\left\{
+  \exp(n(\eta+2/r^2)),\
+  W^{-1}\big[(\sqrt{\ee}/r)^n+3^n\big]\right\}.
+\end{equation}
+The first estimate follows from Lemma~\ref{sampling}. To prove the
+second, separate the contribution of the origin, use $V_n(n/(2\pi))^{n/2}\le\exp(n/2)$
+and integrate the count bound $3^n s^n$ for nonzero distances
+up to $s\ge1$ against the decreasing Gaussian.
+
+Set $B_0=1/(100H^2)$ and $T=R^2/16$. For $|\omega|\le T$ the
+quantity \eqref{errorhigh} is at most $\exp[-n/(800H^2)]$
+for large $n$. In fact at $q=1+4\omega^2\le R^2/32$ its log
+divided by $n$ is bounded by
+\[
+ -\tfrac14\log q+\eta+4q/R^2-B_0/(4q).
+\]
+This decreases since $-1+16q/R^2+B_0/q<0$, and its value at one
+is at most $(1/2000+4/128^2-1/400)/H^2<-1/(800H^2)$.
+For $R^2/32<q\le1+R^4/64$ the second bound in \eqref{singleA}
+gives
+\[
+ \exp(n\eta)\left[(\sqrt{\ee}\,q^{1/4}/R)^n+(3/q^{1/4})^n\right],
+\]
+using $W^{-1}\le\exp(n\eta)$. Both bases including $\exp(\eta)$
+are uniformly below one, in fact below $0.7$ for $R\ge65536$.
+Also \eqref{lb} gives $L(t)\ge1$ for $0\le t\le2$ and
+$|L(t)|\le\exp(n/(150H^2))$ everywhere.
+
+Under $\phi_R(v)\ud v$, $u$ has the centered chi-square density
+\[
+ w_n(u)=\frac{(n/2)^{n/2}\exp(-n/2)}{n\Gamma(n/2)}
+       (1+u/n)^{n/2-1}\exp(-u/2),\qquad u>-n.
+\]
+Use $\sinc x=\sin x/x$ by continuity at zero. Put
+\begin{align*}
+ x&=Hz,\qquad
+ m_0=\left\lceil\frac{3n(1-\alpha^2/2)}{2H^2}\right\rceil,\qquad
+ \kappa=\frac{n\alpha^3}{12m_0H^3}\le\frac1{9H},\\
+ G(z)&=\sinc(x)^{2m_0}(1-\kappa\sin^3 x)^{2m_0},\\
+ P(u)&=\frac{c_n}{n\alpha w_n(0)}(1+\alpha z)(1-x^2)G(z).
+\end{align*}
+We claim the pointwise inequality
+\begin{equation}\label{minor}
+ \phi_R(v)P(u)\le K_{a,b}(v)\one_{\{|z|<1/H\}} .
+\end{equation}
+At $t=0$ both sides are zero and for $|x|\ge1$ the left side
+is nonpositive. For $|x|<1$ compare the two radial densities
+in $z$. It suffices to show
+\begin{equation}\label{angcomp}
+ \tfrac n2[\log(1+\alpha z)-\alpha z]+\log G(z)
+ \le\tfrac{n-3}2\log(1-z^2).
+\end{equation}
+On $|x|\le1$ we have
+$\log\sinc x\le-x^2/6-x^4/250$ by
+$\sinc x\le1-x^2/6+x^4/120$ and $\log(1-y)\le-y-y^2/2$ for
+$0\le y<1$. Also $|\sin^3 x-x^3|\le|x|^5/2$. Hence
+\[
+ \log G\le-m_0 H^2 z^2/3-2m_0\kappa H^3z^3
+          -m_0 H^4 z^4/125+m_0\kappa H^5|z|^5.
+\]
+Use $\log(1+y)-y\le-y^2/2+y^3/3$ for $y>-1$. The cubic terms
+cancel exactly and the quadratic term is at most $-nz^2/2$.
+The remaining terms are at most
+$-n(3H^2/500-H/12)z^4\le-nz^4$. This implies \eqref{angcomp}
+since $\log(1-z^2)\ge-z^2-z^4$ for $z^2\le1/2$.
+
+We have $H^2=o(n)$ and $m_0\to\infty$. The function $P$ is a
+Fourier integral in $u$ with a measure $\sigma$ of bandwidth
+and total variation bounded respectively by
+\[
+ \frac{8m_0 H}{n\alpha}\le\frac{13}{H\alpha}\le\frac{R^2}{16},
+ \qquad
+ \norm\sigma_{\rm TV}\le\frac C\alpha\exp(2m_0\kappa)
+ \le\frac C\alpha\exp(n/(6H^3)).
+\]
+Indeed $\sinc$ is the characteristic function of a uniform
+variable on $[-1,1]$, and $\sin$ has representing measure of
+total variation one on that frequency interval. For $0\le j\le3$,
+$x^j\sinc(x)^{2m_0}=\sin^j(x)\sinc(x)^{2m_0-j}$.
+The coefficient $c_n/(n w_n(0))$ stays bounded by Stirling.
+Use $\alpha R^2\ge256/H$ to get the bandwidth and
+$\log(1/\alpha)\le2\log R+\log H=o(n/H^2)$. Thus the error in
+\eqref{remove} is $o(1)$, including the variation factor.
+
+For $|x|\ge1$, $|\sinc x|\le0.85$ by monotonicity to $\pi$ and
+the bound $1/\pi$ thereafter. Also
+$|(1+\alpha z)(1+x^2)\sinc^4x|\le4$ there. Hence
+\[
+ |P(u)|\le(C/\alpha)(0.85)^{2m_0-4}(1+\kappa)^{2m_0}
+           \le(C'/\alpha)\exp(-n/(5H^2)).
+\]
+This part remains negligible after multiplication by $L$.
+On $|x|<1$, $L\ge1$ and $P\ge0$. With $z=y/\sqrt n$ the left
+side of \eqref{angcomp} equals $-y^2/2+o(1)$ uniformly for $y$
+in each fixed compact interval, by Taylor expansion. The fourth
+order and rounding errors are $O_y(H^2/n)$, and $1-x^2\to1$.
+Since $c_n/\sqrt n\to1/\sqrt{2\pi}$, the mass of
+$\phi_R(v)P(u)\ud v$ on such intervals converges to the standard
+normal mass. Increase the interval after taking the liminf.
+Equations \eqref{remove} and \eqref{minor} now prove the theorem.
+\end{proof}
+
+For later use suppose \eqref{stepcond} holds uniformly with $b$
+replaced by $b'\in[\theta b,b]$ for some fixed $0<\theta<1$.
+For a uniform unit vector $U$,
+\begin{equation}\label{ballstep}
+ \E_U\int\one_{\{|v-aU|<b\}}\ud\cM(v)
+             \ge(1-o(1))V_n b^n .
+\end{equation}
+Indeed the uniform ball is a mixture of spherical steps with
+radius density $n(b'/b)^{n-1}/b$. Integrate just over the stated
+range of total mass $1-\theta^n$. For every nonzero $v$ this
+convolution identity follows pointwise by polar coordinates in the
+second step, or by integrating the angular density. Boundary radii
+have zero mass. Any omitted contribution at the origin is nonnegative.
+
+\section{A projected ball tested by signed mixtures}\label{projected}
+
+Continue with the one-block measure $\cM$. Let $A=A_n>0$ and
+assume
+\begin{equation}\label{Yhyp}
+ WA^n\longrightarrow\infty,\qquad (3/4)^n/W\longrightarrow0 .
+\end{equation}
+For $r=|y|$, put $t=r^2/(2A^2)$, $I=[1/32,63/32]$ and
+\[
+ p_A(y)=\frac{V_n}{V_{2n}(2A)^n}
+      \left(1-\frac{r^2}{4A^2}\right)_+^{n/2}.
+\]
+This is the density of the first $n$ coordinates of a uniform
+point of the $2n$-ball of radius $2A$.
+
+\begin{theorem}\label{proj}
+For any fixed strictly positive continuous $h$ on $I$, under
+\eqref{Yhyp},
+\[
+ \liminf_{n\to\infty}\int_{t\in I}h(t)p_A(y)\ud\cM(y)\ge h(1).
+\]
+If the mass on $I$ with $h=1$ is bounded along a subsequence,
+every weak limit there of the pushforward of $p_A\ud\cM$ to $t$
+dominates $\delta_1$.
+\end{theorem}
+
+\begin{proof}
+Let $b_u$ be uniform probability density on the ball of radius
+$A\exp(-u/n)$, $u\ge0$. We need the following uniform comparison
+for bounded $u,v\ge0$ and $t\in I$. With
+$\lambda(t)=(t-1)/(2-t)$ and $g_{uv}=b_u*b_v$,
+\begin{equation}\label{ballapprox}
+ \frac{g_{uv}(y)}{p_A(y)}=
+ (1+O(1/n))\frac{\exp[-\lambda(t)(u+v)]}{\sqrt{1+2\lambda(t)}} .
+\end{equation}
+Scale to $A=1$. Write $a=\exp(-u/n)$, $b=\exp(-v/n)$,
+$x=r/2=\sqrt{t/2}$, $Q=1-x^2$. The separating plane of the two
+caps of intersection is at distances
+$d_a=(a^2+r^2-b^2)/(2r)$ and $d_b=r-d_a$ from their respective
+centers. Each is $x+O(1/n)$, and the common section has squared
+radius
+$\ell^2=a^2-d_a^2=b^2-d_b^2=Q-(u+v)/n+O(n^{-2})$.
+Both $x,Q$ are bounded away from zero. A cap has volume
+\[
+ V_{n-1}\int_{d_a}^a(a^2-z^2)^{(n-1)/2}\ud z
+ =\frac{V_{n-1}\ell^{n+1}}{(n+1)d_a}(1+O(1/n))
+\]
+by integration by parts, with remainder bounded by the original
+integral times $\ell^2/((n+1)d_a^2)$. Adding both caps, dividing
+by both ball volumes and by $p_A$, gives
+\[
+ \frac{2V_{n-1}}{(n+1)V_n}\frac{2^nV_{2n}}{V_n^2}
+ \frac{\sqrt Q}{x}\exp\big((1-1/(2Q))(u+v)\big)(1+O(1/n)).
+\]
+The first two factors have product $1+O(1/n)$ by Stirling, proving
+\eqref{ballapprox}.
+
+For fixed $\epsilon>0$ use $w=\exp(-\lambda(t))$ as a continuous
+one-to-one parameter on $I$. Choose a real polynomial
+$\sum_{j=0}^d a_j w^j$ uniformly approximating
+$(1+2\lambda(t))^{1/4}\sqrt{h(t)/h(1)}$, and adjust its constant
+so its value at one is one. Put $f=\sum_j a_j b_j$. Then
+$\int f=1$. Since the limiting target is strictly positive, the
+approximation can be taken sufficiently close that \eqref{ballapprox}
+gives, for all large $n$,
+\begin{equation}\label{signed}
+ (f*f)(y)\le(1+\epsilon)p_A(y)h(t)/h(1)\quad(t\in I).
+\end{equation}
+The coefficients may be large and signed. They are fixed before
+letting $n$ grow. The double sum in the ratio has leading factor
+$(\sum_j a_j w^j)^2/\sqrt{1+2\lambda(t)}$. Also
+$\int(f*f)\ud\cM\ge1$, by integrating the square of the sum of
+periodic translates of $f$ from all sites in one cell and using
+Cauchy--Schwarz and evenness. Indeed this squared integral equals
+$M\rho\int(f*f)\ud\cM$, while the sum integrates to $M$ on a
+cell of volume $M/\rho$.
+
+For the omitted part, the two smaller balls lie within radius
+$A$ of their respective centers. Their intersection lies in the
+ball about the midpoint of squared radius $A^2-r^2/4$. Thus
+\[
+ g_{uv}(y)\le\frac{\exp(u+v)}{V_n A^n}
+                   (1-r^2/(4A^2))_+^{n/2}.
+\]
+The diagonal contribution is $O_f(1/(WA^n))$. For $t<1/32$ the
+nonzero distances are below $A/4$ and the count is at most
+$(3A/4)^n$, also valid if $A/4<1$ since then there are none.
+For $t>63/32$ only distances below $2A$ matter, the count is at
+most $(6A)^n$ and the kernel power is at most $(1/8)^n$.
+Consequently
+\[
+ \int_{t\notin I}|f*f|\ud\cM\le
+ C_f[(WA^n)^{-1}+(3/4)^n/W]=o(1).
+\]
+Combine with \eqref{signed} and let $\epsilon\downarrow0$. For
+the weak limit statement add a small positive constant to a
+nonnegative continuous test, then remove it using the mass bound.
+\end{proof}
+
+\subsection{The first correction in the cap calculation}
+
+On any compact interval in $0<t<2$ and any bounded nonnegative
+range of $u,v$, the factor $1+O(1/n)$ in \eqref{ballapprox}
+can be written as $\exp(C/n+O(n^{-2}))$, where with $U=u+v$
+\begin{equation}\label{firstcap}
+ C=-\frac12-\frac Q{x^2}
+  +\frac{u^2+v^2-(u-v)^2/(4x^2)-U}{2Q}-\frac{U^2}{4Q^2}.
+\end{equation}
+In fact
+\[
+ \ell^2=Q-U/n+[u^2+v^2-(u-v)^2/(4x^2)]/n^2+O(n^{-3}).
+\]
+The first integration by parts subtracts $(n+1)^{-1}$ times the
+integral of $(a^2-z^2)^{(n+1)/2}z^{-2}$. Integrating once more
+gives relative factor $1-\ell^2/((n+3)d_a^2)+O(n^{-2})$ in the
+first cap, since $z^{-4}$ is bounded. Use the same formula for
+the second cap and $1/d_a+1/d_b=2/x+O(n^{-2})$. The two volume
+factors in the calculation of \eqref{ballapprox} multiply to
+\[
+ \frac{2\Gamma(1+n/2)^2}{(n+1)\Gamma((n+1)/2)^2}
+ =1-\frac1{2n}+O(n^{-2})
+\]
+by duplication and Stirling. Taking logs of $\ell^{n+1}$ gives
+the last two terms of \eqref{firstcap} after the leading contribution
+is extracted. For instance at $t=63/32$, $u=1$, $v=2$, the
+coefficient is about $-9160.64$, so constants matter even at
+apparently large dimensions.
+
+\section{Strong tilts with different diagonal coefficients}\label{strong}
+
+Let $X,Y$ be two periodic unit-separated sets in dimension $n$,
+possibly different. Use subscripts $X,Y$ for the one-block
+normalizations of Section~\ref{steps}. Take $1\le b\le d$,
+$0<D\le1/4$ and define
+\[
+ S=\sqrt{b/(2D)},\qquad R=\sqrt{d/(2D)},\qquad A=S/\sqrt2 .
+\]
+For Haar orthogonal $U$, consider
+\[
+ Q_U(x,y)=b|x|^2+d|y|^2-2\sqrt{bd-D}\,x\cdot Uy .
+\]
+Write $\bar d(U)$ for the mean directed conflict count on the
+product, using $Q_U<1$ and excluding only the zero displacement.
+
+\begin{theorem}\label{strongpairs}
+Assume $R\ge2^{20}$, $\log R=o(n)$, $\eta_X\to0$, and
+\eqref{Yhyp} with $W=W_Y$. Then
+\[
+ \E_U\bar d(U)\ge(1-o(1))W_XW_Y\frac{V_{2n}}{V_n^2}D^{-n/2}.
+\]
+The right side is asymptotic to the normalized intensity before
+deletion. The coefficients may depend on $n$.
+\end{theorem}
+
+\begin{proof}
+The axes give no conflicts. For a fixed displacement $y$ with
+$t=|y|^2/S^2\in I$, complete the square in $x$. The conflict
+region is an open ball of radius $h$ with center uniform on a
+sphere of radius $a$, where
+\begin{align*}
+ a&=\frac{\sqrt{bd-D}}b|y|,\qquad h^2=(1-t/2)/b,\\
+ a^2+h^2&=R^2t+(1-t)/b,\qquad
+ ah=\frac1{2\sqrt D}\sqrt{\frac d b(1-D/(bd))t(2-t)} .
+\end{align*}
+Thus $a^2+h^2\ge R^2/32$ (for $t\ge1$ it is at least $R^2$),
+$ah\ge\sqrt{3\cdot63/(4\cdot32^2)}>0.21$ and $a>h$.
+For $h'\in[3h/4,h]$ the squared sum is at least $R^2/32-1$,
+and $ah'>0.1575>128/1024$. All conditions of
+Theorem~\ref{spherical} hold uniformly on $X$ with $H=1024$,
+since the radii are also $O(R)$ and $\eta_X\to0$. By
+\eqref{ballstep} the conditional expected count per starting point
+of $X$ is at least $(1-o(1))W_X h^n$.
+
+Integrate against the actual $Y$ counts. By Theorem~\ref{proj}
+with test one and the identity $2A/\sqrt b=1/\sqrt D$,
+\begin{align*}
+ \E_U\bar d(U)
+ &\ge(1-o(1))W_X b^{-n/2}
+             \int_{t\in I}(1-t/2)^{n/2}\ud A_Y\\
+ &\ge(1-o(1))W_XW_Y\frac{V_{2n}}{V_n^2}
+                        \left(\frac{2A}{\sqrt b}\right)^n.
+\end{align*}
+Finally the determinant of the quadratic form is $D^n$, giving
+the intensity interpretation.
+\end{proof}
+
+Since $A\ge1$, $W_Y\to\infty$ suffices for \eqref{Yhyp}.
+If the undeleted normalized intensity is $Z$, a guarantee of the
+form $Z/(1+\E_U\bar d(U))$ is therefore at most $1+o(1)$.
+A special orientation with few conflicts, or a procedure using
+the entire realized graph, is outside this conclusion.
+
+\section{A weighted bound without product structure}\label{joint}
+
+Take a periodic set $Z$ in $\R^{2n}$ with period lattice $\Lambda$
+of covolume $V$ and $M$ representatives $z_i$. Every nonzero
+displacement $(X,Y)$ satisfies $\max(|X|,|Y|)\ge1$.
+Let $\rho_\#$ denote the optimal intensity for this separation.
+If $Z$ is contained in the product of two unit-separated sets one
+may instead use $\rho_\#=\rho_n^2$ in all the following estimates.
+In both cases $\rho_\#\ge V_n^{-2}$. Fix a sequence
+\[
+ R\ge2^{28},\qquad \log R=o(n).
+\]
+Use a Haar orthogonal $U$ and the quadratic form
+\[
+ Q_U(X,Y)=\frac{R^2}2(|X|^2+|Y|^2)-\sqrt{R^4-1}\,X\cdot UY .
+\]
+Its unit ellipsoid has volume $V_0=2^n V_{2n}$. Define
+$\mathsf K_{ij}$ as the expected count of $\ell\in\Lambda$ with
+$Q_U(z_j+\ell-z_i)<1$, omitting just $i=j,\ell=0$.
+
+\begin{theorem}\label{weighted}
+With $\kappa=2^{-43}$ and an absolute $c>0$, for all sufficiently
+large $n$ simultaneously for all $w_i\ge0$,
+\begin{equation}\label{allweights}
+ \frac{w^\tpose\mathsf K w}{V_0}
+ \ge c\frac{(\sum_i w_i)^2}{V}
+                -\exp(-\kappa n)\rho_\#\sum_i w_i^2.
+\end{equation}
+The weights may depend on the set and its expected matrix.
+\end{theorem}
+
+\begin{proof}
+We may assume $w\ne0$. In Section~\ref{spectral} use
+$D=\rho_\#\sum_i w_i^2$ and $\cM=M_w/D$. We have
+\begin{align}
+ A(r,s)&\le\exp(2n/r^2+2n/s^2),\notag\\
+ A(r,s)&\le9^n[1+(\sqrt{\ee}/r)^n][1+(\sqrt{\ee}/s)^n].
+ \label{jointA}
+\end{align}
+The first bound is Lemma~\ref{sampling}. For the second, the count
+per row in the product of balls of radii $x,y$ is at most
+$(1+2x)^n(1+2y)^n$ by disjoint translates of the two half-balls
+in product. Use $2w_iw_j\le w_i^2+w_j^2$ and integrate levels of
+the two Gaussians, bounding $1+2x\le3\max(1,x)$ and using
+$V_n(n/(2\pi))^{n/2}\le\exp(n/2)$.
+
+\emph{A pointwise minorant.}
+Use $t_1=|X|^2/R^2$, $t_2=|Y|^2/R^2$ and
+\[
+ u=(t_1+t_2)/2-1,\quad v=R^2(t_1-t_2)/2,\quad
+ \epsilon=R^{-4},\quad H=2^{16}.
+\]
+For $|u|,|v|\le1/H$ the threshold on the direction cosine is
+\[
+ d=\frac{1+u-\epsilon}{\sqrt{(1-\epsilon)t_1t_2}},\qquad
+ 1-d^2=\epsilon\frac{1-u^2/(1-\epsilon)-v^2}{t_1t_2}.
+\]
+Here $0<d<1$. Multiplying the angular density by the cosine and
+integrating gives cap probability at least
+$c_n(1-d^2)^{(n-1)/2}/(n-1)$. Divide by
+$V_0\phi_R(X)\phi_R(Y)$. By Stirling the resulting lower bound is
+\begin{align*}
+ (1+O(1/n))R^2\sqrt{t_1t_2}\,
+ \exp\big(n[u-\tfrac12\log(t_1t_2)]\big)
+       (1-u^2/(1-\epsilon)-v^2)^{(n-1)/2}.
+\end{align*}
+Since $t_1t_2\le(1+u)^2$, this is at least
+$\tfrac12R^2\exp(-2n(u^2+v^2))$ using
+$\log(1-z)\ge-2z$ for $0\le z\le1/2$. Put $m=\lceil6n/H^2\rceil$
+and
+\[
+ P(u,v)=\tfrac12 R^2(1-H^2(u^2+v^2))
+            [\sinc(Hu)\sinc(Hv)]^{2m}.
+\]
+On its positive disk use $\sinc x\le\exp(-x^2/6)$ for $|x|\le1$.
+Outside the disk $P\le0$. Hence $V_0\phi_R(X)\phi_R(Y)P(u,v)$
+minorizes the expected conflict indicator pointwise, even with
+the value at the origin removed.
+
+\emph{Omitting the high frequencies.}
+Express $P$ as a Fourier integral in $n(t_j-1)$ for $j=1,2$.
+The measure has total variation at most $3R^2/2$ because
+$x^2\sinc(x)^{2m}=\sin^2(x)\sinc(x)^{2m-2}$. Each frequency has
+absolute value at most $mH(1+R^2)/n\le14R^2/H$ eventually.
+Use \eqref{errorhigh} at $B_0=1/(64H^2)$.
+For $q=\max q_j\le R^2/64$ the log bound divided by $n$ from
+\eqref{jointA} is at most
+\[
+ -\tfrac14\log q+8q/R^2-B_0/(4q).
+\]
+It decreases on this interval and is at most $-B_0/8$ at one.
+For $q>R^2/64$ the second bound in \eqref{jointA} yields
+\[
+ 9^n\prod_{j=1}^2
+   [q_j^{-n/4}+(\sqrt{\ee}\,q_j^{1/4}/R)^n].
+\]
+Both bases for the smaller $q_j$ are at most one, and those for
+the larger one are at most $64^{1/4}/\sqrt R$ and
+$\sqrt{42\ee/H}$ respectively, using the bandwidth. Each of the
+last two bounds times nine is below $1/2$. Thus this part is at
+most $4\cdot2^{-n}$. Since $B_0/8>\kappa$ and $\log R=o(n)$,
+the error in \eqref{remove} including the variation factor is
+$o(\exp(-\kappa n))$.
+
+\emph{The retained integral.}
+By \eqref{lb}, $|L|\le\exp(nB_0)$ everywhere and $L\ge c_0$ for
+$t_j\le2$, where $c_0=(\sum_i w_i)^2/(VD)$. On the negative
+part of $P$ at least one of $|Hu|,|Hv|$ is at least $1/\sqrt2$.
+Its sinc has absolute value at most $\exp(-1/12)$ by the first
+lobe bound and $1/\pi$ beyond it. Absorbing the polynomial with
+two sinc factors gives
+$|P|\le(3R^2/2)\exp(-(m-1)/6)$ on that part. Its integral even
+after multiplication by $L$ is $o(\exp(-\kappa n))$.
+
+The positive disk is in $t_j\le2$. Under the two Gaussian factors
+the $t_j$ independently have law $\chi_n^2/n$, with densities at
+least $c'\sqrt n$ on $|t_j-1|\le1/\sqrt n$ by Stirling.
+On $|u|,|v|\le1/(8\sqrt n)$ we have $P\ge c''R^2$ eventually,
+using $\log\sinc x\ge-x^2$ near zero. The Jacobian is
+$\dd t_1\ud t_2=2\ud u\ud v/R^2$. This part of the integral
+therefore contributes at least an absolute positive constant
+times $c_0$. Restoring $D$ proves \eqref{allweights}.
+\end{proof}
+
+\subsection{Averaging before taking reciprocals}
+
+Let $D_i=\sum_j\mathsf K_{ij}$, $Z_0=V_0 M/V$ and
+$Z_*=V_0\rho_\#$. The first intensity includes all gains of
+the actual undeleted input. Put $a=1+\exp(-\kappa n)Z_*$
+and $w_i=(a+D_i)^{-1}$. Symmetry and
+$2w_iw_j\le w_i^2+w_j^2$ give by \eqref{allweights}
+\[
+ cV_0(\sum_i w_i)^2/V\le\sum_i w_i^2(D_i+a)=\sum_i w_i.
+\]
+Since $(1+D_i)^{-1}\le a w_i$,
+\begin{equation}\label{recip}
+ \frac{Z_0}M\sum_i\frac1{1+D_i}
+ \le c^{-1}(1+\exp(-\kappa n)Z_*).
+\end{equation}
+If $\log(Z_*/Z_0)=o(n)$, this guarantee loses at least
+$\min\{(\log Z_0)/(2n),\kappa/2\}-o(1)$ in log intensity per
+output dimension. In particular for products of two inputs near
+optimal on the exponential scale, use $\rho_\#=\rho_n^2$ and
+$(\log Z_0)/(2n)=\gamma_n+o(1)$. If $\liminf\gamma_n>0$,
+this expression cannot give $\gamma_{2n}\ge\gamma_n-o(1)$.
+
+For the scope of the guarantee, after a sufficiently large
+enlargement of the period there are no loops or multiple edges
+between labels, uniformly in orientation at fixed $R$. Indeed
+the conflict ellipsoids have a common finite radius bound.
+Independent continuous priorities retain strict local minima
+among neighbors with probability $1/(1+D_i(U))$ for realized
+degree $D_i(U)$. Jensen gives
+$\E(1+D_i(U))^{-1}\ge(1+D_i)^{-1}$, which makes the left side
+of \eqref{recip} a lower guarantee. An upper bound on it does
+not bound the expectation on the other side. For example take a
+uniformly chosen clique on half of $2l$ vertices and no other
+edges. The reciprocal of one plus the expected degree is
+$2/(l+1)$ while the expected reciprocal is $(l+1)/(2l)$.
+This example only distinguishes the two operations on random
+graphs. It is not asserted to be a packing model.
+
+\section{A row variance for large random shears}\label{randomshear}
+
+We change the family of transformations and now evaluate a local
+guarantee \emph{after} the full shear is observed. A second moment
+for fixed marked inputs will let us compare this guarantee with
+a specially selected shear of the same product.
+
+\subsection{Fixed marks and an iterated limit}
+
+Let $d\ge1$, $m\ge3$, $N=d+m$, and let $\Lambda_x,\Lambda_y$
+be fixed full-rank lattices in the two spaces, of covolumes $V_x,V_y$.
+Lift $M$ distinct marks $S=\{z_i=(x_i,y_i)\}$ on the product torus
+$\mathbb T=\R^N/(\Lambda_x\times\Lambda_y)$ periodically. For
+$K,R>0$ and a $d\times m$ real matrix $A$, apply
+\begin{equation}\label{largemap}
+ (x,y)\longmapsto\big(R^{m/d}(x+Ay),\,y/(K^{1/m}R)\big),\qquad
+ Z=\frac{K V_N M}{V_x V_y}.
+\end{equation}
+The determinant is $1/K$ and $Z$ is the normalized intensity.
+Let $D_i$ be the count of other points within distance strictly
+less than one from mark $i$, with all nonzero period images included.
+Take the entries of $A$ independent uniform on $[-T,T]$. Use
+$\E_\infty,\Var_\infty$ for the limit as $T\to\infty$ at fixed
+input, dimensions, $K,R$. We consider sufficiently large $R$.
+
+For $a\in\N$ positive, $b\in\Z\setminus\{0\}$ with
+$\gcd(a,|b|)=1$, set
+\[
+ h=\max(a,|b|),\qquad
+ C_i(a,b)=\#\{u\in\mathbb T:z_i+a u,\ z_i+b u\in S\}.
+\]
+All sums over $a,b$ below use these primitive ordered pairs,
+including the reverse direction $a=1,b=-1$.
+
+\begin{theorem}\label{variance}
+For each row, in the indicated order of limits,
+\begin{equation}\label{varidentity}
+ \lim_{R\to\infty}\E_\infty D_i=Z,\qquad
+ \lim_{R\to\infty}\Var_\infty D_i=Z L_i,\qquad
+ L_i=\sum_{a,b}\frac{C_i(a,b)}{M h^N}.
+\end{equation}
+The series converges and $1\le L_i\le24M^{2/N}$.
+\end{theorem}
+
+For one mark the slopes are of Rogers type. See Alam, Ghosh
+and Han \cite[Theorems~2.2, 2.4 and 2.7]{AGH} for lattice, affine
+and congruence moment formulae. Here we prescribe all marks and a
+starting row. Weak convergence on bounded tests alone would not
+justify a second-moment limit. Compare Kim and Marklof
+\cite[Theorem~2.2]{KM} for moment convergence in a different
+directional counting problem.
+
+\begin{proof}
+Fix $R$. Only finitely many vertical displacements
+$v=y_j-y_i+\ell_y$ with $|v|<K^{1/m}R$ occur. For $v=0$ the
+nonzero horizontal distances have a fixed positive minimum, hence
+give no conflict for large $R$. Write
+$H(v)=(1-|v|^2/(K^{2/m}R^2))_+^{1/2}$. For $v\ne0$ the event is
+\[
+ Av\bmod\Lambda_x\ \in\ B(x_i-x_j,R^{-m/d}H(v))
+\]
+on the horizontal torus. Its radius is smaller than the injectivity
+radius for $R$ large, so there is precisely one horizontal image
+on this event.
+
+As $T\to\infty$, $Av$ tends to the uniform law on that torus.
+For two nonzero displacements $v,v'$ the limiting horizontal
+coordinates are independent uniform unless they are rationally
+proportional. Indeed a nonzero pair of dual frequencies has vanishing
+box average by integration in an entry of $A$, unless
+$\xi v^\tpose+\zeta(v')^\tpose=0$. In the latter case the two
+frequencies are collinear lattice vectors, hence rationally
+proportional, and so are the displacements. This includes independence
+for irrational real multiples. For comparison with integral forms
+see \cite[Lemmas~4--5]{AR}. For any finite list the character
+averages have limits by the same test, which implies convergence
+of the joint laws by compactness and trigonometric approximation.
+All the event boundaries are null under their respective limiting
+uniform marginals. Hence their joint probabilities have limits.
+
+The single probability is $V_d R^{-m}H(v)^d/V_x$. The lattice
+Riemann sum for each vertical mark and
+$V_d\int_{\R^m}(1-|z|^2)_+^{d/2}\ud z=V_N$ give the asserted
+mean as $R\to\infty$.
+
+In the variance only rationally proportional pairs contribute.
+Write such a pair uniquely as $(v,v')=(a w,b w)$. At fixed slope
+and labels $j,k$ the vertical equations
+$a w=y_j-y_i$, $b w=y_k-y_i$ on the torus have at most one
+solution modulo $\Lambda_y$ by B\'ezout. Likewise a common
+horizontal center $\theta$ solves
+$a\theta=x_i-x_j$, $b\theta=x_i-x_k$ modulo $\Lambda_x$ and
+is unique if it exists. With no common center the two finite sets
+of inverse images become disjoint for large $R$. With a common
+center, all other centers have a fixed positive gap at this slope,
+so intersection is confined to a ball about $\theta$ of radius
+$R^{-m/d}H(hw)/h$. Indeed $H(tw)/t$ decreases for $t>0$ while
+positive. The limiting law of $Aw$ is uniform. Summing over the
+nonzero lifts of the vertical solution, the joint probabilities
+per compatible label pair therefore tend to
+\[
+ \frac{V_d}{V_x h^d}\lim_{R\to\infty}R^{-m}
+                 \sum_{w\ne0}H(hw)^d
+ =\frac{K V_N}{V_x V_y h^N}.
+\]
+The compatible pairs correspond exactly to the $u$ in $C_i(a,b)$,
+by taking horizontal coordinate $-\theta$ and the vertical solution.
+The sum of products of the marginal probabilities is $O(R^{-m})$
+at a fixed slope and label pair.
+
+For domination, fix the two vertical differences $s,t$ modulo
+the lattice. If at least one is nontorsion, the relation
+$bs-at=0$ is possible for at most one primitive slope. Otherwise
+eliminating between two distinct relations annihilates both
+differences by a nonzero integer. If both are torsion, let $Q$
+be a common denominator. By B\'ezout the lifts $w$ lie in
+$Q^{-1}\Lambda_y$ and satisfy $0<|w|<K^{1/m}R/h$. There are
+at most $C_{Q,\Lambda_y,K}(R/h)^m$ such points by the minimum
+spacing, with no points below the shortest nonzero length.
+Each joint probability and product of marginals is $O(R^{-m})$.
+There are at most $4h$ slopes of height $h$, and $\sum h^{1-m}$
+converges. This proves the limit interchange at fixed marks, with
+no uniformity in their denominators.
+
+Finally $C_i\le M^2$ by uniqueness and $C_i\le M h^N$ by taking
+inverse images at one end. The slope $(1,1)$ contributes one.
+For $J=\lceil M^{1/N}\rceil$,
+\[
+ L_i\le4\sum_{h\le J}h+4M\sum_{h>J}h^{1-N}
+ \le4J^2+4J^2/(N-2)\le24 M^{2/N}
+\]
+since $N\ge4$. This proves the theorem.
+\end{proof}
+
+For marks in a translate of a prime-order torsion grid,
+$C_i\le M$: B\'ezout forces $u$ to lie in that grid's underlying
+subgroup and one coefficient is invertible there. Consequently
+$L_i\le2+4\sum_{h\ge2}h^{1-N}$. The bound on $C_i$ fails on
+general composite grids. In a cyclic subgroup of order six, take
+marks $0,2,3,4$ and start at zero. At $(a,b)=(2,3)$ every
+element of the subgroup contributes, so $C_i=6>4$.
+
+\subsection{The guarantee after observation}
+
+For each realized map define
+\[
+ F(A)=\frac ZM\sum_i\frac1{1+D_i(A)} .
+\]
+Let $J(A)$ be the supremal normalized upper intensity of an arbitrary
+unit-separated subset of the transformed input. Enlarge the cell
+so its shortest nonzero period exceeds two, then apply independent
+continuous priorities as in Section~\ref{joint}. Hence
+$F(A)\le J(A)\le\min(Z,g_N)$. In particular $F$ is achievable as
+a lower guarantee. For a nonnegative variable $D$ of mean $\mu$,
+\[
+ \frac1{1+D}=\frac1{1+\mu}-\frac{D-\mu}{(1+\mu)^2}
+       +\frac{(D-\mu)^2}{(1+\mu)^2(1+D)} .
+\]
+Using \eqref{varidentity} gives
+\begin{align}
+ \frac Z{1+Z}\le\liminf_{R\to\infty}\E_\infty F
+ \le\limsup_{R\to\infty}\E_\infty F
+ \le\frac Z{1+Z}+\left(\frac Z{1+Z}\right)^2\frac1M\sum_i L_i .
+ \label{randF}
+\end{align}
+In particular, for $\log M=o(N^2)$ the right side is $\exp(o(N))$
+as an upper bound. Even for a choice among $\exp(o(N))$ sampled
+shears, the probability of $F\ge\exp(cN)$ for fixed $c>0$ is
+exponentially small by Markov and the union bound in the indicated
+iterated limits. Independence of the trials is unnecessary when the
+marginals follow the stated sampling rule.
+
+\section{Special shears and additive targets}\label{special}
+
+We now use $n\ge1$, $k\ge2$, $N=kn$, $d=n$, $m=(k-1)n$
+and $K=k^{N/2}$. The construction here does not require $m\ge3$.
+All factors have common cubic period $L$. Write $X_0,\ldots,X_{k-1}$
+for their marks in coordinates divided by $L$, with $M_j$ marks
+in factor $j$. Assume that within each factor all scalar coordinates
+of all its marks together with 1 are linearly independent over
+$\mathbb Q$. This is a full-measure condition on the finite list
+of marks. No independence is required between factors, which may
+even be identical. Set $W=L/\sqrt k$.
+
+For background on expanding orbits see Shah \cite[Theorem~1.4]{Shah}
+and the application in Marklof and Str\"ombergsson
+\cite[Theorem~5.1]{MS}. Palmer and Str\"ombergsson
+\cite[Lemma~4.1 and Theorem~4.2]{PS} discuss the orbit associated
+with multiple shifts and spherical equidistribution. We make no
+priority claim for general orbit density. We will use an explicit
+integer family of basis changes with the same factor repeated,
+then arrange isolation relative to all the marks.
+
+\begin{theorem}\label{additive}
+Prescribe for each factor $j$ and each of its labels $u$ any
+$p_{j,u}\in\R^N/\Z^N$. There are maps of the form
+\eqref{largemap} with $R\to\infty$ such that an output period
+basis tends to $WI_N$ and the coordinates of all product labels
+in these bases tend simultaneously to
+\[
+ \sum_{j=0}^{k-1}p_{j,u_j}\pmod{\Z^N}.
+\]
+\end{theorem}
+
+\begin{proof}
+First use matrices with $k$ rows, tensoring with $I_n$ for the
+full map. For a positive integer $t$ set $r=t^2+1$. With standard
+rows indexed from zero, put $c_j=1$ for $1\le j<k-1$ and
+$c_{k-1}=t$. Define
+\[
+ C_j=-c_j e_{j-1}+re_j\quad(1\le j<k),\quad
+ \ell=e_{k-2}-t e_{k-1},\qquad
+ D=\begin{pmatrix}\ell\\ C\end{pmatrix}.
+\]
+The signed first-row cofactor column is
+$h=(r^{k-1},r^{k-2},\ldots,r,t)^\tpose$, since $Ch=0$ and
+the first cofactor is $r^{k-1}$. Thus $\ell h=r-t^2=1$,
+$\det D=1$ and $D^{-1}e_0^\tpose=h$. The row
+\[
+ A_0=(-r^{1-k},-r^{2-k},\ldots,-r^{-2},t/r)
+\]
+has the negative entries $-r^{-j}$ for $j=k-1,\ldots,2$ only
+(the list is empty if $k=2$). Direct multiplication gives
+$\ell+A_0 C=e_0/r^{k-1}$.
+
+For any integral $n\times((k-1)n)$ matrix $B$ take the map
+\begin{equation}\label{integershear}
+ (x,y)\longmapsto k^{-1/2}
+      \big(r^{k-1}(x+(B+A_0\otimes I_n)y),\ y/r\big).
+\end{equation}
+This is \eqref{largemap} with $R=r k^{-1/(2(k-1))}$. First use
+the torus automorphism $x'=x+B y$, then choose the columns of
+$D\otimes I_n$ as basis in these new coordinates. Equivalently
+the basis change on the old period coordinates is
+$\left(\begin{smallmatrix}I&-B\\0&I\end{smallmatrix}\right)
+ (D\otimes I_n)$. The output basis divided by $W$ has first
+block row $e_0\otimes I_n$ and remaining rows $C_j\otimes I_n/r$.
+Its operator distance from the identity is at most $t/r$.
+
+The horizontal contribution in this basis is $h\otimes x$ for
+$x\in X_0$. The list $(h\otimes x)_{x\in X_0}$ is jointly
+equidistributed in the full coordinate torus as $t$ runs through
+positive integers. In any nonzero integer character the highest
+participating degree among $2(k-1),2(k-2),\ldots,2,1$ is unique
+to a block. Its coefficient is a nonzero integer combination of
+scalar coordinates, irrational by assumption. The polynomial
+character average vanishes. Indeed for degree one use the geometric
+sum. At higher degrees replace the average over $1,\ldots,T$ by
+the mean of $H$ fixed positive shifts with error $O(H/T)$.
+By Cauchy--Schwarz, after squaring, the diagonal contributes
+$1/H$ and every off-diagonal difference has lower degree with
+irrational leading coefficient. Induct with $T\to\infty$ first
+and then let $H\to\infty$. Trigonometric approximation proves the
+claim. Choose a subsequence tending to infinity for the prescribed
+horizontal targets.
+
+For a vertical factor $j$ its coordinates contribute
+\[
+ (D^{-1}e_j^\tpose)\otimes y_j+h\otimes(B_j y_j),
+\]
+where $B_j$ is the corresponding block of $B$. At fixed $t$ first
+subtract the known first term from each target. The circle
+$u\mapsto(r^{k-1}u,\ldots,ru,tu)$ is $O_k(t/r)$-dense mod one.
+First hit the last coordinate with $tu$. Then adjust $u$ by
+at most $1/(2r^s)$ to hit $r^s u$ successively for $s=1,\ldots,k-1$.
+The total error on each previously matched coordinate is at most
+$t/(2(r-1))$ by a geometric sum.
+
+Choose such $u$ separately for each label and scalar coordinate.
+One integral row can approximate the desired list over all labels
+of this factor to within $r^{-k}$ modulo one. In fact, averaging
+a nontrivial character over integer rows in expanding boxes
+contains a vanishing geometric average by the assumed rational
+independence within that factor. Thus these lists are dense.
+Use a separate row for each scalar coordinate and choose the
+blocks $B_j$ independently of one another. Multiplication by $h$
+increases the approximation error to at most $1/r$. This proves
+the simultaneous claim. All dimensions and all label lists are
+fixed during this approximation.
+\end{proof}
+
+The additive form is necessary for an image under a linear map
+on the product torus. Arbitrary targets per joint label were
+never assumed.
+
+\section{Extremal retention on exact products}\label{retain}
+
+For the family \eqref{integershear} write $\bar F,\bar J$ for
+the limsup over integer $t\to\infty$ of the supremum over integer
+$B$ of the respective quantities $F,J$. Thus the shear is chosen
+for the given finite list of labels. Put
+\[
+ Z=\frac{V_N\prod_{j=0}^{k-1}M_j}{W^N},\qquad
+ b_j=\lfloor M_j^{1/N}\rfloor\quad(1\le j<k),\quad
+ b=\prod_{j=1}^{k-1}b_j,\quad w=W/b,\quad
+ \lambda=\prod_{j=1}^{k-1}\frac{b_j^N}{M_j}.
+\]
+
+\begin{theorem}\label{retth}
+Under the assumptions of Theorem~\ref{additive}, let $w>2$,
+$0<\eta<1/4$ and
+\[
+ Q=\left(1-\sum_{j=1}^{k-1}b_j^{-N}\right)_+
+       \left(1-\frac{V_N(1+\eta)^N}{w^N}\right)_+ .
+\]
+Then
+\begin{equation}\label{finiteF}
+ Q\min\left\{\lambda Z,\ g_N
+          \left(\frac1{1+\eta}-\frac1w\right)^N\right\}
+ \le\bar F\le\bar J\le\min\{Z,g_N\}.
+\end{equation}
+For fixed $n,k$, take all factors to be the same unit-separated
+input of period $L$ satisfying the rational independence condition,
+with intensity tending to $\rho_n$ as $L\to\infty$. Then
+\begin{equation}\label{bestF}
+ \lim_{L\to\infty}\bar F=\lim_{L\to\infty}\bar J
+ =\min\{k^{N/2}V_N\rho_n^k,\ g_N\}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+First fill a single cubic target cell of side $w$ with $M_0$ labels,
+allowing multiplicity among unused ones. At least
+\begin{equation}\label{cell}
+ \left(1-\frac{V_N(1+\eta)^N}{w^N}\right)_+
+ \min\left\{M_0,\ \rho_N\left(\frac w{1+\eta}-1\right)^N\right\}
+\end{equation}
+can be made good, meaning separated by $1+\eta$ from \emph{all}
+other labels and nonzero self-images. Indeed the box count of
+Section~\ref{normal} gives a unit-separated trial in a box of
+side $w/(1+\eta)-1$ with at least $\rho_N$ times its volume
+many sites. Periodize with a unit guard and dilate by $1+\eta$.
+If there are enough sites take any $M_0$. Otherwise put the remaining
+labels at one common location. Averaging this location over the
+cell loses at most the stated ball-volume fraction of the original
+labels from the good set.
+
+For each $1\le j<k$ use $b_j^N$ marks of that factor to enumerate
+the vectors
+\[
+ \{0,\ldots,b_j-1\}^N/(b_1\cdots b_j)
+\]
+in unit torus coordinates. Give every remaining mark of that factor
+the zero vector. The sums of the primary digits enumerate exactly
+once the complete grid of spacing $w$ in the cell of side $W$,
+by the mixed-radix representation in each coordinate. Repetitions
+only affect grid positions at which some factor's entire vector
+of digits is zero. This excludes at most the fraction
+$\sum_{j=1}^{k-1}b_j^{-N}$.
+
+Use the single-cell targets for the horizontal factor, dividing
+their physical coordinates by $W$. Copies on the whole grid
+reproduce exactly the $w$-periodic target set. Extra copies at
+repeated grid positions add only multiplicity there. Thus a good
+label in an unrepeated position is still separated by $1+\eta$
+from every other label and image. Apply Theorem~\ref{additive}.
+If all coordinate errors modulo one are at most $\delta$, the
+new distances for these labels are at least
+$(1-t/r)(1+\eta-2W\sqrt N\delta)$ by the basis bound. They exceed
+one for sufficiently accurate approximation along the subsequence.
+Every such label then has degree zero, including relative to all
+unused labels. Multiply \eqref{cell} by the number of unrepeated
+grid positions and by $V_N/W^N$ to obtain the lower bound
+\eqref{finiteF}. The upper bounds hold for each map separately.
+
+For fixed dimensions and repetitions, $M_j\sim\rho_n L^n$ gives
+$b_j\asymp_{n,k} L^{1/k}$ and $w\asymp_{n,k} L^{1/k}$. Thus
+$\lambda\to1$ and $Q\to1$. Take $L\to\infty$ then
+$\eta\downarrow0$ to get \eqref{bestF}. The required factors exist.
+For a prescribed large $L$ take a box of side $L/(1+\epsilon)-1$
+as before, use period $L/(1+\epsilon)$ and dilate by $1+\epsilon$.
+Perturb each mark by less than $\epsilon/4$ to avoid the countable
+union of rational hyperplanes. One may take $\epsilon\downarrow0$
+and repeat exactly the same perturbed factor.
+\end{proof}
+
+\subsection{A comparison on the same inputs}
+
+For fixed $k$ and growing $n$, one can use $L=n^{3k}$ and
+$\epsilon=1/L$ in that construction. The intensity $\rho$ of
+each repeated factor satisfies
+\[
+ 0\le n^{-1}\log(\rho_n/\rho)
+ \le-\log\big((1+\epsilon)^{-1}-1/L\big)=O_k(n^{-3k}).
+\]
+Since $1\le g_n\le2^n$, Stirling's formula gives
+$b_j\asymp_k n^{3+1/(2k)}$ and
+$w\asymp_k n^{3-(k-1)/(2k)}$. Also
+$N^{-1}\log\lambda\ge-\sum_j\log(1+1/b_j)$.
+With $\eta=n^{-3}$ in \eqref{finiteF}, both
+$N^{-1}\log\bar F$ and $N^{-1}\log\bar J$ equal
+\[
+ \min\{N^{-1}\log Z,\gamma_N\}+O_k(n^{-5/2}).
+\]
+Here $Q=1-o(n^{-a})$ for every fixed $a>0$ by its explicit
+expression.
+
+On this very input, for $(k-1)n\ge3$, $C_i(1,1)=M$ with
+$M=\prod_j M_j$, and all other $C_i(a,b)=1$. Indeed for
+$a\ne b$ the relation $b(z_j-z_i)=a(z_l-z_i)$ modulo periods
+holds factor by factor. Within each factor the assumed independence
+forces all three labels equal. B\'ezout gives $u=0$.
+Consequently \eqref{randF} yields
+\[
+ \limsup_{R\to\infty}\E_\infty F\le2+O(1/M).
+\]
+On the other hand $k^{N/2}V_N/V_n^k\asymp_k n^{(k-1)/2}$ and
+the general bound $g_s\ge(1-o(1))s\log s/2$ of Campos, Jenssen,
+Michelen and Sahasrabudhe \cite[Theorem~1.1]{CJMS} gives
+$\bar F\ge c_k N\log N$ for all large $n$ and some $c_k>0$.
+This proves an unbounded disparity between the two guarantees.
+It does not prove an exponential disparity or an upper bound
+on the best subset of a typical shear. The lower construction
+in \eqref{finiteF} uses a target trial in dimension $N$. Thus
+\eqref{bestF} cannot by itself produce an independent improvement
+to the packing lower bound in that dimension.
+
+\section*{Scope, verification and authorship}
+The question whether $-\log_2(\Delta_n)/n$ converges for the optimal density
+$\Delta_n$ of arbitrary Euclidean sphere packings remains open.
+The supplementary scripts check numerical margins with rational arithmetic, determinant inequalities, radial and angular estimates, slope counts and changes of integer basis. The limiting estimates and uniformity assertions require the analytic proofs.
+
+The author uses the publication name janahesse580, set the research
+objectives, directed the project and authorized public release.
+OpenAI Codex carried out substantial mathematical development, including
+proposing arguments and checking them, searched the literature, wrote
+and ran the verification code, and drafted and revised the manuscript.
+These checks are internal. The work has not been peer reviewed.
+The literature comparisons describe the sources examined and do not
+establish priority.
+
+\begin{thebibliography}{99}
+\bibitem{AGH}
+M. Alam, A. Ghosh and J. Han.
+Higher moment formulae and limiting distributions of lattice points.
+\emph{Journal of the Institute of Mathematics of Jussieu}
+\textbf{23} (2024), 2081--2125.
+\doi{10.1017/S147474802300035X}. \arxiv{2111.00848v4}.
+
+\bibitem{AR}
+D. Allen and F.\,A. Ram\'irez.
+Independence inheritance and Diophantine approximation for systems of linear forms.
+\emph{International Mathematics Research Notices} \textbf{2023}
+(2023), 1760--1794. \doi{10.1093/imrn/rnac152}. \arxiv{2109.03929}.
+
+\bibitem{BK}
+A.\,H. Banihashemi and A.\,K. Khandani.
+An inequality on the coding gain of densest lattice packings in
+successive dimensions.
+\emph{Designs, Codes and Cryptography} \textbf{14} (1998), 207--212.
+\doi{10.1023/A:1008288001941}.
+
+\bibitem{BH}
+A. Barvinok and J.\,A. Hartigan.
+Maximum entropy Gaussian approximations for the number of integer
+points and volumes of polytopes.
+\emph{Advances in Applied Mathematics} \textbf{45} (2010), 252--289.
+\doi{10.1016/j.aam.2010.01.004}. \arxiv{0903.5223v2}.
+
+\bibitem{BR}
+A. Barvinok and M. Rudelson.
+When a system of real quadratic equations has a solution.
+\emph{Advances in Mathematics} \textbf{403} (2022), 108391.
+\doi{10.1016/j.aim.2022.108391}. \arxiv{2106.08119v2}.
+
+\bibitem{BV}
+S. Boyd and L. Vandenberghe.
+\emph{Convex Optimization}. Cambridge University Press, 2004.
+\doi{10.1017/CBO9780511804441}.
+
+\bibitem{CJMS}
+M. Campos, M. Jenssen, M. Michelen and J. Sahasrabudhe.
+A new lower bound for sphere packing.
+Preprint, 2023. \arxiv{2312.10026v1}.
+
+\bibitem{CZ}
+H. Cohn and Y. Zhao.
+Sphere packing bounds via spherical codes.
+\emph{Duke Mathematical Journal} \textbf{163} (2014), 1965--2002.
+\doi{10.1215/00127094-2738857}. \arxiv{1212.5966v2}.
+
+\bibitem{HMS}
+D.\,P. Hardin, T.\,J. Michaels and E.\,B. Saff.
+Asymptotic linear programming lower bounds for the energy of
+minimizing Riesz and Gauss configurations.
+\emph{Mathematika} \textbf{65} (2019), 157--180.
+\doi{10.1112/S0025579318000360}. \arxiv{1804.05237}.
+
+\bibitem{HS}
+D.\,P. Hardin and E.\,B. Saff.
+Minimal Riesz energy point configurations for rectifiable
+$d$-dimensional manifolds.
+\emph{Advances in Mathematics} \textbf{193} (2005), 174--204.
+\doi{10.1016/j.aim.2004.05.006}. \arxiv{math-ph/0311024}.
+
+\bibitem{KM}
+W. Kim and J. Marklof.
+Poissonian pair correlation for directions in multi-dimensional
+affine lattices and escape of mass estimates for embedded horospheres.
+\emph{Ergodic Theory and Dynamical Systems} \textbf{45} (2025), 218--246.
+\doi{10.1017/etds.2024.31}. \arxiv{2302.13308}.
+
+\bibitem{MS}
+J. Marklof and A. Str\"ombergsson.
+The distribution of free path lengths in the periodic Lorentz gas
+and related lattice point problems.
+\emph{Annals of Mathematics} \textbf{172} (2010), 1949--2033.
+\doi{10.4007/annals.2010.172.1949}. \arxiv{0706.4395}.
+
+\bibitem{PS}
+M. Palmer and A. Str\"ombergsson.
+The Boltzmann--Grad limit of the Lorentz gas in a union of lattices.
+\emph{Communications in Mathematical Physics} \textbf{405} (2024),
+article 295. \doi{10.1007/s00220-024-05173-6}. \arxiv{2304.05458v2}.
+
+\bibitem{Shah}
+N.\,A. Shah.
+Limit distributions of expanding translates of certain orbits on
+homogeneous spaces.
+\emph{Proceedings of the Indian Academy of Sciences, Mathematical Sciences}
+\textbf{106} (1996), 105--125.
+\doi{10.1007/BF02837164}. \arxiv{math/0002184}.
+
+\bibitem{SDST}
+M. Skoge, A. Donev, F.\,H. Stillinger and S. Torquato.
+Packing hyperspheres in high-dimensional Euclidean spaces.
+\emph{Physical Review E} \textbf{74} (2006), 041127.
+\doi{10.1103/PhysRevE.74.041127}.
+
+\bibitem{VGT}
+Carlo Vanoni, Alan Guo and Salvatore Torquato.
+Analysis of conjectural improvements to Minkowski's lower bound
+on the sphere packing density.
+Preprint, version of 17 December 2026. \arxiv{2608.00920v4}.
+
+\bibitem{Zub}
+N. Zubrilina. Beyond Cohn--Elkies.
+Preprint, 2026. \arxiv{2612.31342v1}.
+\end{thebibliography}
+
+\end{document}
