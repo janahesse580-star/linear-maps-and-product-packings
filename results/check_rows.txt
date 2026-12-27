@@ -1,0 +1,14 @@
+Z 29.608813203268074
+i 0 approx_var_endpoints 43.927549557485975 43.92774531823443
+ R,lines,mean,var 2 97 28.197698108 22.520583091 relative deviation -0.047659 -0.48732
+ R,lines,mean,var 4 757 29.404590488 39.569150363 relative deviation -0.0068974 -0.099218
+ R,lines,mean,var 8 6229 29.575330322 43.271144200 relative deviation -0.0011308 -0.014943
+ R,lines,mean,var 14 33409 29.598401700 43.751383318 relative deviation -0.00035164 -0.0040104
+i 3 approx_var_endpoints 55.28436540428078 55.28456116502923
+ R,lines,mean,var 2 99 28.810172541 33.877041138 relative deviation -0.026973 -0.38722
+ R,lines,mean,var 4 771 29.484238037 51.794732350 relative deviation -0.0042074 -0.063122
+ R,lines,mean,var 8 6231 29.582944432 54.799975264 relative deviation -0.00087368 -0.0087618
+ R,lines,mean,var 14 33437 29.603484642 55.174877276 relative deviation -0.00017997 -0.0019805
+exact matrix and circle checks 56
+distinct mixed-radix points 1057
+PASS

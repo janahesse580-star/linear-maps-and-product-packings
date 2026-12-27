@@ -1,0 +1,3 @@
+rational spectral margins confirmed
+100 log-scale cap comparisons, minimum margin 1.035044856
+PASS

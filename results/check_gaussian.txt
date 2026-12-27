@@ -1,0 +1,3 @@
+Rational saddlepoint checks at prescribed t=1: 48
+For these examples the squared ratio lies between 1/(5h) and 1.
+The rank-one examples also have squared ratio below 1/h.

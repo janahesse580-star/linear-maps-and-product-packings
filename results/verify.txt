@@ -1,0 +1,7 @@
+strict cap margins and soft parameter threshold confirmed
+P 4 loss below .184209136
+P 8 loss below .207479547
+P infinity loss below .228939083
+20000 samples of the radial envelope
+120 exact determinant comparisons
+PASS

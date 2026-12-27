@@ -1,0 +1,7 @@
+t 0.03125 relative correction -72.93310657596372 residuals 0.3429 0.01082 0.000169
+t 0.7 relative correction -6.693575655114117 residuals 0.0006341 1.982e-5 3.098e-7
+t 1.0 relative correction -9.0 residuals 0.000107 3.338e-6 5.215e-8
+t 1.5 relative correction -33.5 residuals 0.006241 0.000195 3.046e-6
+t 1.96875 relative correction -9160.642857142857 residuals 35.55 1.106 0.01728
+Angular minorant samples 2400
+PASS

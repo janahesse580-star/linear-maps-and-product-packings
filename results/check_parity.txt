@@ -1,0 +1,5 @@
+q=4 signed shortest labels 78
+phase denominator 2 full rank lifts 126
+phase denominator 3 full rank lifts 2186
+phase denominator 4 full rank lifts 16382
+PASS

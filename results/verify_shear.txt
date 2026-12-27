@@ -1,0 +1,5 @@
+modulus 3 slopes 26 M 2 max compatibility 2
+modulus 5 slopes 70 M 4 max compatibility 4
+modulus 6 slopes 92 M 4 max compatibility 6
+mixed basis and exact circle checks 1080
+PASS

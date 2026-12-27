@@ -1,0 +1,6 @@
+Two rectangular identities exact
+mpmath 1.4.1 sympy 1.12 digits 55
+rectangular Hessians 3 errors below 1e-25
+entropy transform 9 errors below 1e-25
+Log-Gamma exponent integral, 3 errors below 1e-46
+PASS

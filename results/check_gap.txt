@@ -1,0 +1,5 @@
+Balanced-direction root lies strictly between 1/6 and 1/5.
+exp(24 times the quadratic-test exponent) < 91/50
+exp(24 times the minimax exponent) > 37/20
+110 bisections with rational endpoints passed.
+1.93 < exp(24 times the minimax exponent) < 1.94

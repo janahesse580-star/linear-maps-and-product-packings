@@ -1,0 +1,5 @@
+Interior active tilt derivative sign exact
+LR fillings checked 2036
+Beta and sphere series, 12 identities exact
+Five sphere integral ratios, relative errors below 1e-34
+32 spectral products, relative errors below 1e-42
